@@ -6,11 +6,10 @@ and **Linux**.
 
 > This is not an official FiiO project and is not affiliated with FiiO in any way.
 
-<p align="center">
-  <img src="docs/screenshots/android-overview.webp" width="32%" alt="Overview with battery levels, ambient mode and equalizer">
-  <img src="docs/screenshots/android-equalizer.webp" width="32%" alt="Parametric equalizer with ten bands">
-  <img src="docs/screenshots/android-autoeq.webp" width="32%" alt="Searching the AutoEq database">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.webp">
+  <img src="docs/screenshots/overview.webp" alt="Overview of the desktop app and the Android app">
+</picture>
 
 > [!NOTE]
 > **To everyone who wants to fork this project, and to FiiO, in case someone from the company is reading this:**
@@ -61,6 +60,32 @@ f… y…"
 > **Only the UTWS5 (2025) is supported.** Other UTWS models are untested and may use different commands, so
 > please do not use the app with them.
 
+## Help add other devices
+
+I'm willing to add support for other devices if you send me Bluetooth recordings (HCI snoop logs) of FiiO's own
+app together with a table that documents what you did. Without the table I can't tell which command belongs
+to which action.
+
+1. On an Android phone, turn on **Enable Bluetooth HCI snoop log** in the developer options, then turn Bluetooth
+   off and on again.
+2. Open FiiO's own app and change **one setting at a time**, a few seconds apart. Write down each step.
+3. Create a bug report in the developer options (or run `adb bugreport`). On most phones the log is in the ZIP
+   file as `btsnoop_hci.log`.
+
+| Time | Action in FiiO's app | Old value | New value |
+|---|---|---|---|
+| 14:03:10 | Connected to the device | – | – |
+| 14:03:25 | EQ preset | Jazz | Pop |
+| 14:03:40 | Media volume | 15 | 16 |
+
+Please also state the exact device model, its firmware version and the version of FiiO's app.
+
+> [!CAUTION]
+> **Do not post these logs publicly.** They can contain Bluetooth addresses and keys, device names, contacts and
+> other private data, and the bug report contains even more. Record with only the one device connected, send just
+> `btsnoop_hci.log` and never the whole bug report. Open an [issue](https://github.com/OMNIDROID2995/utws-control/issues)
+> with the model and your table first, then we'll find a private way to send the log.
+
 ## Open source
 
 This is an open source project. You can read and check all of the code. Everything here is out in the open,
@@ -71,6 +96,11 @@ suggestions and so on are very welcome.
 
 ### Android
 
+<p align="center">
+  <img src="docs/screenshots/android-overview.webp" width="32%" alt="Overview with battery levels, ambient mode and equalizer">
+  <img src="docs/screenshots/android-equalizer.webp" width="32%" alt="Parametric equalizer with ten bands">
+  <img src="docs/screenshots/android-autoeq.webp" width="32%" alt="Searching the AutoEq database">
+</p>
 <p align="center">
   <img src="docs/screenshots/android-ambient.webp" width="32%" alt="Ambient mode with 16 levels">
   <img src="docs/screenshots/android-dac-filter.webp" width="32%" alt="DAC filters with impulse responses">
@@ -86,11 +116,6 @@ suggestions and so on are very welcome.
 
 <details>
 <summary>More desktop screenshots</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-overview-dark.webp">
-  <img src="docs/screenshots/desktop-overview.webp" alt="Overview with battery levels and quick access">
-</picture>
 
 ![DAC filters with impulse responses](docs/screenshots/desktop-dac-filter.webp)
 
@@ -114,6 +139,12 @@ The translations have not been reviewed by native speakers. Corrections are welc
 
 Ready-made packages (APK for Android, pacman package for Arch Linux) are on the
 [releases page](https://github.com/OMNIDROID2995/utws-control/releases).
+
+> [!TIP]
+> **For the best experience on Android**, allow the app to run in the background without restrictions: open the
+> app's page in the Android settings, go to the battery settings, allow background usage and choose
+> **Unrestricted**. The exact names differ between manufacturers. Otherwise Android may stop the app and with it
+> the connection to the amplifier.
 
 ## One app at a time
 
