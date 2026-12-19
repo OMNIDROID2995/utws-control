@@ -1,0 +1,1991 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: utws-control\n"
+"Report-Msgid-Bugs-To: utws-control\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/utws5/model.py:36
+msgid "Dieser Rechner hat kein Bluetooth."
+msgstr "这台电脑没有蓝牙。"
+
+#: src/utws5/model.py:37
+msgid "Bluetooth ist ausgeschaltet."
+msgstr "蓝牙已关闭。"
+
+#: src/utws5/model.py:38
+msgid "Es ist noch kein Gerät ausgewählt."
+msgstr "尚未选择设备。"
+
+#: src/utws5/model.py:39
+msgid "Keine Verbindung zum Steuerkanal. Ist der UTWS5 eingeschaltet und mit diesem Rechner verbunden? Der Kanal kann nur von einer App genutzt werden – eine Steuer-App auf dem Telefon muss dort vorher getrennt sein."
+msgstr "无法连接控制通道。UTWS5 是否已开机并连接到这台电脑？该通道同一时间只能由一个应用使用，手机上的控制应用需要先断开连接。"
+
+#: src/utws5/model.py:41
+msgid "Das Gerät hat auf die Begrüßung nicht geantwortet."
+msgstr "设备没有响应握手请求。"
+
+#: src/utws5/model.py:42
+msgid "Der Verstärker reagiert nicht auf Befehle. Lege ihn kurz in die Ladeschale und verbinde dann neu."
+msgstr "放大器对命令没有反应。请将它短暂放入充电盒，然后重新连接。"
+
+#: src/utws5/model.py:43
+msgid "Die Verbindung wurde getrennt."
+msgstr "连接已断开。"
+
+#: src/utws5/model.py:81
+#, python-brace-format
+msgid "Die Datei enthält {total} Filter, das Gerät hat zehn Bänder. Die {dropped} schwächsten wurden weggelassen."
+msgstr "文件包含 {total} 个滤波器，而设备只有十个频段。已舍弃影响最小的 {dropped} 个。"
+
+#: src/utws5/model.py:84
+#, python-brace-format
+msgid "Nicht unterstützte Filtertypen wurden übersprungen: {types}"
+msgstr "已跳过不支持的滤波器类型：{types}"
+
+#: src/utws5/model.py:86
+#, python-format
+msgid "%d Wert lag außerhalb der Gerätegrenzen und wurde begrenzt."
+msgid_plural "%d Werte lagen außerhalb der Gerätegrenzen und wurden begrenzt."
+msgstr[0] "%d 个数值超出设备范围，已自动限制。"
+
+#: src/utws5/model.py:89
+#, python-brace-format
+msgid "GraphicEQ-Kurve auf zehn feste Bänder angenähert, größte Abweichung {error} dB. Ein ParametricEQ-Export derselben Quelle ist genauer."
+msgstr "GraphicEQ 曲线已用十个固定频段近似，最大偏差 {error} dB。使用同一来源的 ParametricEQ 导出文件会更准确。"
+
+#: src/utws5/model.py:97
+msgid "Klassik"
+msgstr "古典"
+
+#: src/utws5/model.py:177
+msgid "Verbunden"
+msgstr "已连接"
+
+#: src/utws5/model.py:179
+msgid "Verstärker startet neu …"
+msgstr "放大器正在重启…"
+
+#: src/utws5/model.py:181
+msgid "Verbinde …"
+msgstr "正在连接…"
+
+#: src/utws5/model.py:182 src/utws5/ui/eq.py:552
+msgid "Nicht verbunden"
+msgstr "未连接"
+
+#: src/utws5/model.py:228
+msgid "Der Verstärker hat einen Wert nicht übernommen. Die Anzeige zeigt jetzt, was im Verstärker steht."
+msgstr "放大器没有接受某个数值。现在显示的是放大器中的实际内容。"
+
+#: src/utws5/model.py:231
+msgid "Codec-Auswahl übernommen"
+msgstr "编解码器选择已生效"
+
+#: src/utws5/model.py:233
+msgid "Der Verstärker hat sich nach dem Neustart nicht wieder gemeldet."
+msgstr "放大器重启后没有恢复连接。"
+
+#: src/utws5/model.py:235
+msgid "Der Verstärker hat die Codec-Auswahl nicht übernommen."
+msgstr "放大器没有接受编解码器选择。"
+
+#: src/utws5/model.py:241
+#, python-brace-format
+msgid "„{name}“ in Slot {slot} geladen"
+msgstr "已将“{name}”载入槽位 {slot}"
+
+#: src/utws5/model.py:243
+msgid "der Name konnte nicht gespeichert werden"
+msgstr "无法保存名称"
+
+#: src/utws5/model.py:246
+msgid "Das Laden in den Verstärker ist fehlgeschlagen. Der Slot zeigt, was jetzt im Verstärker steht."
+msgstr "载入放大器失败。槽位显示的是放大器中现在的内容。"
+
+#: src/utws5/model.py:254
+msgid "Der Name konnte nicht im Verstärker gespeichert werden."
+msgstr "无法将名称保存到放大器。"
+
+#: src/utws5/model.py:256
+msgid "Lange Preset-Namen sind eingerichtet."
+msgstr "长预设名称已设置好。"
+
+#: src/utws5/model.py:257
+msgid "Der Namensspeicher konnte nicht eingerichtet werden."
+msgstr "无法设置名称存储区。"
+
+#: src/utws5/model.py:259
+msgid "Der Verstärker wurde ausgeschaltet."
+msgstr "放大器已关机。"
+
+#: src/utws5/model.py:261
+msgid "Kopplung zurückgesetzt. Der Verstärker muss mit allen Geräten neu gekoppelt werden."
+msgstr "配对已重置。放大器需要与所有设备重新配对。"
+
+#: src/utws5/model.py:263
+msgid "Der Verstärker hat den Befehl nicht bestätigt."
+msgstr "放大器没有确认该命令。"
+
+#: src/utws5/model.py:324
+msgid "Der UTWS5 ist nicht erreichbar. Ist er eingeschaltet und aus der Ladeschale genommen?"
+msgstr "无法连接 UTWS5。它是否已开机并从充电盒中取出？"
+
+#: src/utws5/model.py:431
+msgid "Equalizer ist aus – der Verstärker bleibt unverändert."
+msgstr "均衡器已关闭，放大器内容保持不变。"
+
+#: src/utws5/model.py:634 src/utws5/ui/window.py:414
+msgid "Der UTWS5 ist nicht verbunden."
+msgstr "UTWS5 未连接。"
+
+#: src/utws5/model.py:638
+msgid "Der Equalizer wird noch gelesen. Bitte gleich noch einmal versuchen."
+msgstr "仍在读取均衡器，请稍后再试。"
+
+#: src/utws5/model.py:650
+#, python-brace-format
+msgid "„{name}“ in der Bibliothek gesichert"
+msgstr "“{name}”已保存到曲线库"
+
+#: src/utws5/model.py:679
+msgid "Dafür muss der UTWS5 verbunden sein und ein anderes Preset als UserEq3 aktiv sein."
+msgstr "需要先连接 UTWS5，并启用 UserEq3 以外的预设。"
+
+#: src/utws5/model.py:688
+msgid "Kein Text zum Einlesen gefunden."
+msgstr "没有找到可导入的文本。"
+
+#: src/utws5/model.py:689
+msgid "Darin wurden keine EQ-Filter erkannt."
+msgstr "其中没有识别到 EQ 滤波器。"
+
+#: src/utws5/model.py:690
+msgid "Die JSON-Datei ist kein Profil dieser App."
+msgstr "这个 JSON 文件不是本应用的方案。"
+
+#: src/utws5/model.py:704
+msgid "Die Datei konnte nicht gelesen werden."
+msgstr "无法读取文件。"
+
+#: src/utws5/model.py:706 src/utws5/ui/window.py:326
+msgid "Importiertes Profil"
+msgstr "导入的方案"
+
+#: src/utws5/model.py:720
+#, python-format
+msgid "%d Profil importiert"
+msgid_plural "%d Profile importiert"
+msgstr[0] "已导入 %d 个方案"
+
+#: src/utws5/model.py:720
+msgid "Profil importiert"
+msgstr "方案已导入"
+
+#: src/utws5/model.py:769
+msgid "Das Profil konnte nicht geladen werden."
+msgstr "无法下载该方案。"
+
+#: src/utws5/model.py:780
+msgid "Gespeichert"
+msgstr "已保存"
+
+#: src/utws5/model.py:782
+msgid "Die Datei konnte nicht geschrieben werden."
+msgstr "无法写入文件。"
+
+#: src/utws5/ui/ambient.py:20
+#, python-brace-format
+msgid "Der Knopf am Gerät (links 3×) kennt nur Stufe {level}. Höhere Stufen gibt es nur hier."
+msgstr "设备上的按键（左侧按 3 次）只能使用 {level} 级。更高的级别只能在这里设置。"
+
+#: src/utws5/ui/ambient.py:22
+msgid "Durchhören"
+msgstr "环境声透传"
+
+#: src/utws5/ui/ambient.py:25
+msgid "Pegel"
+msgstr "强度"
+
+#: src/utws5/ui/ambient.py:26
+#, python-brace-format
+msgid "Stufe {level}"
+msgstr "{level} 级"
+
+#: src/utws5/ui/ambient.py:32 src/utws5/ui/device.py:82
+msgid "Verhalten"
+msgstr "行为"
+
+#: src/utws5/ui/ambient.py:34
+msgid "Nach dem Einschalten wiederherstellen"
+msgstr "开机后恢复"
+
+#: src/utws5/ui/ambient.py:35
+msgid "Der UTWS5 vergisst den Pegel beim Ausschalten. Die App setzt ihn nach jedem Verbinden neu."
+msgstr "UTWS5 关机后会忘记强度。应用会在每次连接后重新设置。"
+
+#: src/utws5/ui/ambient.py:38
+msgid "Knopf nutzt meinen Pegel"
+msgstr "按键使用我的强度"
+
+#: src/utws5/ui/ambient.py:39
+#, python-brace-format
+msgid "Schaltet der Knopf Ambient ein, wird statt Stufe {level} dein Pegel gesetzt. Dafür muss die App laufen – auch im Hintergrund."
+msgstr "用按键开启环境声时，会使用你设置的强度，而不是 {level} 级。为此应用需要保持运行，在后台运行也可以。"
+
+#: src/utws5/ui/ambient.py:42
+msgid "Sprachoptimiertes Profil halten"
+msgstr "保持语音优化模式"
+
+#: src/utws5/ui/ambient.py:46
+msgid "Hält die Wiedergabekette des Verstärkers aktiv. Das Durchhören klingt dann wie während der Wiedergabe: klar und auf Sprachverständlichkeit ausgelegt. Ohne diese Option klingt es bei pausierter Wiedergabe dumpfer, aber natürlicher."
+msgstr "让放大器的播放通路保持工作。这样环境声听起来就和播放音乐时一样：清晰，并针对语音做了优化。不开启时，暂停播放后环境声会较闷，但更自然。"
+
+#: src/utws5/ui/ambient.py:48
+msgid "Nicht verfügbar – dafür wird pw-cat (Paket pipewire-audio) oder pacat (Paket libpulse) gebraucht."
+msgstr "不可用：需要 pw-cat（软件包 pipewire-audio）或 pacat（软件包 libpulse）。"
+
+#: src/utws5/ui/ambient.py:70
+msgid "Ausgeschaltet"
+msgstr "已关闭"
+
+#: src/utws5/ui/ambient.py:70
+msgid "Umgebung wird über die Mikrofone eingespielt"
+msgstr "通过麦克风收听周围的声音"
+
+#: src/utws5/ui/app.py:50
+msgid "Ohne Fenster im Hintergrund starten (für den Start beim Anmelden)"
+msgstr "在后台启动，不显示窗口（用于登录时启动）"
+
+#: src/utws5/ui/app.py:51
+msgid "Version ausgeben"
+msgstr "显示版本"
+
+#: src/utws5/ui/app.py:68
+msgid "keine grafische Sitzung gefunden."
+msgstr "未找到图形会话。"
+
+#: src/utws5/ui/app.py:147
+#, python-brace-format
+msgid "{app} läuft im Hintergrund weiter"
+msgstr "{app} 继续在后台运行"
+
+#: src/utws5/ui/app.py:148
+msgid "Die Verbindung zum UTWS5 bleibt bestehen. Zum Öffnen die App erneut starten."
+msgstr "与 UTWS5 的连接会保持。再次启动应用即可打开窗口。"
+
+#: src/utws5/ui/app.py:149 src/utws5/ui/app.py:223 src/utws5/ui/dialogs.py:439
+#: src/utws5/ui/window.py:61
+msgid "Beenden"
+msgstr "退出"
+
+#: src/utws5/ui/app.py:191
+#, python-brace-format
+msgid "{app} öffnen"
+msgstr "打开 {app}"
+
+#: src/utws5/ui/app.py:197
+#, python-brace-format
+msgid "Akku: L {left} · R {right}"
+msgstr "电量：L {left} · R {right}"
+
+#: src/utws5/ui/app.py:199 src/utws5/ui/home.py:142
+#, python-brace-format
+msgid "Codec: {name}"
+msgstr "编解码器：{name}"
+
+#: src/utws5/ui/app.py:204 src/utws5/ui/window.py:24
+msgid "Ambient"
+msgstr "环境声"
+
+#: src/utws5/ui/app.py:204
+#, python-brace-format
+msgid "Ambient · Stufe {level}"
+msgstr "环境声 · {level} 级"
+
+#: src/utws5/ui/app.py:207 src/utws5/ui/dialogs.py:441 src/utws5/ui/home.py:76
+#: src/utws5/ui/window.py:25
+msgid "Equalizer"
+msgstr "均衡器"
+
+#: src/utws5/ui/app.py:220 src/utws5/ui/device.py:260
+#: src/utws5/ui/window.py:402
+msgid "Trennen"
+msgstr "断开连接"
+
+#: src/utws5/ui/app.py:222 src/utws5/ui/device.py:264
+#: src/utws5/ui/window.py:402 src/utws5/ui/window.py:414
+msgid "Verbinden"
+msgstr "连接"
+
+#: src/utws5/ui/audio.py:18
+msgid "Lineare Phase, steile Flanke. Der Frequenzgang bleibt bis 20 kHz gerade und Spiegelfrequenzen werden am stärksten unterdrückt; dafür schwingt der Impuls vor und nach."
+msgstr "线性相位，陡峭滚降。频率响应在 20 kHz 以内保持平直，镜像频率抑制最强；代价是脉冲前后都会出现振铃。"
+
+#: src/utws5/ui/audio.py:20
+msgid "Passt zu jedem Codec und ist die sichere Wahl für SBC, AAC und aptX (44,1/48 kHz)."
+msgstr "适合所有编解码器，是 SBC、AAC 和 aptX（44.1/48 kHz）的稳妥选择。"
+
+#: src/utws5/ui/audio.py:21
+msgid "Alles – nach gängiger Meinung besonders dichte, schnelle, höhenreiche Musik wie Elektronik, Metal und moderner Pop."
+msgstr "各类音乐皆可。一般认为尤其适合密集、快速、高频丰富的音乐，如电子、金属和现代流行。"
+
+#: src/utws5/ui/audio.py:22
+msgid "Lineare Phase, flache Flanke. Kaum Vor- und Nachschwingen, dafür fallen die obersten Höhen bei 44,1/48 kHz leicht ab (etwa −3 dB bei 18,5 bis 20 kHz) und Spiegelfrequenzen werden schwächer gedämpft."
+msgstr "线性相位，平缓滚降。几乎没有前后振铃，但在 44.1/48 kHz 下最高频会略微下降（18.5 至 20 kHz 约 −3 dB），镜像频率的衰减也较弱。"
+
+#: src/utws5/ui/audio.py:24
+msgid "Am sinnvollsten mit 96-kHz-Streams (LDAC mit 990 kbit/s, LHDC, aptX Adaptive): Dort liegt der Abfall oberhalb des Hörbereichs."
+msgstr "最适合 96 kHz 音频流（990 kbit/s 的 LDAC、LHDC、aptX Adaptive）：此时滚降位于可听范围之外。"
+
+#: src/utws5/ui/audio.py:25
+msgid "Geschmackssache: helle oder scharf abgemischte Aufnahmen, Stimmen, entspanntes Hören."
+msgstr "取决于个人喜好：偏亮或刺耳的录音、人声、轻松聆听。"
+
+#: src/utws5/ui/audio.py:26
+msgid "Minimalphasig, steile Flanke. Derselbe gerade Frequenzgang wie Sharp, aber ohne Vorschwingen – der Impuls klingt nur nach. Kürzeste Verzögerung im DAC, bei Bluetooth ohne Belang."
+msgstr "最小相位，陡峭滚降。频率响应与 Sharp 同样平直，但没有前振铃，脉冲只有后振铃。DAC 内延迟最短，不过对蓝牙来说没有实际影响。"
+
+#: src/utws5/ui/audio.py:28
+msgid "Gute Wahl für SBC, AAC und aptX (44,1/48 kHz), vor allem bei laut gemasterten Aufnahmen."
+msgstr "适合 SBC、AAC 和 aptX（44.1/48 kHz），尤其是响度较高的录音。"
+
+#: src/utws5/ui/audio.py:29
+msgid "Geschmackssache: impulsreiche Musik – Pop, Rock, Schlagzeug, gezupfte Saiten."
+msgstr "取决于个人喜好：瞬态丰富的音乐，如流行、摇滚、鼓、拨弦乐器。"
+
+#: src/utws5/ui/audio.py:30
+msgid "Minimalphasig, flache Flanke. Kürzeste Impulsantwort ohne Vorschwingen; wie bei Slow fallen die obersten Höhen bei 44,1/48 kHz leicht ab und Spiegelfrequenzen bleiben stärker stehen."
+msgstr "最小相位，平缓滚降。脉冲响应最短且没有前振铃；与 Slow 一样，在 44.1/48 kHz 下最高频略微下降，残留的镜像频率较多。"
+
+#: src/utws5/ui/audio.py:32
+msgid "Am besten mit 96-kHz-Streams (LDAC mit 990 kbit/s, LHDC, aptX Adaptive)."
+msgstr "最适合 96 kHz 音频流（990 kbit/s 的 LDAC、LHDC、aptX Adaptive）。"
+
+#: src/utws5/ui/audio.py:33
+msgid "Geschmackssache: akustische Aufnahmen, Klassik, Jazz – gilt als natürlich und warm."
+msgstr "取决于个人喜好：原声录音、古典、爵士。一般认为自然、温暖。"
+
+#: src/utws5/ui/audio.py:52
+msgid "Impulsantwort über Abtastwerte"
+msgstr "脉冲响应（横轴为采样点）"
+
+#: src/utws5/ui/audio.py:54
+msgid "Codec"
+msgstr "编解码器"
+
+#: src/utws5/ui/audio.py:54
+msgid "Musik"
+msgstr "音乐"
+
+#: src/utws5/ui/audio.py:73 src/utws5/ui/eq.py:147 src/utws5/ui/eq.py:443
+msgid "aktiv"
+msgstr "使用中"
+
+#: src/utws5/ui/audio.py:87 src/utws5/ui/home.py:90
+msgid "Lautstärke"
+msgstr "音量"
+
+#: src/utws5/ui/audio.py:88 src/utws5/ui/home.py:91
+msgid "Medienlautstärke"
+msgstr "媒体音量"
+
+#: src/utws5/ui/audio.py:89
+msgid "Anruflautstärke"
+msgstr "通话音量"
+
+#: src/utws5/ui/audio.py:90
+msgid "Ansagen und Töne"
+msgstr "语音提示和提示音"
+
+#: src/utws5/ui/audio.py:91
+msgid "Balance"
+msgstr "左右平衡"
+
+#: src/utws5/ui/audio.py:104
+msgid "DAC-Tiefpassfilter"
+msgstr "DAC 低通滤波器"
+
+#: src/utws5/ui/audio.py:105
+msgid "Das Digitalfilter des Wandlers (AK4332). Es bestimmt, wie der Verstärker das Signal oberhalb des Hörbereichs abschneidet. Ein Klick stellt sofort um."
+msgstr "转换器（AK4332）的数字滤波器，决定放大器如何截断可听范围以上的信号。点击后立即切换。"
+
+#: src/utws5/ui/audio.py:115
+msgid "Die Unterschiede sind klein; FiiO selbst spricht von leichten Anpassungen. Bei SBC, AAC und aptX begrenzt schon der Codec die Höhen (etwa 16 bis 19 kHz), bei 96-kHz-Streams verhalten sich alle vier Filter im Hörbereich praktisch gleich. Technische Angaben nach dem Datenblatt des AK4332; die Musik-Tipps sind verbreitete Hörgewohnheit, keine Messung. Die Kurven sind schematisch."
+msgstr "差别很小，FiiO 自己也只称之为细微调整。使用 SBC、AAC 和 aptX 时，编解码器本身已限制高频（约 16 至 19 kHz）；使用 96 kHz 音频流时，四种滤波器在可听范围内几乎没有区别。技术参数来自 AK4332 数据手册；音乐建议只是常见的听感经验，并非测量结果。曲线为示意图。"
+
+#: src/utws5/ui/audio.py:124
+msgid "Codecs des IEM-Verstärkers"
+msgstr "IEM 放大器的编解码器"
+
+#: src/utws5/ui/audio.py:125
+msgid "Legt fest, welche Bluetooth-Codecs der Verstärker anbietet. SBC ist immer dabei. Welcher Codec benutzt wird, handeln Verstärker und Zuspieler beim Verbinden aus."
+msgstr "设置放大器提供哪些蓝牙编解码器。SBC 始终可用。实际使用哪一种，由放大器和音源设备在连接时协商决定。"
+
+#: src/utws5/ui/audio.py:127
+msgid "Gerade verwendet"
+msgstr "当前使用"
+
+#: src/utws5/ui/audio.py:136
+msgid "Auswahl übernehmen …"
+msgstr "应用选择…"
+
+#: src/utws5/ui/audio.py:142
+msgid "Ansagen"
+msgstr "语音提示"
+
+#: src/utws5/ui/audio.py:143
+msgid "Sprache der Ansagen"
+msgstr "语音提示语言"
+
+#: src/utws5/ui/audio.py:143
+msgid "Stimme für „Power on“, „Connected“ und Ähnliches"
+msgstr "“Power on”“Connected”等提示的语音"
+
+#: src/utws5/ui/audio.py:144
+msgid "Chinesisch (Mandarin)"
+msgstr "中文（普通话）"
+
+#: src/utws5/ui/audio.py:144
+msgid "Englisch"
+msgstr "英语"
+
+#: src/utws5/ui/audio.py:193
+msgid "Codec-Auswahl ändern?"
+msgstr "更改编解码器选择？"
+
+#: src/utws5/ui/audio.py:194
+#, python-brace-format
+msgid "Der Verstärker bietet danach an: {codecs}."
+msgstr "之后放大器将提供：{codecs}。"
+
+#: src/utws5/ui/audio.py:195
+msgid "Dafür startet er neu. Verbindung und Wiedergabe brechen für etwa 15 Sekunden ab; UTWS Control verbindet danach von selbst wieder."
+msgstr "为此放大器需要重启。连接和播放会中断约 15 秒，之后 UTWS Control 会自动重新连接。"
+
+#: src/utws5/ui/audio.py:197
+msgid "Übernehmen und neu starten"
+msgstr "应用并重启"
+
+#: src/utws5/ui/device.py:19
+msgid "1× drücken"
+msgstr "按 1 次"
+
+#: src/utws5/ui/device.py:19
+msgid "2 s halten"
+msgstr "按住 2 秒"
+
+#: src/utws5/ui/device.py:19
+msgid "2× drücken"
+msgstr "按 2 次"
+
+#: src/utws5/ui/device.py:19
+msgid "3× drücken"
+msgstr "按 3 次"
+
+#: src/utws5/ui/device.py:22
+msgid "Wiedergabe starten · Lauter · Anruf annehmen"
+msgstr "开始播放 · 音量加 · 接听来电"
+
+#: src/utws5/ui/device.py:22
+msgid "Wiedergabe starten · Leiser · Anruf annehmen"
+msgstr "开始播放 · 音量减 · 接听来电"
+
+#: src/utws5/ui/device.py:23
+msgid "Pause · Anruf ablehnen"
+msgstr "暂停 · 拒接来电"
+
+#: src/utws5/ui/device.py:23
+msgid "Sprachassistent · Anruf ablehnen"
+msgstr "语音助手 · 拒接来电"
+
+#: src/utws5/ui/device.py:24
+msgid "Ambient ein/aus (inoffiziell, von FiiO nicht dokumentiert)"
+msgstr "环境声开/关（非官方功能，FiiO 未说明）"
+
+#: src/utws5/ui/device.py:25
+msgid "Nächster Titel · Auflegen"
+msgstr "下一首 · 挂断"
+
+#: src/utws5/ui/device.py:25
+msgid "Vorheriger Titel · Auflegen"
+msgstr "上一首 · 挂断"
+
+#: src/utws5/ui/device.py:29
+msgid "Wiedergabe fortsetzen · Lauter · Anruf annehmen"
+msgstr "继续播放 · 音量加 · 接听来电"
+
+#: src/utws5/ui/device.py:29
+msgid "Wiedergabe fortsetzen · Leiser · Anruf annehmen"
+msgstr "继续播放 · 音量减 · 接听来电"
+
+#: src/utws5/ui/device.py:30
+msgid "Pause"
+msgstr "暂停"
+
+#: src/utws5/ui/device.py:31
+msgid "Ambient ein/aus"
+msgstr "环境声开/关"
+
+#: src/utws5/ui/device.py:31 src/utws5/ui/device.py:38
+msgid "Sprachassistent"
+msgstr "语音助手"
+
+#: src/utws5/ui/device.py:32
+msgid "Nächster Titel · Auflegen · Anruf ablehnen"
+msgstr "下一首 · 挂断 · 拒接来电"
+
+#: src/utws5/ui/device.py:32
+msgid "Vorheriger Titel · Auflegen · Anruf ablehnen"
+msgstr "上一首 · 挂断 · 拒接来电"
+
+#: src/utws5/ui/device.py:36
+msgid "Wiedergabe/Pause · Anruf annehmen/auflegen"
+msgstr "播放/暂停 · 接听/挂断"
+
+#: src/utws5/ui/device.py:37
+msgid "Nächster Titel · Anruf ablehnen"
+msgstr "下一首 · 拒接来电"
+
+#: src/utws5/ui/device.py:37
+msgid "Vorheriger Titel · Anruf ablehnen"
+msgstr "上一首 · 拒接来电"
+
+#: src/utws5/ui/device.py:39
+msgid "1× drücken, dann halten"
+msgstr "按 1 次后再按住"
+
+#: src/utws5/ui/device.py:39
+msgid "Lauter"
+msgstr "音量加"
+
+#: src/utws5/ui/device.py:39
+msgid "Leiser"
+msgstr "音量减"
+
+#: src/utws5/ui/device.py:43
+msgid "Ausgeschaltet 2 s halten"
+msgstr "关机状态下按住 2 秒"
+
+#: src/utws5/ui/device.py:43
+msgid "Einschalten"
+msgstr "开机"
+
+#: src/utws5/ui/device.py:44
+msgid "5 s halten"
+msgstr "按住 5 秒"
+
+#: src/utws5/ui/device.py:44 src/utws5/ui/device.py:172
+#: src/utws5/ui/sysaudio.py:116
+msgid "Ausschalten"
+msgstr "关机"
+
+#: src/utws5/ui/device.py:64 src/utws5/ui/home.py:21
+#: src/utws5/ui/widgets.py:104
+msgid "Links"
+msgstr "左"
+
+#: src/utws5/ui/device.py:64 src/utws5/ui/home.py:21
+#: src/utws5/ui/widgets.py:104
+msgid "Rechts"
+msgstr "右"
+
+#: src/utws5/ui/device.py:83
+msgid "Status-LEDs"
+msgstr "状态指示灯"
+
+#: src/utws5/ui/device.py:85
+msgid "Automatisch ausschalten"
+msgstr "自动关机"
+
+#: src/utws5/ui/device.py:92
+msgid "Tastenbelegung"
+msgstr "按键功能"
+
+#: src/utws5/ui/device.py:93
+msgid "So sind die Tasten der beiden Verstärker gerade belegt. Die App ändert die Belegung nie."
+msgstr "这是两只放大器按键目前的功能。应用绝不会更改它们。"
+
+#: src/utws5/ui/device.py:97
+msgid "Nur mit der dritten Belegung der FiiO-App („Button function 3“) schaltet der linke Verstärker mit dreimal Drücken den Ambient-Modus. Stelle sie in der Original-App von FiiO zurück."
+msgstr "只有使用 FiiO 应用中的第三种按键方案（“Button function 3”），左侧放大器按三次才能切换环境声模式。请在 FiiO 官方应用中改回该方案。"
+
+#: src/utws5/ui/device.py:104
+msgid "Belegung nach den Hilfetexten von FiiO (UTWS5) und der Kurzanleitung des UTWS5 2025. Der Dreifachdruck links für Ambient ist nicht dokumentiert, funktioniert aber mit dieser Belegung."
+msgstr "按键功能依据 FiiO 的帮助文本（UTWS5）和 UTWS5 2025 快速入门指南。左侧按三次切换环境声没有官方说明，但在此方案下有效。"
+
+#: src/utws5/ui/device.py:109
+msgid "IEM-Verstärker"
+msgstr "IEM 放大器"
+
+#: src/utws5/ui/device.py:110
+msgid "Verstärker ausschalten …"
+msgstr "关闭放大器…"
+
+#: src/utws5/ui/device.py:112
+msgid "Kopplung zurücksetzen …"
+msgstr "重置配对…"
+
+#: src/utws5/ui/device.py:119
+msgid "Verbindung"
+msgstr "连接"
+
+#: src/utws5/ui/device.py:120 src/utws5/ui/window.py:27
+msgid "Gerät"
+msgstr "设备"
+
+#: src/utws5/ui/device.py:121
+msgid "Gerät wählen …"
+msgstr "选择设备…"
+
+#: src/utws5/ui/device.py:124
+msgid "Steuerkanal"
+msgstr "控制通道"
+
+#: src/utws5/ui/device.py:132
+msgid "App"
+msgstr "应用"
+
+#: src/utws5/ui/device.py:136
+msgid "Sprache"
+msgstr "语言"
+
+#: src/utws5/ui/device.py:137
+msgid "Systemsprache"
+msgstr "系统语言"
+
+#: src/utws5/ui/device.py:140
+msgid "Beim Schließen im Hintergrund weiterlaufen"
+msgstr "关闭窗口后继续在后台运行"
+
+#: src/utws5/ui/device.py:141
+msgid "Das Fenster zu schließen beendet die App nicht: Verbindung und Symbol im Benachrichtigungsbereich bleiben. Beendet wird über „Beenden“ im Menü oder Strg+Q."
+msgstr "关闭窗口不会退出应用：连接和系统托盘图标都会保留。要退出，请使用菜单中的“退出”或 Ctrl+Q。"
+
+#: src/utws5/ui/device.py:144
+msgid "Beim Anmelden starten"
+msgstr "登录时启动"
+
+#: src/utws5/ui/device.py:152
+msgid "Diagnose"
+msgstr "诊断"
+
+#: src/utws5/ui/device.py:153 src/utws5/ui/dialogs.py:437
+#: src/utws5/ui/window.py:57
+msgid "Neu vom Gerät lesen"
+msgstr "重新从设备读取"
+
+#: src/utws5/ui/device.py:155
+msgid "Gesendete und empfangene GAIA-Frames"
+msgstr "发送和接收的 GAIA 帧"
+
+#: src/utws5/ui/device.py:155 src/utws5/ui/dialogs.py:247
+msgid "Protokoll"
+msgstr "日志"
+
+#: src/utws5/ui/device.py:170
+msgid "Verstärker ausschalten?"
+msgstr "关闭放大器？"
+
+#: src/utws5/ui/device.py:171
+msgid "Beide Verstärker schalten sich aus und die Verbindung endet. Zum Einschalten die Taste an jedem Verstärker zwei Sekunden halten."
+msgstr "两只放大器都会关机，连接随之断开。要开机，请分别按住每只放大器的按键两秒。"
+
+#: src/utws5/ui/device.py:176
+msgid "Kopplung zurücksetzen?"
+msgstr "重置配对？"
+
+#: src/utws5/ui/device.py:177
+msgid "Der Verstärker löscht seine gesamte Kopplungsliste. Danach kann sich kein Gerät mehr mit ihm verbinden – auch dieser Rechner und dein Telefon nicht –, bis es neu gekoppelt wurde. Dazu den UTWS5 auf jedem Gerät aus der Bluetooth-Liste entfernen und neu koppeln."
+msgstr "放大器会清除全部配对记录。此后任何设备都无法与它连接，包括这台电脑和你的手机，直到重新配对。重新配对前，请在每台设备的蓝牙列表中移除 UTWS5。"
+
+#: src/utws5/ui/device.py:180
+msgid "Kopplung zurücksetzen"
+msgstr "重置配对"
+
+#: src/utws5/ui/device.py:181
+msgid "Mir ist klar, dass danach alle Geräte neu gekoppelt werden müssen."
+msgstr "我知道之后所有设备都必须重新配对。"
+
+#: src/utws5/ui/device.py:200
+msgid "Sprache geändert"
+msgstr "语言已更改"
+
+#: src/utws5/ui/device.py:201
+msgid "Die neue Sprache gilt nach einem Neustart der App. Die Verbindung zum Verstärker wird dabei kurz getrennt."
+msgstr "重启应用后新语言才会生效。期间与放大器的连接会短暂中断。"
+
+#: src/utws5/ui/device.py:202
+msgid "Später"
+msgstr "稍后"
+
+#: src/utws5/ui/device.py:203
+msgid "Jetzt neu starten"
+msgstr "立即重启"
+
+#: src/utws5/ui/device.py:225
+msgid "Der Autostart-Eintrag konnte nicht geschrieben werden."
+msgstr "无法写入自动启动项。"
+
+#: src/utws5/ui/device.py:254 src/utws5/ui/window.py:392
+msgid "Kein Gerät gewählt"
+msgstr "未选择设备"
+
+#: src/utws5/ui/device.py:259
+msgid "„Trennen“ gibt den Steuerkanal frei, z. B. für die App auf dem Telefon"
+msgstr "“断开连接”会释放控制通道，例如供手机上的应用使用"
+
+#: src/utws5/ui/device.py:260 src/utws5/ui/dialogs.py:28
+#: src/utws5/ui/dialogs.py:58 src/utws5/ui/dialogs.py:117
+#: src/utws5/ui/sysaudio.py:489 src/utws5/ui/sysaudio.py:540
+#: src/utws5/ui/sysaudio.py:573 src/utws5/ui/window.py:402
+msgid "Abbrechen"
+msgstr "取消"
+
+#: src/utws5/ui/device.py:277
+msgid "Es gibt schon einen Autostart-Eintrag, der beim Anmelden das Fenster öffnet. Einschalten ersetzt ihn durch einen Start im Hintergrund."
+msgstr "已有一个自动启动项会在登录时打开窗口。开启此选项后，将改为在后台启动。"
+
+#: src/utws5/ui/device.py:280
+msgid "Startet ohne Fenster im Hintergrund"
+msgstr "在后台启动，不显示窗口"
+
+#: src/utws5/ui/dialogs.py:23 src/utws5/ui/dialogs.py:102
+msgid "Name"
+msgstr "名称"
+
+#: src/utws5/ui/dialogs.py:75
+msgid "Profil löschen?"
+msgstr "删除方案？"
+
+#: src/utws5/ui/dialogs.py:76
+#, python-brace-format
+msgid "„{name}“ wird aus der Bibliothek entfernt – auch auf den Geräten, mit denen abgeglichen wird. Was im Verstärker gespeichert ist, bleibt dort."
+msgstr "“{name}”将从曲线库中删除，与本机同步的设备上也会删除。已保存在放大器中的内容不受影响。"
+
+#: src/utws5/ui/dialogs.py:78
+msgid "Löschen"
+msgstr "删除"
+
+#: src/utws5/ui/dialogs.py:85 src/utws5/ui/window.py:307
+msgid "Profil importieren"
+msgstr "导入方案"
+
+#: src/utws5/ui/dialogs.py:86
+#, python-format
+msgid "%d Profil importieren"
+msgid_plural "%d Profile importieren"
+msgstr[0] "导入 %d 个方案"
+
+#: src/utws5/ui/dialogs.py:97 src/utws5/ui/eq.py:209
+#, python-brace-format
+msgid "Preamp {gain}"
+msgstr "Preamp {gain}"
+
+#: src/utws5/ui/dialogs.py:113
+msgid "Das Profil kommt in die Bibliothek. In den Verstärker lädst du es von dort mit „In Slot laden“."
+msgstr "方案会加入曲线库。之后可在曲线库中用“载入槽位”将它载入放大器。"
+
+#: src/utws5/ui/dialogs.py:118 src/utws5/ui/eq.py:107
+msgid "Importieren"
+msgstr "导入"
+
+#: src/utws5/ui/dialogs.py:140
+msgid "AutoEq-Datenbank"
+msgstr "AutoEq 数据库"
+
+#: src/utws5/ui/dialogs.py:146
+msgid "Kopfhörer suchen"
+msgstr "搜索耳机"
+
+#: src/utws5/ui/dialogs.py:154
+msgid "Fertige Korrekturen für tausende Kopfhörer"
+msgstr "数千款耳机的现成校正曲线"
+
+#: src/utws5/ui/dialogs.py:155
+msgid "Gib mindestens zwei Zeichen ein, z. B. „Blessing 2“. Viele Modelle gibt es mehrfach – je Messquelle ein Eintrag, u. a. nach Messungen von crinacle und oratory1990."
+msgstr "请至少输入两个字符，例如“Blessing 2”。许多型号有多个条目，每个测量来源一条，包括 crinacle 和 oratory1990 的测量。"
+
+#: src/utws5/ui/dialogs.py:157
+msgid "Kein Treffer"
+msgstr "没有结果"
+
+#: src/utws5/ui/dialogs.py:159
+msgid "Datenbank nicht erreichbar"
+msgstr "无法访问数据库"
+
+#: src/utws5/ui/dialogs.py:159
+msgid "Prüfe die Internetverbindung."
+msgstr "请检查网络连接。"
+
+#: src/utws5/ui/dialogs.py:203
+msgid "Gekoppelte Geräte"
+msgstr "已配对的设备"
+
+#: src/utws5/ui/dialogs.py:209 src/utws5/ui/window.py:407
+msgid "Wähle deinen UTWS5 aus den Geräten, die mit diesem Rechner gekoppelt sind."
+msgstr "请从与这台电脑配对的设备中选择你的 UTWS5。"
+
+#: src/utws5/ui/dialogs.py:211
+msgid "verbunden"
+msgstr "已连接"
+
+#: src/utws5/ui/dialogs.py:223
+msgid "Kein gekoppeltes Gerät"
+msgstr "没有已配对的设备"
+
+#: src/utws5/ui/dialogs.py:224
+msgid "Kopple den UTWS5 zuerst in den Bluetooth-Einstellungen dieses Rechners."
+msgstr "请先在这台电脑的蓝牙设置中配对 UTWS5。"
+
+#: src/utws5/ui/dialogs.py:225
+msgid "Bluetooth-Einstellungen"
+msgstr "蓝牙设置"
+
+#: src/utws5/ui/dialogs.py:252
+msgid "Alles kopieren"
+msgstr "全部复制"
+
+#: src/utws5/ui/dialogs.py:253
+msgid "Leeren"
+msgstr "清空"
+
+#: src/utws5/ui/dialogs.py:260
+msgid "Noch keine Frames"
+msgstr "还没有数据帧"
+
+#: src/utws5/ui/dialogs.py:269
+msgid "Protokoll kopiert"
+msgstr "日志已复制"
+
+#: src/utws5/ui/dialogs.py:294
+msgid "gerade eben"
+msgstr "刚刚"
+
+#: src/utws5/ui/dialogs.py:296
+#, python-format
+msgid "vor %d Minute"
+msgid_plural "vor %d Minuten"
+msgstr[0] "%d 分钟前"
+
+#: src/utws5/ui/dialogs.py:297
+#, python-format
+msgid "vor %d Stunde"
+msgid_plural "vor %d Stunden"
+msgstr[0] "%d 小时前"
+
+#: src/utws5/ui/dialogs.py:304
+msgid "Bibliothek abgleichen"
+msgstr "同步曲线库"
+
+#: src/utws5/ui/dialogs.py:314
+msgid "Hält die Profile der Bibliothek auf allen Geräten gleich, auf denen UTWS Control im selben Netz läuft – Telefon und Rechner. Abgeglichen wird von selbst, sobald sich die Geräte sehen oder sich etwas ändert. Was in den Slots des Verstärkers steht, lesen ohnehin alle Geräte direkt aus dem Verstärker."
+msgstr "让同一网络中所有运行 UTWS Control 的手机和电脑保持相同的曲线库。设备互相发现或内容有变化时会自动同步。放大器槽位中的内容，各设备本来就会直接从放大器读取。"
+
+#: src/utws5/ui/dialogs.py:317
+msgid "Im lokalen Netz abgleichen"
+msgstr "在本地网络中同步"
+
+#: src/utws5/ui/dialogs.py:323
+msgid "Sync-Code"
+msgstr "同步码"
+
+#: src/utws5/ui/dialogs.py:324
+msgid "Nur Geräte mit demselben Code gleichen miteinander ab. Trage diesen Code auf den anderen Geräten ein – oder übernimm hier den Code eines anderen Geräts."
+msgstr "只有同步码相同的设备才会互相同步。请在其他设备上输入此同步码，或在这里使用其他设备的同步码。"
+
+#: src/utws5/ui/dialogs.py:326
+msgid "Code dieses Geräts"
+msgstr "本设备的同步码"
+
+#: src/utws5/ui/dialogs.py:328
+msgid "Code kopieren"
+msgstr "复制同步码"
+
+#: src/utws5/ui/dialogs.py:331
+msgid "Code eines anderen Geräts eingeben …"
+msgstr "输入其他设备的同步码…"
+
+#: src/utws5/ui/dialogs.py:333
+msgid "Neuen Code erzeugen …"
+msgstr "生成新同步码…"
+
+#: src/utws5/ui/dialogs.py:339
+msgid "Gefundene Geräte"
+msgstr "发现的设备"
+
+#: src/utws5/ui/dialogs.py:340
+msgid "Jetzt abgleichen"
+msgstr "立即同步"
+
+#: src/utws5/ui/dialogs.py:362
+msgid "Code kopiert"
+msgstr "同步码已复制"
+
+#: src/utws5/ui/dialogs.py:366
+msgid "Der Code hat zehn Zeichen, zum Beispiel K7PQ2-XM4WD."
+msgstr "同步码由十个字符组成，例如 K7PQ2-XM4WD。"
+
+#: src/utws5/ui/dialogs.py:370
+msgid "Das ist kein gültiger Sync-Code."
+msgstr "这不是有效的同步码。"
+
+#: src/utws5/ui/dialogs.py:372
+msgid "Code eines anderen Geräts"
+msgstr "其他设备的同步码"
+
+#: src/utws5/ui/dialogs.py:372
+msgid "Übernehmen"
+msgstr "应用"
+
+#: src/utws5/ui/dialogs.py:375
+msgid "Neuen Code erzeugen?"
+msgstr "生成新同步码？"
+
+#: src/utws5/ui/dialogs.py:376
+msgid "Dieses Gerät gleicht danach nur noch mit Geräten ab, auf denen der neue Code eingetragen ist."
+msgstr "之后本设备只会与输入了新同步码的设备同步。"
+
+#: src/utws5/ui/dialogs.py:377
+msgid "Erzeugen"
+msgstr "生成"
+
+#: src/utws5/ui/dialogs.py:396
+msgid "Der Sync-Code stimmt nicht überein"
+msgstr "同步码不一致"
+
+#: src/utws5/ui/dialogs.py:397
+msgid "Andere Programmversion – bitte beide Apps aktualisieren"
+msgstr "应用版本不同，请更新两边的应用"
+
+#: src/utws5/ui/dialogs.py:398
+msgid "Unverständliche Antwort"
+msgstr "无法识别对方的响应"
+
+#: src/utws5/ui/dialogs.py:399
+msgid "Nicht erreichbar"
+msgstr "无法连接"
+
+#: src/utws5/ui/dialogs.py:406
+#, python-brace-format
+msgid "Abgeglichen {when}"
+msgstr "已同步：{when}"
+
+#: src/utws5/ui/dialogs.py:408
+msgid "Gefunden, noch nicht abgeglichen"
+msgstr "已发现，尚未同步"
+
+#: src/utws5/ui/dialogs.py:410
+msgid "gerade nicht im Netz"
+msgstr "目前不在网络中"
+
+#: src/utws5/ui/dialogs.py:418
+msgid "Der Abgleich konnte nicht gestartet werden."
+msgstr "无法开始同步。"
+
+#: src/utws5/ui/dialogs.py:420
+msgid "Die Geräteerkennung ist nicht verfügbar. Dafür muss der Dienst avahi-daemon laufen."
+msgstr "设备发现功能不可用，需要运行 avahi-daemon 服务。"
+
+#: src/utws5/ui/dialogs.py:422
+msgid "Noch kein anderes Gerät gefunden. Öffne UTWS Control auf dem anderen Gerät im selben Netz und trage dort denselben Code ein."
+msgstr "尚未发现其他设备。请在同一网络中的另一台设备上打开 UTWS Control，并输入相同的同步码。"
+
+#: src/utws5/ui/dialogs.py:426
+#, python-format
+msgid "%d weiteres Gerät mit anderem Code in der Nähe"
+msgid_plural "%d weitere Geräte mit anderem Code in der Nähe"
+msgstr[0] "附近还有 %d 台使用其他同步码的设备"
+
+#: src/utws5/ui/dialogs.py:435
+msgid "Allgemein"
+msgstr "常规"
+
+#: src/utws5/ui/dialogs.py:436
+msgid "Übersicht, Ambient, Equalizer, Audio, Gerät"
+msgstr "概览、环境声、均衡器、音频、设备"
+
+#: src/utws5/ui/dialogs.py:438 src/utws5/ui/window.py:59
+msgid "Tastenkürzel"
+msgstr "键盘快捷键"
+
+#: src/utws5/ui/dialogs.py:442 src/utws5/ui/eq.py:240
+#: src/utws5/ui/window.py:182
+msgid "Neues Profil"
+msgstr "新建方案"
+
+#: src/utws5/ui/dialogs.py:443
+msgid "AutoEq-Datenbank durchsuchen"
+msgstr "搜索 AutoEq 数据库"
+
+#: src/utws5/ui/dialogs.py:444
+msgid "Datei importieren"
+msgstr "导入文件"
+
+#: src/utws5/ui/dialogs.py:445
+msgid "Aus Zwischenablage importieren"
+msgstr "从剪贴板导入"
+
+#: src/utws5/ui/dialogs.py:446 src/utws5/ui/window.py:369
+msgid "Alle Profile sichern"
+msgstr "备份所有方案"
+
+#: src/utws5/ui/dialogs.py:447
+msgid "Equalizer ein/aus"
+msgstr "均衡器开/关"
+
+#: src/utws5/ui/dialogs.py:449
+msgid "In der Kurve"
+msgstr "在曲线中"
+
+#: src/utws5/ui/dialogs.py:450
+msgid "Gain des gewählten Bandes"
+msgstr "所选频段的增益"
+
+#: src/utws5/ui/dialogs.py:451
+msgid "Frequenz des gewählten Bandes"
+msgstr "所选频段的频率"
+
+#: src/utws5/ui/dialogs.py:452
+msgid "Größere Schritte"
+msgstr "更大步长"
+
+#: src/utws5/ui/dialogs.py:453
+msgid "Nächstes / vorheriges Band"
+msgstr "下一个/上一个频段"
+
+#: src/utws5/ui/dialogs.py:469
+msgid "Steuerung für den FiiO UTWS5 (2025): Ambient-Modus, parametrischer Equalizer mit Presets und Profilen, Codecs, DAC-Filter, Lautstärken und Geräteeinstellungen."
+msgstr "用于控制 FiiO UTWS5（2025）：环境声模式、带预设和方案的参数均衡器、编解码器、DAC 滤波器、音量和设备设置。"
+
+#: src/utws5/ui/dialogs.py:471
+msgid "Eigene, inoffizielle App. Sie spricht das Gerät direkt über Bluetooth an und sendet nur Befehle, die per Mitschnitt gesichert sind."
+msgstr "独立的非官方应用。它通过蓝牙直接与设备通信，只发送经抓包记录确认的命令。"
+
+#: src/utws5/ui/eq.py:49
+#, python-brace-format
+msgid "Band {number} auswählen"
+msgstr "选择频段 {number}"
+
+#: src/utws5/ui/eq.py:52
+#, python-brace-format
+msgid "Gain Band {number}"
+msgstr "频段 {number} 的增益"
+
+#: src/utws5/ui/eq.py:89
+msgid "Im IEM-Verstärker"
+msgstr "IEM 放大器中"
+
+#: src/utws5/ui/eq.py:100
+msgid "Bibliothek"
+msgstr "曲线库"
+
+#: src/utws5/ui/eq.py:104
+msgid "AutoEq-Datenbank durchsuchen …"
+msgstr "搜索 AutoEq 数据库…"
+
+#: src/utws5/ui/eq.py:105
+msgid "Datei öffnen …"
+msgstr "打开文件…"
+
+#: src/utws5/ui/eq.py:106
+msgid "Aus Zwischenablage einfügen"
+msgstr "从剪贴板粘贴"
+
+#: src/utws5/ui/eq.py:109
+msgid "Alle Profile sichern …"
+msgstr "备份所有方案…"
+
+#: src/utws5/ui/eq.py:110
+msgid "Im Netzwerk abgleichen …"
+msgstr "通过网络同步…"
+
+#: src/utws5/ui/eq.py:113
+msgid "Importieren und sichern"
+msgstr "导入与备份"
+
+#: src/utws5/ui/eq.py:114
+msgid "Neues Profil (Strg+N)"
+msgstr "新建方案（Ctrl+N）"
+
+#: src/utws5/ui/eq.py:145
+#, python-brace-format
+msgid "Aktionen für „{name}“"
+msgstr "“{name}”的操作"
+
+#: src/utws5/ui/eq.py:152 src/utws5/ui/eq.py:203 src/utws5/ui/eq.py:214
+#: src/utws5/ui/eq.py:473
+#, python-brace-format
+msgid "Slot {number}"
+msgstr "槽位 {number}"
+
+#: src/utws5/ui/eq.py:154
+msgid "in der Bibliothek"
+msgstr "已在曲线库中"
+
+#: src/utws5/ui/eq.py:156
+msgid "weicht vom Profil ab"
+msgstr "与方案不同"
+
+#: src/utws5/ui/eq.py:158
+msgid "nur im Verstärker"
+msgstr "仅在放大器中"
+
+#: src/utws5/ui/eq.py:180 src/utws5/ui/eq.py:217
+msgid "Umbenennen …"
+msgstr "重命名…"
+
+#: src/utws5/ui/eq.py:181 src/utws5/ui/eq.py:281
+msgid "In der Bibliothek sichern"
+msgstr "保存到曲线库"
+
+#: src/utws5/ui/eq.py:184 src/utws5/ui/eq.py:297
+msgid "Lange Namen einrichten …"
+msgstr "设置长名称…"
+
+#: src/utws5/ui/eq.py:207
+msgid "Neutral"
+msgstr "平直"
+
+#: src/utws5/ui/eq.py:213 src/utws5/ui/eq.py:472
+#, python-brace-format
+msgid "Slot {number} – ersetzt „{name}“"
+msgstr "槽位 {number}（将替换“{name}”）"
+
+#: src/utws5/ui/eq.py:215 src/utws5/ui/eq.py:261
+msgid "In den Verstärker laden"
+msgstr "载入放大器"
+
+#: src/utws5/ui/eq.py:218
+msgid "Duplizieren …"
+msgstr "创建副本…"
+
+#: src/utws5/ui/eq.py:221
+msgid "Als Textdatei speichern …"
+msgstr "另存为文本文件…"
+
+#: src/utws5/ui/eq.py:222
+msgid "Als Profildatei speichern …"
+msgstr "另存为方案文件…"
+
+#: src/utws5/ui/eq.py:223
+msgid "Filterliste kopieren"
+msgstr "复制滤波器列表"
+
+#: src/utws5/ui/eq.py:224
+msgid "Exportieren"
+msgstr "导出"
+
+#: src/utws5/ui/eq.py:226
+msgid "Löschen …"
+msgstr "删除…"
+
+#: src/utws5/ui/eq.py:236
+msgid "Noch kein Profil"
+msgstr "还没有方案"
+
+#: src/utws5/ui/eq.py:237
+msgid "Lege ein Profil an oder importiere eines. Sobald der UTWS5 verbunden ist, erscheinen hier auch seine Presets und die beiden eigenen Slots."
+msgstr "请新建或导入方案。连接 UTWS5 后，它的预设和两个自定义槽位也会显示在这里。"
+
+#: src/utws5/ui/eq.py:241
+msgid "AutoEq durchsuchen"
+msgstr "搜索 AutoEq"
+
+#: src/utws5/ui/eq.py:254
+msgid "Presets und Profile anzeigen"
+msgstr "显示预设和方案"
+
+#: src/utws5/ui/eq.py:263 src/utws5/ui/eq.py:268
+msgid "Equalizer aktiv"
+msgstr "均衡器已启用"
+
+#: src/utws5/ui/eq.py:273
+msgid "Equalizer einschalten"
+msgstr "开启均衡器"
+
+#: src/utws5/ui/eq.py:276
+msgid "Der Equalizer ist ausgeschaltet. Solange er aus ist, bleibt im Verstärker alles unverändert: kein Presetwechsel, keine Werte, kein Laden in einen Slot. Profile anlegen und importieren geht weiterhin."
+msgstr "均衡器已关闭。关闭期间，放大器中的内容保持不变：不切换预设，不更改数值，也不载入槽位。仍可新建和导入方案。"
+
+#: src/utws5/ui/eq.py:284
+msgid "Dieser EQ steht bisher nur im Verstärker. In der Bibliothek gesichert, bleibt er erhalten, wenn der Slot überschrieben wird."
+msgstr "这条 EQ 目前只存在于放大器中。保存到曲线库后，即使槽位被覆盖也不会丢失。"
+
+#: src/utws5/ui/eq.py:289
+msgid "Vom Verstärker übernehmen"
+msgstr "从放大器读取"
+
+#: src/utws5/ui/eq.py:291
+msgid "Profil senden"
+msgstr "发送方案"
+
+#: src/utws5/ui/eq.py:316
+msgid "Punkte ziehen: Frequenz und Gain · Umschalt: nur Gain · Mausrad: Güte"
+msgstr "拖动圆点：频率和增益 · Shift：仅增益 · 鼠标滚轮：Q 值"
+
+#: src/utws5/ui/eq.py:328 src/utws5/ui/eq.py:330
+msgid "Preamp"
+msgstr "Preamp"
+
+#: src/utws5/ui/eq.py:333
+msgid "Auto"
+msgstr "自动"
+
+#: src/utws5/ui/eq.py:334
+msgid "Senkt den Preamp so weit, dass die Kurve nirgends über 0 dB liegt und nichts übersteuert"
+msgstr "降低 Preamp，使曲线始终不超过 0 dB，避免削波失真"
+
+#: src/utws5/ui/eq.py:387
+msgid "Alle Bänder auf 0 dB"
+msgstr "所有频段设为 0 dB"
+
+#: src/utws5/ui/eq.py:389
+msgid "Weitere Aktionen"
+msgstr "更多操作"
+
+#: src/utws5/ui/eq.py:390
+msgid "Frequenz"
+msgstr "频率"
+
+#: src/utws5/ui/eq.py:390
+msgid "Gain"
+msgstr "增益"
+
+#: src/utws5/ui/eq.py:391
+msgid "Güte (Q)"
+msgstr "Q 值"
+
+#: src/utws5/ui/eq.py:442
+msgid "Festes Preset des Verstärkers"
+msgstr "放大器的内置预设"
+
+#: src/utws5/ui/eq.py:445
+#, python-brace-format
+msgid "Slot {number} im Verstärker"
+msgstr "放大器中的槽位 {number}"
+
+#: src/utws5/ui/eq.py:447
+msgid "nicht verbunden"
+msgstr "未连接"
+
+#: src/utws5/ui/eq.py:449
+msgid "Equalizer ist aus, gesperrt"
+msgstr "均衡器已关闭，已锁定"
+
+#: src/utws5/ui/eq.py:451
+msgid "wird übertragen …"
+msgstr "正在传输…"
+
+#: src/utws5/ui/eq.py:453
+msgid "wird gelesen …"
+msgstr "正在读取…"
+
+#: src/utws5/ui/eq.py:454
+msgid "Änderungen wirken sofort"
+msgstr "更改立即生效"
+
+#: src/utws5/ui/eq.py:457
+#, python-brace-format
+msgid "Bibliothek · steckt in Slot {number}, Equalizer ist aus, gesperrt"
+msgstr "曲线库 · 已载入槽位 {number}，均衡器已关闭，已锁定"
+
+#: src/utws5/ui/eq.py:458
+msgid "Bibliothek · Änderungen werden gespeichert"
+msgstr "曲线库 · 更改会自动保存"
+
+#: src/utws5/ui/eq.py:487
+msgid "Nicht verbunden – die Presets des Verstärkers lassen sich erst nach dem Verbinden wählen."
+msgstr "未连接。连接后才能选择放大器的预设。"
+
+#: src/utws5/ui/eq.py:489
+msgid "Der Equalizer ist aus – das aktive Preset lässt sich erst nach dem Einschalten wechseln."
+msgstr "均衡器已关闭。开启后才能切换预设。"
+
+#: src/utws5/ui/eq.py:491
+msgid "Anklicken aktiviert das Preset im Verstärker."
+msgstr "点击即可启用放大器中的预设。"
+
+#: src/utws5/ui/eq.py:496
+#, python-format
+msgid "Abgleich mit %d Gerät im Netz"
+msgid_plural "Abgleich mit %d Geräten im Netz"
+msgstr[0] "正与网络中的 %d 台设备同步"
+
+#: src/utws5/ui/eq.py:497
+msgid "Abgleich an – noch kein anderes Gerät gefunden"
+msgstr "同步已开启，尚未发现其他设备"
+
+#: src/utws5/ui/eq.py:499
+msgid "Mit anderen Geräten im Netz abgleichen"
+msgstr "与网络中的其他设备同步"
+
+#: src/utws5/ui/eq.py:503
+#, python-format
+msgid "%d Profil"
+msgid_plural "%d Profile"
+msgstr[0] "%d 个方案"
+
+#: src/utws5/ui/eq.py:507
+msgid "Noch leer. Profile bleiben auf diesem Rechner und lassen sich in einen der beiden Slots laden."
+msgstr "还是空的。方案保存在这台电脑上，可以载入两个槽位之一。"
+
+#: src/utws5/ui/eq.py:530
+#, python-brace-format
+msgid "Im Slot steht etwas anderes als im Profil „{name}“ der Bibliothek. Übernimm den Stand des Verstärkers ins Profil oder sende das Profil erneut."
+msgstr "槽位中的内容与曲线库中的方案“{name}”不同。你可以将放大器中的版本存入方案，或重新发送方案。"
+
+#: src/utws5/ui/eq.py:538
+#, python-brace-format
+msgid "Im Verstärker heißt dieser Slot nur „{short}“ – das Profil heißt „{name}“. Von Haus aus fasst ein Slotname acht Zeichen."
+msgstr "放大器中此槽位的名称仅为“{short}”，而方案名称是“{name}”。默认情况下，槽位名称只能容纳八个字符。"
+
+#: src/utws5/ui/eq.py:545
+msgid "Dieses Preset ist fest im Verstärker hinterlegt. Seine Kurve lässt sich weder auslesen noch ändern. Für eigene Kurven gibt es die beiden Slots und die Bibliothek."
+msgstr "此预设内置于放大器中，曲线既不能读取也不能更改。自定义曲线请使用两个槽位和曲线库。"
+
+#: src/utws5/ui/eq.py:552 src/utws5/ui/sysaudio.py:254
+#: src/utws5/ui/sysaudio.py:339 src/utws5/ui/sysaudio.py:378
+#: src/utws5/ui/sysaudio.py:404
+msgid "Wird gelesen …"
+msgstr "正在读取…"
+
+#: src/utws5/ui/eq.py:553
+msgid "Der Inhalt dieses Slots steht im Verstärker. Verbinde den UTWS5, um ihn zu sehen."
+msgstr "此槽位的内容保存在放大器中。请连接 UTWS5 查看。"
+
+#: src/utws5/ui/eq.py:577
+#, python-brace-format
+msgid "Band {number}"
+msgstr "频段 {number}"
+
+#: src/utws5/ui/fmt.py:54
+msgid "Nie"
+msgstr "从不"
+
+#: src/utws5/ui/fmt.py:54
+#, python-brace-format
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: src/utws5/ui/fmt.py:60
+msgid "Mitte"
+msgstr "居中"
+
+#: src/utws5/ui/fmt.py:69
+msgid "Keine Wiedergabe"
+msgstr "未在播放"
+
+#: src/utws5/ui/fmt.py:70
+#, python-brace-format
+msgid "Unbekannt (0x{code})"
+msgstr "未知（0x{code}）"
+
+#: src/utws5/ui/graph.py:45
+msgid "Frequenzgang des Equalizers"
+msgstr "均衡器的频率响应"
+
+#: src/utws5/ui/home.py:40
+#, python-brace-format
+msgid "Akku {side}: {level}"
+msgstr "{side}侧电量：{level}"
+
+#: src/utws5/ui/home.py:55
+msgid "FiiO UTWS5 in der Ladeschale"
+msgstr "充电盒中的 FiiO UTWS5"
+
+#: src/utws5/ui/home.py:73
+msgid "Schnellzugriff"
+msgstr "快捷控制"
+
+#: src/utws5/ui/home.py:74
+msgid "Ambient-Modus"
+msgstr "环境声模式"
+
+#: src/utws5/ui/home.py:81
+msgid "Einstellungen öffnen"
+msgstr "打开设置"
+
+#: src/utws5/ui/home.py:85
+msgid "Codec dieses Rechners ändern"
+msgstr "更改本电脑的编解码器"
+
+#: src/utws5/ui/home.py:107
+msgid "Die Bitrate ist gemessen: So viel Ton sendet dieser Rechner gerade über Bluetooth."
+msgstr "比特率为实测值：即这台电脑目前通过蓝牙发送的音频数据量。"
+
+#: src/utws5/ui/home.py:140
+#, python-brace-format
+msgid "Gerade verwendet: {codec}"
+msgstr "当前使用：{codec}"
+
+#: src/utws5/ui/home.py:141
+msgid "Codec und Klangqualität wählen"
+msgstr "选择编解码器和音质"
+
+#: src/utws5/ui/home.py:144
+#, python-brace-format
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/s"
+
+#: src/utws5/ui/home.py:168
+#, python-brace-format
+msgid "Ein · Stufe {level}"
+msgstr "开 · {level} 级"
+
+#: src/utws5/ui/home.py:170
+#, python-brace-format
+msgid "Aus · Stufe {level} beim Einschalten"
+msgstr "关 · 开启时为 {level} 级"
+
+#: src/utws5/ui/home.py:183
+#, python-brace-format
+msgid "Aus · {name}"
+msgstr "关 · {name}"
+
+#: src/utws5/ui/home.py:183
+#, python-brace-format
+msgid "Ein · {name}"
+msgstr "开 · {name}"
+
+#: src/utws5/ui/impulse.py:35
+msgid "Impulsantwort (schematisch)"
+msgstr "脉冲响应（示意图）"
+
+#: src/utws5/ui/sysaudio.py:85
+msgid "Codec dieses Rechners einstellen"
+msgstr "设置本电脑的编解码器"
+
+#: src/utws5/ui/sysaudio.py:86
+msgid "Hier wählst du, mit welchem Codec und in welcher Qualität dieser Rechner den Ton an den Verstärker sendet."
+msgstr "在这里选择本电脑向放大器发送音频时使用的编解码器和音质。"
+
+#: src/utws5/ui/sysaudio.py:88
+msgid "Audiosystem"
+msgstr "音频系统"
+
+#: src/utws5/ui/sysaudio.py:92
+msgid "Neu lesen"
+msgstr "重新读取"
+
+#: src/utws5/ui/sysaudio.py:97
+msgid "Codec zum Verstärker"
+msgstr "连接放大器的编解码器"
+
+#: src/utws5/ui/sysaudio.py:101
+msgid "LDAC-Qualität"
+msgstr "LDAC 音质"
+
+#: src/utws5/ui/sysaudio.py:102 src/utws5/ui/sysaudio.py:109
+#: src/utws5/ui/sysaudio.py:114 src/utws5/ui/sysaudio.py:120
+msgid "Voreinstellung des Systems"
+msgstr "系统默认"
+
+#: src/utws5/ui/sysaudio.py:103
+msgid "Automatisch – passt sich der Verbindung an"
+msgstr "自动（随连接状况调整）"
+
+#: src/utws5/ui/sysaudio.py:104
+msgid "Hoch – 990 kbit/s"
+msgstr "高（990 kbit/s）"
+
+#: src/utws5/ui/sysaudio.py:105
+msgid "Standard – 660 kbit/s"
+msgstr "标准（660 kbit/s）"
+
+#: src/utws5/ui/sysaudio.py:106
+msgid "Mobil – 330 kbit/s"
+msgstr "移动（330 kbit/s）"
+
+#: src/utws5/ui/sysaudio.py:108
+msgid "AAC-Bitrate"
+msgstr "AAC 比特率"
+
+#: src/utws5/ui/sysaudio.py:110
+msgid "Konstante Bitrate"
+msgstr "固定比特率"
+
+#: src/utws5/ui/sysaudio.py:111
+#, python-format
+msgid "Variable Bitrate, Qualitätsstufe %d"
+msgstr "可变比特率，质量等级 %d"
+
+#: src/utws5/ui/sysaudio.py:113
+msgid "SBC-XQ"
+msgstr "SBC-XQ"
+
+#: src/utws5/ui/sysaudio.py:115
+msgid "Für alle Geräte einschalten"
+msgstr "为所有设备启用"
+
+#: src/utws5/ui/sysaudio.py:118
+msgid "Gilt für alle Bluetooth-Geräte an diesem Rechner"
+msgstr "适用于这台电脑上的所有蓝牙设备"
+
+#: src/utws5/ui/sysaudio.py:119
+msgid "Abtastrate"
+msgstr "采样率"
+
+#: src/utws5/ui/sysaudio.py:123
+msgid "Wunschrate für alle Bluetooth-Geräte; mehr als 48 kHz überträgt nur LDAC"
+msgstr "所有蓝牙设备的首选采样率；只有 LDAC 能传输 48 kHz 以上"
+
+#: src/utws5/ui/sysaudio.py:128
+msgid "Dauerhafte Einstellungen nicht möglich"
+msgstr "无法进行永久设置"
+
+#: src/utws5/ui/sysaudio.py:132
+msgid "Auch in anderen Konfigurationsdateien gesetzt"
+msgstr "其他配置文件中也有设置"
+
+#: src/utws5/ui/sysaudio.py:137
+msgid "Änderungen sind gespeichert, aber noch nicht wirksam"
+msgstr "更改已保存，但尚未生效"
+
+#: src/utws5/ui/sysaudio.py:138
+msgid "Sie gelten nach einem Neustart von WirePlumber."
+msgstr "WirePlumber 重启后生效。"
+
+#: src/utws5/ui/sysaudio.py:140
+msgid "Anwenden …"
+msgstr "应用…"
+
+#: src/utws5/ui/sysaudio.py:145
+msgid "Einstellungen zurücksetzen"
+msgstr "重置设置"
+
+#: src/utws5/ui/sysaudio.py:152
+msgid "Höhere SBC-XQ-Bitrate"
+msgstr "更高的 SBC-XQ 比特率"
+
+#: src/utws5/ui/sysaudio.py:154
+msgid "Status"
+msgstr "状态"
+
+#: src/utws5/ui/sysaudio.py:160 src/utws5/ui/sysaudio.py:382
+msgid "SBC-XQ-Fix im Terminal ausführen …"
+msgstr "在终端中运行 SBC-XQ 修复…"
+
+#: src/utws5/ui/sysaudio.py:166
+msgid "PulseAudio läuft noch mit dem alten Stand"
+msgstr "PulseAudio 仍在使用旧设置运行"
+
+#: src/utws5/ui/sysaudio.py:167
+msgid "Die Änderung gilt nach einem Neustart von PulseAudio."
+msgstr "PulseAudio 重启后更改才会生效。"
+
+#: src/utws5/ui/sysaudio.py:169
+msgid "Neu starten …"
+msgstr "重启…"
+
+#: src/utws5/ui/sysaudio.py:224
+msgid "Kein Audiosystem gefunden (weder PipeWire noch PulseAudio läuft)."
+msgstr "未找到音频系统（PipeWire 和 PulseAudio 均未运行）。"
+
+#: src/utws5/ui/sysaudio.py:233
+msgid "kein Sitzungsmanager"
+msgstr "没有会话管理器"
+
+#: src/utws5/ui/sysaudio.py:234
+msgid "PulseAudio-Schnittstelle (pipewire-pulse)"
+msgstr "PulseAudio 接口（pipewire-pulse）"
+
+#: src/utws5/ui/sysaudio.py:234
+msgid "ohne PulseAudio-Schnittstelle"
+msgstr "没有 PulseAudio 接口"
+
+#: src/utws5/ui/sysaudio.py:241
+msgid "Ohne laufendes Audiosystem gibt es nichts einzustellen."
+msgstr "没有正在运行的音频系统，因此没有可设置的内容。"
+
+#: src/utws5/ui/sysaudio.py:242
+msgid "PulseAudio kennt diese Einstellungen nicht: LDAC-Qualität, SBC-XQ-Schalter und Abtastrate gibt es nur mit PipeWire und WirePlumber."
+msgstr "PulseAudio 没有这些设置：LDAC 音质、SBC-XQ 开关和采样率仅在使用 PipeWire 和 WirePlumber 时可用。"
+
+#: src/utws5/ui/sysaudio.py:244
+msgid "pipewire-media-session wird nicht mehr gepflegt und hier nicht unterstützt. Mit WirePlumber ab 0.5 lassen sich die Einstellungen festlegen."
+msgstr "pipewire-media-session 已停止维护，这里不支持。使用 WirePlumber 0.5 或更高版本即可进行设置。"
+
+#: src/utws5/ui/sysaudio.py:246
+msgid "Es läuft kein Sitzungsmanager. Mit WirePlumber ab 0.5 lassen sich die Einstellungen festlegen."
+msgstr "没有正在运行的会话管理器。使用 WirePlumber 0.5 或更高版本即可进行设置。"
+
+#: src/utws5/ui/sysaudio.py:247
+msgid "Diese WirePlumber-Version nutzt noch das alte Lua-Format. Unterstützt wird WirePlumber ab 0.5."
+msgstr "此 WirePlumber 版本仍使用旧的 Lua 格式。支持 WirePlumber 0.5 及更高版本。"
+
+#: src/utws5/ui/sysaudio.py:290
+msgid "Was hier gewählt wird, hat Vorrang; „Voreinstellung des Systems“ überlässt es jenen Dateien."
+msgstr "这里的选择优先；选择“系统默认”则由那些文件决定。"
+
+#: src/utws5/ui/sysaudio.py:301 src/utws5/ui/sysaudio.py:322
+msgid "Erst ein Gerät wählen."
+msgstr "请先选择设备。"
+
+#: src/utws5/ui/sysaudio.py:303
+msgid "Zum Lesen und Umschalten fehlt die PulseAudio-Schnittstelle (pactl)."
+msgstr "缺少读取和切换所需的 PulseAudio 接口（pactl）。"
+
+#: src/utws5/ui/sysaudio.py:305
+msgid "Der Verstärker ist an diesem Rechner gerade kein Audiogerät."
+msgstr "放大器目前不是这台电脑的音频设备。"
+
+#: src/utws5/ui/sysaudio.py:314
+#, python-format
+msgid "%d Bit"
+msgstr "%d 位"
+
+#: src/utws5/ui/sysaudio.py:315
+#, python-format
+msgid "%d Kanäle"
+msgstr "%d 声道"
+
+#: src/utws5/ui/sysaudio.py:315
+msgid "Mono"
+msgstr "单声道"
+
+#: src/utws5/ui/sysaudio.py:315
+msgid "Stereo"
+msgstr "立体声"
+
+#: src/utws5/ui/sysaudio.py:317
+msgid "Das Audiosystem nennt keine umschaltbaren Codecs."
+msgstr "音频系统没有列出可切换的编解码器。"
+
+#: src/utws5/ui/sysaudio.py:325
+msgid "Gilt für den gewählten Verstärker"
+msgstr "适用于所选的放大器"
+
+#: src/utws5/ui/sysaudio.py:329
+#, python-format
+msgid "Gerade wirksam: %s"
+msgstr "当前生效：%s"
+
+#: src/utws5/ui/sysaudio.py:343
+msgid "Für dieses System nicht verfügbar: Es läuft weder PipeWire noch PulseAudio."
+msgstr "此系统不可用：PipeWire 和 PulseAudio 均未运行。"
+
+#: src/utws5/ui/sysaudio.py:372
+#, python-format
+msgid "PipeWire sendet SBC-XQ mit Bitpool 43 bzw. 39 (rund %(old)d kbit/s). Der Fix hebt ihn auf 53: %(new441)d kbit/s bei 44,1 kHz, %(new48)d bei 48 kHz. Dafür wird PipeWire aus den Arch-Paketquellen mit dieser einen Änderung neu gebaut und das Paket mit dem SBC-Codec ersetzt. Nimmt der Verstärker weniger an, gilt weiter sein Höchstwert."
+msgstr "PipeWire 发送 SBC-XQ 时使用的 Bitpool 为 43 或 39（约 %(old)d kbit/s）。此修复将它提高到 53：44.1 kHz 时为 %(new441)d kbit/s，48 kHz 时为 %(new48)d。为此会用 Arch 软件包源码重新构建 PipeWire，仅改动这一处，并替换包含 SBC 编解码器的软件包。如果放大器支持的数值较低，则仍以其上限为准。"
+
+#: src/utws5/ui/sysaudio.py:381
+msgid "installierte Version unbekannt"
+msgstr "已安装的版本未知"
+
+#: src/utws5/ui/sysaudio.py:384
+#, python-format
+msgid "Aktiv in %s."
+msgstr "已在 %s 中启用。"
+
+#: src/utws5/ui/sysaudio.py:386
+msgid "Die laufenden Audiodienste nutzen noch die alte Bibliothek: einmal ab- und anmelden oder die Dienste neu starten."
+msgstr "正在运行的音频服务仍在使用旧的库：请注销并重新登录一次，或重启这些服务。"
+
+#: src/utws5/ui/sysaudio.py:387 src/utws5/ui/sysaudio.py:391
+msgid "SBC-XQ-Fix erneut ausführen …"
+msgstr "再次运行 SBC-XQ 修复…"
+
+#: src/utws5/ui/sysaudio.py:389
+#, python-format
+msgid "Nicht mehr aktiv: Ein Update hat ihn überschrieben (angewendet für %(old)s, installiert ist %(new)s). Bitte erneut ausführen."
+msgstr "已失效：被更新覆盖（应用于 %(old)s，当前安装的是 %(new)s）。请再次运行。"
+
+#: src/utws5/ui/sysaudio.py:393
+#, python-format
+msgid "Nicht aktiv. Installiert ist das unveränderte %s."
+msgstr "未启用。已安装的是未修改的 %s。"
+
+#: src/utws5/ui/sysaudio.py:395
+msgid "Für dieses System nicht verfügbar: Der SBC-Codec von PipeWire ist nicht installiert."
+msgstr "此系统不可用：未安装 PipeWire 的 SBC 编解码器。"
+
+#: src/utws5/ui/sysaudio.py:408
+msgid "Dieses PulseAudio bringt SBC-XQ in drei festen Stufen mit: 453, 512 und 552 kbit/s. Gewählt wird die Stufe oben bei „Codec zum Verstärker“. Ein höherer Bitpool per Konfiguration ist für dieses System nicht verfügbar."
+msgstr "此 PulseAudio 自带三个固定档位的 SBC-XQ：453、512 和 552 kbit/s。请在上方的“连接放大器的编解码器”中选择。此系统无法通过配置使用更高的 Bitpool。"
+
+#: src/utws5/ui/sysaudio.py:412
+msgid "Nicht prüfbar: Der Verstärker ist an diesem Rechner gerade kein Audiogerät."
+msgstr "无法检查：放大器目前不是这台电脑的音频设备。"
+
+#: src/utws5/ui/sysaudio.py:414
+#, python-format
+msgid "Aktiv: %s."
+msgstr "已启用：%s。"
+
+#: src/utws5/ui/sysaudio.py:416
+#, python-format
+msgid "Nicht aktiv: Der Verstärker läuft gerade mit %s."
+msgstr "未启用：放大器目前使用 %s。"
+
+#: src/utws5/ui/sysaudio.py:421
+msgid "Für dieses System nicht verfügbar: Dieses PulseAudio kennt weder die Einstellung für den Bitpool (pulseaudio-modules-bt) noch eigene SBC-XQ-Codecs (ab PulseAudio 15)."
+msgstr "此系统不可用：此 PulseAudio 既没有 Bitpool 设置（pulseaudio-modules-bt），也没有自带的 SBC-XQ 编解码器（PulseAudio 15 及更高版本）。"
+
+#: src/utws5/ui/sysaudio.py:426
+#, python-format
+msgid "Dieses PulseAudio nimmt den Bitpool als Einstellung entgegen. Die App trägt dafür einen eigenen Abschnitt in dein Startskript ein: SBC im Dual-Channel-Modus mit Bitpool 53, das sind %(new441)d kbit/s bei 44,1 kHz und %(new48)d bei 48 kHz. Gebaut wird nichts; nötig ist nur ein Neustart von PulseAudio."
+msgstr "此 PulseAudio 支持设置 Bitpool。应用会在你的启动脚本中加入一段专用配置：SBC 双声道模式，Bitpool 53，即 44.1 kHz 时 %(new441)d kbit/s，48 kHz 时 %(new48)d。无需构建任何内容，只需重启 PulseAudio。"
+
+#: src/utws5/ui/sysaudio.py:432
+#, python-format
+msgid "Aktiv. Eingetragen in %s."
+msgstr "已启用。已写入 %s。"
+
+#: src/utws5/ui/sysaudio.py:434
+#, python-format
+msgid "Noch aktiv, aber nicht mehr in %s eingetragen. Nach dem Neustart von PulseAudio gilt wieder die Voreinstellung."
+msgstr "仍在生效，但 %s 中已没有该条目。PulseAudio 重启后将恢复默认设置。"
+
+#: src/utws5/ui/sysaudio.py:436
+msgid "Aktiv."
+msgstr "已启用。"
+
+#: src/utws5/ui/sysaudio.py:438
+#, python-format
+msgid "Eingetragen in %s, aber noch nicht aktiv: PulseAudio muss neu starten."
+msgstr "已写入 %s，但尚未生效：需要重启 PulseAudio。"
+
+#: src/utws5/ui/sysaudio.py:440
+msgid "Nicht aktiv."
+msgstr "未启用。"
+
+#: src/utws5/ui/sysaudio.py:444
+msgid "Eintrag wieder entfernen"
+msgstr "移除该条目"
+
+#: src/utws5/ui/sysaudio.py:444
+msgid "Höhere SBC-XQ-Bitrate einrichten"
+msgstr "设置更高的 SBC-XQ 比特率"
+
+#: src/utws5/ui/sysaudio.py:466
+msgid "Der Codec ließ sich nicht umschalten."
+msgstr "无法切换编解码器。"
+
+#: src/utws5/ui/sysaudio.py:476
+msgid "Die Konfigurationsdatei konnte nicht geschrieben werden."
+msgstr "无法写入配置文件。"
+
+#: src/utws5/ui/sysaudio.py:481
+msgid "Die Konfigurationsdatei konnte nicht entfernt werden."
+msgstr "无法删除配置文件。"
+
+#: src/utws5/ui/sysaudio.py:486
+msgid "WirePlumber neu starten?"
+msgstr "重启 WirePlumber？"
+
+#: src/utws5/ui/sysaudio.py:487
+msgid "Damit die Einstellungen gelten, startet der Sitzungsmanager neu. Der Ton setzt dabei für einen Moment aus und Bluetooth-Audio verbindet sich neu. Die Steuerverbindung dieser App zum Verstärker bleibt bestehen."
+msgstr "会话管理器将重启以使设置生效。声音会短暂中断，蓝牙音频会重新连接。本应用与放大器的控制连接不受影响。"
+
+#: src/utws5/ui/sysaudio.py:490 src/utws5/ui/sysaudio.py:541
+msgid "Neu starten"
+msgstr "重启"
+
+#: src/utws5/ui/sysaudio.py:505
+msgid "WirePlumber ließ sich nicht neu starten."
+msgstr "无法重启 WirePlumber。"
+
+#: src/utws5/ui/sysaudio.py:505
+msgid "WirePlumber wurde neu gestartet."
+msgstr "WirePlumber 已重启。"
+
+#: src/utws5/ui/sysaudio.py:530
+msgid "Das Startskript konnte nicht geändert werden."
+msgstr "无法修改启动脚本。"
+
+#: src/utws5/ui/sysaudio.py:532
+msgid "Das Startskript konnte nicht geschrieben werden."
+msgstr "无法写入启动脚本。"
+
+#: src/utws5/ui/sysaudio.py:537
+msgid "PulseAudio neu starten?"
+msgstr "重启 PulseAudio？"
+
+#: src/utws5/ui/sysaudio.py:538
+msgid "Damit die Änderung gilt, startet PulseAudio neu. Laufende Wiedergabe bricht dabei ab und Bluetooth-Audio verbindet sich neu. Die Steuerverbindung dieser App zum Verstärker bleibt bestehen."
+msgstr "PulseAudio 将重启以使更改生效。正在播放的内容会停止，蓝牙音频会重新连接。本应用与放大器的控制连接不受影响。"
+
+#: src/utws5/ui/sysaudio.py:556
+msgid "PulseAudio ließ sich nicht neu starten."
+msgstr "无法重启 PulseAudio。"
+
+#: src/utws5/ui/sysaudio.py:556
+msgid "PulseAudio wurde neu gestartet."
+msgstr "PulseAudio 已重启。"
+
+#: src/utws5/ui/sysaudio.py:567
+msgid "SBC-XQ-Fix ausführen?"
+msgstr "运行 SBC-XQ 修复？"
+
+#: src/utws5/ui/sysaudio.py:568
+#, python-format
+msgid ""
+"Es öffnet sich ein Terminal. Das Skript lädt die Arch-Paketquelle der installierten PipeWire-Version, setzt den Bitpool von SBC-XQ auf 53, baut PipeWire (einige Minuten, mehrere Gigabyte im Cache-Ordner) und ersetzt danach das Systempaket %s. Für fehlende Build-Abhängigkeiten und die Installation fragt es im Terminal nach dem sudo-Passwort. Vor dem Start fragt das Skript noch einmal nach.\n"
+"\n"
+"Ein späteres PipeWire-Update überschreibt den Fix; diese Seite zeigt das an."
+msgstr ""
+"将打开一个终端。脚本会下载已安装 PipeWire 版本的 Arch 软件包源码，将 SBC-XQ 的 Bitpool 设为 53，构建 PipeWire（需要几分钟，缓存文件夹占用数 GB），然后替换系统软件包 %s。安装缺少的构建依赖和软件包时，会在终端中要求输入 sudo 密码。开始前脚本会再次确认。\n"
+"\n"
+"以后更新 PipeWire 会覆盖此修复，届时本页面会提示。"
+
+#: src/utws5/ui/sysaudio.py:574
+msgid "Terminal öffnen"
+msgstr "打开终端"
+
+#: src/utws5/ui/sysaudio.py:587
+msgid "Kein Terminal gefunden"
+msgstr "未找到终端"
+
+#: src/utws5/ui/sysaudio.py:588
+msgid "Führe diesen Befehl in einem Terminal aus:"
+msgstr "请在终端中运行此命令："
+
+#: src/utws5/ui/sysaudio.py:591
+msgid "Schließen"
+msgstr "关闭"
+
+#: src/utws5/ui/sysaudio.py:592
+msgid "Befehl kopieren"
+msgstr "复制命令"
+
+#: src/utws5/ui/sysaudio.py:600
+msgid "Befehl kopiert"
+msgstr "命令已复制"
+
+#: src/utws5/ui/window.py:23
+msgid "Übersicht"
+msgstr "概览"
+
+#: src/utws5/ui/window.py:26
+msgid "Audio"
+msgstr "音频"
+
+#: src/utws5/ui/window.py:60
+#, python-brace-format
+msgid "Info zu {app}"
+msgstr "关于 {app}"
+
+#: src/utws5/ui/window.py:64
+msgid "Hauptmenü"
+msgstr "主菜单"
+
+#: src/utws5/ui/window.py:182
+msgid "Anlegen"
+msgstr "创建"
+
+#: src/utws5/ui/window.py:182
+msgid "Mein Profil"
+msgstr "我的方案"
+
+#: src/utws5/ui/window.py:215
+#, python-brace-format
+msgid "Slot {number} überschreiben?"
+msgstr "覆盖槽位 {number}？"
+
+#: src/utws5/ui/window.py:216
+#, python-brace-format
+msgid "In diesem Slot steht „{name}“. Dieser EQ ist nicht in der Bibliothek gesichert und geht beim Überschreiben verloren."
+msgstr "此槽位中是“{name}”。这条 EQ 没有保存到曲线库，覆盖后将会丢失。"
+
+#: src/utws5/ui/window.py:218
+msgid "Überschreiben"
+msgstr "覆盖"
+
+#: src/utws5/ui/window.py:235
+#, python-brace-format
+msgid "Im Verstärker steht dann „{name}“. Ohne eingerichtete lange Namen fasst ein Slot nur acht Zeichen."
+msgstr "放大器中将显示“{name}”。未设置长名称时，槽位名称只能容纳八个字符。"
+
+#: src/utws5/ui/window.py:236
+#, python-brace-format
+msgid "Im Verstärker steht dann „{name}“ – mehr passt nicht in den Namensspeicher."
+msgstr "放大器中将显示“{name}”，名称存储区放不下更多内容。"
+
+#: src/utws5/ui/window.py:238
+#, python-brace-format
+msgid "Slot {number} umbenennen"
+msgstr "重命名槽位 {number}"
+
+#: src/utws5/ui/window.py:238 src/utws5/ui/window.py:271
+msgid "Umbenennen"
+msgstr "重命名"
+
+#: src/utws5/ui/window.py:243
+msgid "Lange Namen einrichten?"
+msgstr "设置长名称？"
+
+#: src/utws5/ui/window.py:244
+msgid "Von Haus aus fasst der Name eines Slots nur acht Zeichen. UTWS Control kann längere Namen speichern, indem es den dritten Slot des Verstärkers (UserEq3) als Namensspeicher benutzt. Was dort als EQ steht, wird dabei überschrieben; als Preset wird UserEq3 von dieser App nie angeboten oder aktiviert."
+msgstr "默认情况下，槽位名称只能容纳八个字符。UTWS Control 可将放大器的第三个槽位（UserEq3）用作名称存储区，从而保存更长的名称。那里原有的 EQ 会被覆盖；本应用不会将 UserEq3 作为预设提供或启用。"
+
+#: src/utws5/ui/window.py:247
+msgid "Die Original-App von FiiO zeigt für diesen Slot danach den Namen „NameExt2“ und unsinnige Bandwerte – dort bitte nicht verändern."
+msgstr "之后 FiiO 官方应用会将此槽位的名称显示为“NameExt2”，并显示无意义的频段数值。请不要在那里更改。"
+
+#: src/utws5/ui/window.py:249
+msgid "Einrichten"
+msgstr "设置"
+
+#: src/utws5/ui/window.py:271
+msgid "Profil umbenennen"
+msgstr "重命名方案"
+
+#: src/utws5/ui/window.py:276
+msgid "Duplizieren"
+msgstr "创建副本"
+
+#: src/utws5/ui/window.py:276
+msgid "Profil duplizieren"
+msgstr "创建方案副本"
+
+#: src/utws5/ui/window.py:276
+#, python-brace-format
+msgid "{name} (Kopie)"
+msgstr "{name}（副本）"
+
+#: src/utws5/ui/window.py:288
+msgid "Filterliste kopiert"
+msgstr "滤波器列表已复制"
+
+#: src/utws5/ui/window.py:308
+msgid "Alle Dateien"
+msgstr "所有文件"
+
+#: src/utws5/ui/window.py:308
+msgid "EQ-Dateien (Text, JSON)"
+msgstr "EQ 文件（文本、JSON）"
+
+#: src/utws5/ui/window.py:326
+msgid "Zwischenablage"
+msgstr "剪贴板"
+
+#: src/utws5/ui/window.py:361 src/utws5/ui/window.py:364
+#, python-brace-format
+msgid "„{name}“ exportieren"
+msgstr "导出“{name}”"
+
+#: src/utws5/ui/window.py:407
+msgid "Gerät wählen"
+msgstr "选择设备"
+
+#: src/utws5/ui/window.py:410
+msgid "Der Verstärker startet neu. UTWS Control verbindet gleich von selbst wieder."
+msgstr "放大器正在重启。UTWS Control 稍后会自动重新连接。"
+
+#: src/utws5/ui/window.py:412
+msgid "Erneut verbinden"
+msgstr "重新连接"
+
+#~ msgid "Privates Projekt"
+#~ msgstr "个人项目"
+
+#~ msgid "Bluetooth-Audio dieses Rechners"
+#~ msgstr "这台电脑的蓝牙音频"
+
+#~ msgid "Was auf dem Telefon in den Entwickleroptionen steht – hier für das Audiosystem dieses Rechners."
+#~ msgstr "相当于手机开发者选项中的设置，这里针对这台电脑的音频系统。"

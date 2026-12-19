@@ -1,0 +1,49 @@
+# Lokales Paket: gebaut wird direkt aus dem Quellbaum eine Ebene höher.
+#   cd desktop/packaging && makepkg -f      (oder einfach ../build-package.sh)
+#   sudo pacman -U utws-control-*.pkg.tar.zst
+#
+# Der PKGBUILD liegt absichtlich in einem eigenen Ordner: makepkg legt neben sich die
+# Arbeitsordner src/ und pkg/ an und räumt sie mit -c wieder weg – der Quellcode der App
+# liegt ebenfalls in einem Ordner namens src/ und darf damit nichts zu tun haben.
+
+pkgname=utws-control
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Unofficial control app for the FiiO UTWS5 (2025): ambient mode, equalizer, codecs, DAC filters, settings"
+url='https://github.com/OMNIDROID2995/utws-control'
+arch=('any')
+license=('GPL-3.0-only')
+depends=(
+  'python'
+  'python-gobject'
+  'python-cairo'
+  'gtk4'
+  'libadwaita>=1:1.9'
+  'bluez'
+)
+makedepends=('meson' 'gettext')
+checkdepends=('python-pytest' 'desktop-file-utils' 'appstream')
+optdepends=(
+  'gnome-shell-extension-appindicator: tray icon on GNOME'
+  'avahi: find other devices on the local network (library sync)'
+  'libpulse: read and switch the Bluetooth codec of this computer (pactl, pacat)'
+  'pipewire-audio: keep the voice optimized profile active on PipeWire (pw-cat)'
+  'base-devel: SBC-XQ fix (rebuilds PipeWire)'
+  'git: SBC-XQ fix (fetches the package source)'
+)
+
+build() {
+  # Sprachkataloge (po/*.po → src/utws5/data/locale) und übersetzte Starter-/Metadaten frisch erzeugen.
+  "$startdir/../tools/build_locale.sh"
+  python3 "$startdir/../tools/build_metadata.py"
+  arch-meson "$startdir/.." build
+  meson compile -C build
+}
+
+check() {
+  meson test -C build --print-errorlogs
+}
+
+package() {
+  meson install -C build --destdir "$pkgdir"
+}

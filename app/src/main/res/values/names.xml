@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eigennamen und Einheiten: in allen Sprachen gleich, werden nicht übersetzt. -->
+<resources>
+    <!-- Der Name der App wird nur hier geändert. -->
+    <string name="app_name" translatable="false">UTWS Control</string>
+    <string name="device_fallback_name" translatable="false">FiiO UTWS5</string>
+
+    <string name="unit_db" translatable="false">dB</string>
+    <string name="unit_hz" translatable="false">Hz</string>
+
+    <string name="filter_peak" translatable="false">Peak</string>
+    <string name="filter_low_shelf" translatable="false">Low Shelf</string>
+    <string name="filter_high_shelf" translatable="false">High Shelf</string>
+
+    <string name="codec_sbc" translatable="false">SBC</string>
+    <string name="codec_aac" translatable="false">AAC</string>
+    <string name="codec_aptx" translatable="false">aptX</string>
+    <string name="codec_aptx_hd" translatable="false">aptX HD</string>
+    <string name="codec_aptx_adaptive" translatable="false">aptX Adaptive</string>
+    <string name="codec_ldac" translatable="false">LDAC</string>
+    <string name="codec_lhdc" translatable="false">LHDC</string>
+    <string name="codec_lc3" translatable="false">LC3</string>
+    <string name="codec_opus" translatable="false">Opus</string>
+
+    <string name="dac_filter_0_name" translatable="false">Sharp Roll-Off</string>
+    <string name="dac_filter_1_name" translatable="false">Slow Roll-Off</string>
+    <string name="dac_filter_2_name" translatable="false">Short Delay Sharp Roll-Off</string>
+    <string name="dac_filter_3_name" translatable="false">Short Delay Slow Roll-Off</string>
+
+    <string name="eq_namestore_name" translatable="false">UserEq3</string>
+    <string name="sync_code_pattern" translatable="false">XXXXX-XXXXX</string>
+</resources>

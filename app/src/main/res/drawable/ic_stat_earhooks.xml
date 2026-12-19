@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Die beiden Ohrbügel aus dem App-Icon als Statusleisten-Symbol. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="276"
+    android:viewportHeight="276">
+    <group android:translateY="20">
+        <path
+            android:pathData="M106,146 C128,114 133,80 122,52 C111,23 90,8 67,8 C33,8 6,32 8,63 C9,79 20,89 36,94"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="18" />
+        <path
+            android:pathData="M44,212 L96,156"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="50" />
+        <path
+            android:pathData="M170,146 C148,114 143,80 154,52 C165,23 186,8 209,8 C243,8 270,32 268,63 C267,79 256,89 240,94"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="18" />
+        <path
+            android:pathData="M232,212 L180,156"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="50" />
+    </group>
+</vector>

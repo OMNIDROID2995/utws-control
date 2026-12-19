@@ -1,0 +1,2031 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: utws-control\n"
+"Report-Msgid-Bugs-To: utws-control\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: src/utws5/model.py:36
+msgid "Dieser Rechner hat kein Bluetooth."
+msgstr "لا يوجد بلوتوث في هذا الحاسوب."
+
+#: src/utws5/model.py:37
+msgid "Bluetooth ist ausgeschaltet."
+msgstr "البلوتوث متوقف."
+
+#: src/utws5/model.py:38
+msgid "Es ist noch kein Gerät ausgewählt."
+msgstr "لم يتم اختيار أي جهاز بعد."
+
+#: src/utws5/model.py:39
+msgid "Keine Verbindung zum Steuerkanal. Ist der UTWS5 eingeschaltet und mit diesem Rechner verbunden? Der Kanal kann nur von einer App genutzt werden – eine Steuer-App auf dem Telefon muss dort vorher getrennt sein."
+msgstr "تعذّر الاتصال بقناة التحكم. هل UTWS5 قيد التشغيل ومتصل بهذا الحاسوب؟ لا يمكن أن يستخدم القناة سوى تطبيق واحد في كل مرة، لذا يجب أولًا قطع اتصال أي تطبيق تحكم على الهاتف."
+
+#: src/utws5/model.py:41
+msgid "Das Gerät hat auf die Begrüßung nicht geantwortet."
+msgstr "لم يستجب الجهاز لطلب بدء الاتصال."
+
+#: src/utws5/model.py:42
+msgid "Der Verstärker reagiert nicht auf Befehle. Lege ihn kurz in die Ladeschale und verbinde dann neu."
+msgstr "المضخّم لا يستجيب للأوامر. ضعه لحظة في علبة الشحن ثم أعد الاتصال."
+
+#: src/utws5/model.py:43
+msgid "Die Verbindung wurde getrennt."
+msgstr "انقطع الاتصال."
+
+#: src/utws5/model.py:81
+#, python-brace-format
+msgid "Die Datei enthält {total} Filter, das Gerät hat zehn Bänder. Die {dropped} schwächsten wurden weggelassen."
+msgstr "يحتوي الملف على {total} من المرشحات، بينما للجهاز عشرة نطاقات. تم تجاهل الأضعف تأثيرًا وعددها {dropped}."
+
+#: src/utws5/model.py:84
+#, python-brace-format
+msgid "Nicht unterstützte Filtertypen wurden übersprungen: {types}"
+msgstr "تم تخطي أنواع مرشحات غير مدعومة: {types}"
+
+#: src/utws5/model.py:86
+#, python-format
+msgid "%d Wert lag außerhalb der Gerätegrenzen und wurde begrenzt."
+msgid_plural "%d Werte lagen außerhalb der Gerätegrenzen und wurden begrenzt."
+msgstr[0] "لم تكن أي قيمة خارج حدود الجهاز."
+msgstr[1] "كانت قيمة واحدة خارج حدود الجهاز وتم ضبطها."
+msgstr[2] "كانت قيمتان خارج حدود الجهاز وتم ضبطهما."
+msgstr[3] "كانت %d قيم خارج حدود الجهاز وتم ضبطها."
+msgstr[4] "كانت %d قيمة خارج حدود الجهاز وتم ضبطها."
+msgstr[5] "كانت %d قيمة خارج حدود الجهاز وتم ضبطها."
+
+#: src/utws5/model.py:89
+#, python-brace-format
+msgid "GraphicEQ-Kurve auf zehn feste Bänder angenähert, größte Abweichung {error} dB. Ein ParametricEQ-Export derselben Quelle ist genauer."
+msgstr "تم تقريب منحنى GraphicEQ بعشرة نطاقات ثابتة، وأكبر فرق هو {error} dB. التصدير بصيغة ParametricEQ من المصدر نفسه أدق."
+
+#: src/utws5/model.py:97
+msgid "Klassik"
+msgstr "كلاسيكي"
+
+#: src/utws5/model.py:177
+msgid "Verbunden"
+msgstr "متصل"
+
+#: src/utws5/model.py:179
+msgid "Verstärker startet neu …"
+msgstr "تجري إعادة تشغيل المضخّم…"
+
+#: src/utws5/model.py:181
+msgid "Verbinde …"
+msgstr "جارٍ الاتصال…"
+
+#: src/utws5/model.py:182 src/utws5/ui/eq.py:552
+msgid "Nicht verbunden"
+msgstr "غير متصل"
+
+#: src/utws5/model.py:228
+msgid "Der Verstärker hat einen Wert nicht übernommen. Die Anzeige zeigt jetzt, was im Verstärker steht."
+msgstr "لم يقبل المضخّم إحدى القيم. المعروض الآن هو الموجود فعلًا في المضخّم."
+
+#: src/utws5/model.py:231
+msgid "Codec-Auswahl übernommen"
+msgstr "تم تطبيق اختيار برامج الترميز"
+
+#: src/utws5/model.py:233
+msgid "Der Verstärker hat sich nach dem Neustart nicht wieder gemeldet."
+msgstr "لم يعد المضخّم إلى الاتصال بعد إعادة التشغيل."
+
+#: src/utws5/model.py:235
+msgid "Der Verstärker hat die Codec-Auswahl nicht übernommen."
+msgstr "لم يقبل المضخّم اختيار برامج الترميز."
+
+#: src/utws5/model.py:241
+#, python-brace-format
+msgid "„{name}“ in Slot {slot} geladen"
+msgstr "تم تحميل «{name}» إلى الخانة {slot}"
+
+#: src/utws5/model.py:243
+msgid "der Name konnte nicht gespeichert werden"
+msgstr "تعذّر حفظ الاسم"
+
+#: src/utws5/model.py:246
+msgid "Das Laden in den Verstärker ist fehlgeschlagen. Der Slot zeigt, was jetzt im Verstärker steht."
+msgstr "تعذّر التحميل إلى المضخّم. تعرض الخانة الموجود الآن في المضخّم."
+
+#: src/utws5/model.py:254
+msgid "Der Name konnte nicht im Verstärker gespeichert werden."
+msgstr "تعذّر حفظ الاسم في المضخّم."
+
+#: src/utws5/model.py:256
+msgid "Lange Preset-Namen sind eingerichtet."
+msgstr "تم إعداد الأسماء الطويلة للإعدادات المسبقة."
+
+#: src/utws5/model.py:257
+msgid "Der Namensspeicher konnte nicht eingerichtet werden."
+msgstr "تعذّر إعداد مخزن الأسماء."
+
+#: src/utws5/model.py:259
+msgid "Der Verstärker wurde ausgeschaltet."
+msgstr "تم إيقاف تشغيل المضخّم."
+
+#: src/utws5/model.py:261
+msgid "Kopplung zurückgesetzt. Der Verstärker muss mit allen Geräten neu gekoppelt werden."
+msgstr "تمت إعادة ضبط الاقتران. يجب إقران المضخّم من جديد بكل الأجهزة."
+
+#: src/utws5/model.py:263
+msgid "Der Verstärker hat den Befehl nicht bestätigt."
+msgstr "لم يؤكد المضخّم الأمر."
+
+#: src/utws5/model.py:324
+msgid "Der UTWS5 ist nicht erreichbar. Ist er eingeschaltet und aus der Ladeschale genommen?"
+msgstr "تعذّر الوصول إلى UTWS5. هل هو قيد التشغيل وخارج علبة الشحن؟"
+
+#: src/utws5/model.py:431
+msgid "Equalizer ist aus – der Verstärker bleibt unverändert."
+msgstr "المعادل متوقف، ولن يتغير شيء في المضخّم."
+
+#: src/utws5/model.py:634 src/utws5/ui/window.py:414
+msgid "Der UTWS5 ist nicht verbunden."
+msgstr "‏UTWS5 غير متصل."
+
+#: src/utws5/model.py:638
+msgid "Der Equalizer wird noch gelesen. Bitte gleich noch einmal versuchen."
+msgstr "لا تزال قراءة المعادل جارية. حاول مرة أخرى بعد لحظات."
+
+#: src/utws5/model.py:650
+#, python-brace-format
+msgid "„{name}“ in der Bibliothek gesichert"
+msgstr "تم حفظ «{name}» في المكتبة"
+
+#: src/utws5/model.py:679
+msgid "Dafür muss der UTWS5 verbunden sein und ein anderes Preset als UserEq3 aktiv sein."
+msgstr "يتطلب ذلك أن يكون UTWS5 متصلًا وأن يكون إعداد مسبق آخر غير UserEq3 نشطًا."
+
+#: src/utws5/model.py:688
+msgid "Kein Text zum Einlesen gefunden."
+msgstr "لم يُعثر على نص لاستيراده."
+
+#: src/utws5/model.py:689
+msgid "Darin wurden keine EQ-Filter erkannt."
+msgstr "لم يتم التعرف فيه على أي مرشحات EQ."
+
+#: src/utws5/model.py:690
+msgid "Die JSON-Datei ist kein Profil dieser App."
+msgstr "ملف JSON هذا ليس ملف صوت خاصًا بهذا التطبيق."
+
+#: src/utws5/model.py:704
+msgid "Die Datei konnte nicht gelesen werden."
+msgstr "تعذّرت قراءة الملف."
+
+#: src/utws5/model.py:706 src/utws5/ui/window.py:326
+msgid "Importiertes Profil"
+msgstr "ملف صوت مستورد"
+
+#: src/utws5/model.py:720
+#, python-format
+msgid "%d Profil importiert"
+msgid_plural "%d Profile importiert"
+msgstr[0] "لم يتم استيراد أي ملف صوت"
+msgstr[1] "تم استيراد ملف صوت واحد"
+msgstr[2] "تم استيراد ملفي صوت"
+msgstr[3] "تم استيراد %d ملفات صوت"
+msgstr[4] "تم استيراد %d ملف صوت"
+msgstr[5] "تم استيراد %d ملف صوت"
+
+#: src/utws5/model.py:720
+msgid "Profil importiert"
+msgstr "تم استيراد ملف الصوت"
+
+#: src/utws5/model.py:769
+msgid "Das Profil konnte nicht geladen werden."
+msgstr "تعذّر تنزيل ملف الصوت."
+
+#: src/utws5/model.py:780
+msgid "Gespeichert"
+msgstr "تم الحفظ"
+
+#: src/utws5/model.py:782
+msgid "Die Datei konnte nicht geschrieben werden."
+msgstr "تعذّرت كتابة الملف."
+
+#: src/utws5/ui/ambient.py:20
+#, python-brace-format
+msgid "Der Knopf am Gerät (links 3×) kennt nur Stufe {level}. Höhere Stufen gibt es nur hier."
+msgstr "زر الجهاز (الأيسر، 3×) لا يعرف سوى المستوى {level}. المستويات الأعلى متاحة هنا فقط."
+
+#: src/utws5/ui/ambient.py:22
+msgid "Durchhören"
+msgstr "سماع المحيط"
+
+#: src/utws5/ui/ambient.py:25
+msgid "Pegel"
+msgstr "المستوى"
+
+#: src/utws5/ui/ambient.py:26
+#, python-brace-format
+msgid "Stufe {level}"
+msgstr "المستوى {level}"
+
+#: src/utws5/ui/ambient.py:32 src/utws5/ui/device.py:82
+msgid "Verhalten"
+msgstr "السلوك"
+
+#: src/utws5/ui/ambient.py:34
+msgid "Nach dem Einschalten wiederherstellen"
+msgstr "الاستعادة بعد التشغيل"
+
+#: src/utws5/ui/ambient.py:35
+msgid "Der UTWS5 vergisst den Pegel beim Ausschalten. Die App setzt ihn nach jedem Verbinden neu."
+msgstr "ينسى UTWS5 المستوى عند إيقاف تشغيله. يضبطه التطبيق من جديد بعد كل اتصال."
+
+#: src/utws5/ui/ambient.py:38
+msgid "Knopf nutzt meinen Pegel"
+msgstr "الزر يستخدم مستواي"
+
+#: src/utws5/ui/ambient.py:39
+#, python-brace-format
+msgid "Schaltet der Knopf Ambient ein, wird statt Stufe {level} dein Pegel gesetzt. Dafür muss die App laufen – auch im Hintergrund."
+msgstr "عندما يشغّل الزر وضع الصوت المحيط، يُستخدم مستواك بدلًا من المستوى {level}. يتطلب ذلك أن يكون التطبيق قيد التشغيل، ولو في الخلفية."
+
+#: src/utws5/ui/ambient.py:42
+msgid "Sprachoptimiertes Profil halten"
+msgstr "الإبقاء على النمط المحسّن للكلام"
+
+#: src/utws5/ui/ambient.py:46
+msgid "Hält die Wiedergabekette des Verstärkers aktiv. Das Durchhören klingt dann wie während der Wiedergabe: klar und auf Sprachverständlichkeit ausgelegt. Ohne diese Option klingt es bei pausierter Wiedergabe dumpfer, aber natürlicher."
+msgstr "يُبقي مسار التشغيل في المضخّم نشطًا. عندها يبدو الصوت المحيط كما هو أثناء التشغيل: واضحًا ومهيأً لفهم الكلام. من دون هذا الخيار يكون الصوت عند إيقاف التشغيل مؤقتًا مكتومًا أكثر، لكنه أكثر طبيعية."
+
+#: src/utws5/ui/ambient.py:48
+msgid "Nicht verfügbar – dafür wird pw-cat (Paket pipewire-audio) oder pacat (Paket libpulse) gebraucht."
+msgstr "غير متاح: يتطلب pw-cat (الحزمة pipewire-audio) أو pacat (الحزمة libpulse)."
+
+#: src/utws5/ui/ambient.py:70
+msgid "Ausgeschaltet"
+msgstr "متوقف"
+
+#: src/utws5/ui/ambient.py:70
+msgid "Umgebung wird über die Mikrofone eingespielt"
+msgstr "تسمع محيطك عبر الميكروفونات"
+
+#: src/utws5/ui/app.py:50
+msgid "Ohne Fenster im Hintergrund starten (für den Start beim Anmelden)"
+msgstr "البدء في الخلفية من دون نافذة (للبدء عند تسجيل الدخول)"
+
+#: src/utws5/ui/app.py:51
+msgid "Version ausgeben"
+msgstr "عرض الإصدار"
+
+#: src/utws5/ui/app.py:68
+msgid "keine grafische Sitzung gefunden."
+msgstr "لم يُعثر على جلسة رسومية."
+
+#: src/utws5/ui/app.py:147
+#, python-brace-format
+msgid "{app} läuft im Hintergrund weiter"
+msgstr "يستمر {app} في العمل في الخلفية"
+
+#: src/utws5/ui/app.py:148
+msgid "Die Verbindung zum UTWS5 bleibt bestehen. Zum Öffnen die App erneut starten."
+msgstr "يبقى الاتصال بجهاز UTWS5 قائمًا. لفتح التطبيق، شغّله مرة أخرى."
+
+#: src/utws5/ui/app.py:149 src/utws5/ui/app.py:223 src/utws5/ui/dialogs.py:439
+#: src/utws5/ui/window.py:61
+msgid "Beenden"
+msgstr "إنهاء"
+
+#: src/utws5/ui/app.py:191
+#, python-brace-format
+msgid "{app} öffnen"
+msgstr "فتح {app}"
+
+#: src/utws5/ui/app.py:197
+#, python-brace-format
+msgid "Akku: L {left} · R {right}"
+msgstr "البطارية: L {left} · R {right}"
+
+#: src/utws5/ui/app.py:199 src/utws5/ui/home.py:142
+#, python-brace-format
+msgid "Codec: {name}"
+msgstr "برنامج الترميز: {name}"
+
+#: src/utws5/ui/app.py:204 src/utws5/ui/window.py:24
+msgid "Ambient"
+msgstr "الصوت المحيط"
+
+#: src/utws5/ui/app.py:204
+#, python-brace-format
+msgid "Ambient · Stufe {level}"
+msgstr "الصوت المحيط · المستوى {level}"
+
+#: src/utws5/ui/app.py:207 src/utws5/ui/dialogs.py:441 src/utws5/ui/home.py:76
+#: src/utws5/ui/window.py:25
+msgid "Equalizer"
+msgstr "المعادل"
+
+#: src/utws5/ui/app.py:220 src/utws5/ui/device.py:260
+#: src/utws5/ui/window.py:402
+msgid "Trennen"
+msgstr "قطع الاتصال"
+
+#: src/utws5/ui/app.py:222 src/utws5/ui/device.py:264
+#: src/utws5/ui/window.py:402 src/utws5/ui/window.py:414
+msgid "Verbinden"
+msgstr "اتصال"
+
+#: src/utws5/ui/audio.py:18
+msgid "Lineare Phase, steile Flanke. Der Frequenzgang bleibt bis 20 kHz gerade und Spiegelfrequenzen werden am stärksten unterdrückt; dafür schwingt der Impuls vor und nach."
+msgstr "طور خطي وانحدار حاد. تبقى استجابة التردد مستوية حتى 20 kHz ويكون كبت الترددات الصورية في أقصاه، لكن النبضة تتذبذب قبلها وبعدها."
+
+#: src/utws5/ui/audio.py:20
+msgid "Passt zu jedem Codec und ist die sichere Wahl für SBC, AAC und aptX (44,1/48 kHz)."
+msgstr "يناسب كل برامج الترميز، وهو الخيار الآمن مع SBC وAAC وaptX (‏44.1/48 kHz)."
+
+#: src/utws5/ui/audio.py:21
+msgid "Alles – nach gängiger Meinung besonders dichte, schnelle, höhenreiche Musik wie Elektronik, Metal und moderner Pop."
+msgstr "كل شيء، وبحسب الرأي الشائع الموسيقى الكثيفة والسريعة والغنية بالترددات العالية خصوصًا، كالإلكترونية والميتال والبوب الحديث."
+
+#: src/utws5/ui/audio.py:22
+msgid "Lineare Phase, flache Flanke. Kaum Vor- und Nachschwingen, dafür fallen die obersten Höhen bei 44,1/48 kHz leicht ab (etwa −3 dB bei 18,5 bis 20 kHz) und Spiegelfrequenzen werden schwächer gedämpft."
+msgstr "طور خطي وانحدار لطيف. يكاد ينعدم التذبذب قبل النبضة وبعدها، لكن أعلى الترددات تنخفض قليلًا عند 44.1/48 kHz (نحو ‎−3 dB بين 18.5 و20 kHz) ويكون كبت الترددات الصورية أضعف."
+
+#: src/utws5/ui/audio.py:24
+msgid "Am sinnvollsten mit 96-kHz-Streams (LDAC mit 990 kbit/s, LHDC, aptX Adaptive): Dort liegt der Abfall oberhalb des Hörbereichs."
+msgstr "أنسب ما يكون مع بث 96 kHz (‏LDAC بمعدل 990 kbit/s وLHDC وaptX Adaptive)، إذ يقع الانخفاض هناك فوق نطاق السمع."
+
+#: src/utws5/ui/audio.py:25
+msgid "Geschmackssache: helle oder scharf abgemischte Aufnahmen, Stimmen, entspanntes Hören."
+msgstr "مسألة ذوق: التسجيلات الساطعة أو الحادة، والأصوات البشرية، والاستماع الهادئ."
+
+#: src/utws5/ui/audio.py:26
+msgid "Minimalphasig, steile Flanke. Derselbe gerade Frequenzgang wie Sharp, aber ohne Vorschwingen – der Impuls klingt nur nach. Kürzeste Verzögerung im DAC, bei Bluetooth ohne Belang."
+msgstr "طور أدنى وانحدار حاد. استجابة التردد المستوية نفسها كما في Sharp لكن من دون تذبذب قبل النبضة، فهو يحدث بعدها فقط. أقصر تأخير داخل DAC، ولا أثر لذلك عبر البلوتوث."
+
+#: src/utws5/ui/audio.py:28
+msgid "Gute Wahl für SBC, AAC und aptX (44,1/48 kHz), vor allem bei laut gemasterten Aufnahmen."
+msgstr "خيار جيد مع SBC وAAC وaptX (‏44.1/48 kHz)، وخصوصًا للتسجيلات ذات المستوى الصوتي المرتفع."
+
+#: src/utws5/ui/audio.py:29
+msgid "Geschmackssache: impulsreiche Musik – Pop, Rock, Schlagzeug, gezupfte Saiten."
+msgstr "مسألة ذوق: الموسيقى الغنية بالنبضات السريعة، كالبوب والروك والطبول والأوتار المنقورة."
+
+#: src/utws5/ui/audio.py:30
+msgid "Minimalphasig, flache Flanke. Kürzeste Impulsantwort ohne Vorschwingen; wie bei Slow fallen die obersten Höhen bei 44,1/48 kHz leicht ab und Spiegelfrequenzen bleiben stärker stehen."
+msgstr "طور أدنى وانحدار لطيف. أقصر استجابة نبضية من دون تذبذب قبل النبضة. وكما في Slow، تنخفض أعلى الترددات قليلًا عند 44.1/48 kHz ويبقى قدر أكبر من الترددات الصورية."
+
+#: src/utws5/ui/audio.py:32
+msgid "Am besten mit 96-kHz-Streams (LDAC mit 990 kbit/s, LHDC, aptX Adaptive)."
+msgstr "الأفضل مع بث 96 kHz (‏LDAC بمعدل 990 kbit/s وLHDC وaptX Adaptive)."
+
+#: src/utws5/ui/audio.py:33
+msgid "Geschmackssache: akustische Aufnahmen, Klassik, Jazz – gilt als natürlich und warm."
+msgstr "مسألة ذوق: التسجيلات الأكوستيكية والكلاسيكية والجاز، ويُعد طبيعيًا ودافئًا."
+
+#: src/utws5/ui/audio.py:52
+msgid "Impulsantwort über Abtastwerte"
+msgstr "الاستجابة النبضية بحسب العينات"
+
+#: src/utws5/ui/audio.py:54
+msgid "Codec"
+msgstr "برنامج الترميز"
+
+#: src/utws5/ui/audio.py:54
+msgid "Musik"
+msgstr "الموسيقى"
+
+#: src/utws5/ui/audio.py:73 src/utws5/ui/eq.py:147 src/utws5/ui/eq.py:443
+msgid "aktiv"
+msgstr "نشط"
+
+#: src/utws5/ui/audio.py:87 src/utws5/ui/home.py:90
+msgid "Lautstärke"
+msgstr "مستوى الصوت"
+
+#: src/utws5/ui/audio.py:88 src/utws5/ui/home.py:91
+msgid "Medienlautstärke"
+msgstr "مستوى صوت الوسائط"
+
+#: src/utws5/ui/audio.py:89
+msgid "Anruflautstärke"
+msgstr "مستوى صوت المكالمات"
+
+#: src/utws5/ui/audio.py:90
+msgid "Ansagen und Töne"
+msgstr "التنبيهات الصوتية والنغمات"
+
+#: src/utws5/ui/audio.py:91
+msgid "Balance"
+msgstr "التوازن بين اليسار واليمين"
+
+#: src/utws5/ui/audio.py:104
+msgid "DAC-Tiefpassfilter"
+msgstr "مرشح التمرير المنخفض في DAC"
+
+#: src/utws5/ui/audio.py:105
+msgid "Das Digitalfilter des Wandlers (AK4332). Es bestimmt, wie der Verstärker das Signal oberhalb des Hörbereichs abschneidet. Ein Klick stellt sofort um."
+msgstr "المرشح الرقمي للمحوّل (AK4332). يحدد كيف يقطع المضخّم الإشارة فوق نطاق السمع. يتم التبديل فورًا بنقرة واحدة."
+
+#: src/utws5/ui/audio.py:115
+msgid "Die Unterschiede sind klein; FiiO selbst spricht von leichten Anpassungen. Bei SBC, AAC und aptX begrenzt schon der Codec die Höhen (etwa 16 bis 19 kHz), bei 96-kHz-Streams verhalten sich alle vier Filter im Hörbereich praktisch gleich. Technische Angaben nach dem Datenblatt des AK4332; die Musik-Tipps sind verbreitete Hörgewohnheit, keine Messung. Die Kurven sind schematisch."
+msgstr "الفروق طفيفة، وFiiO نفسها تصفها بأنها تعديلات بسيطة. مع SBC وAAC وaptX يحدّ برنامج الترميز نفسه من الترددات العالية (نحو 16 إلى 19 kHz)، ومع بث 96 kHz تتشابه المرشحات الأربعة عمليًا في نطاق السمع. البيانات التقنية مأخوذة من ورقة بيانات AK4332، أما نصائح الموسيقى فتعكس عادات استماع شائعة وليست قياسات. المنحنيات توضيحية."
+
+#: src/utws5/ui/audio.py:124
+msgid "Codecs des IEM-Verstärkers"
+msgstr "برامج ترميز مضخّم IEM"
+
+#: src/utws5/ui/audio.py:125
+msgid "Legt fest, welche Bluetooth-Codecs der Verstärker anbietet. SBC ist immer dabei. Welcher Codec benutzt wird, handeln Verstärker und Zuspieler beim Verbinden aus."
+msgstr "يحدد برامج ترميز البلوتوث التي يتيحها المضخّم. SBC متاح دائمًا. يتفق المضخّم والجهاز المصدر عند الاتصال على البرنامج المستخدم."
+
+#: src/utws5/ui/audio.py:127
+msgid "Gerade verwendet"
+msgstr "المستخدم الآن"
+
+#: src/utws5/ui/audio.py:136
+msgid "Auswahl übernehmen …"
+msgstr "تطبيق الاختيار…"
+
+#: src/utws5/ui/audio.py:142
+msgid "Ansagen"
+msgstr "التنبيهات الصوتية"
+
+#: src/utws5/ui/audio.py:143
+msgid "Sprache der Ansagen"
+msgstr "لغة التنبيهات الصوتية"
+
+#: src/utws5/ui/audio.py:143
+msgid "Stimme für „Power on“, „Connected“ und Ähnliches"
+msgstr "صوت «Power on» و«Connected» وما شابه"
+
+#: src/utws5/ui/audio.py:144
+msgid "Chinesisch (Mandarin)"
+msgstr "الصينية (الماندرين)"
+
+#: src/utws5/ui/audio.py:144
+msgid "Englisch"
+msgstr "الإنجليزية"
+
+#: src/utws5/ui/audio.py:193
+msgid "Codec-Auswahl ändern?"
+msgstr "هل تريد تغيير اختيار برامج الترميز؟"
+
+#: src/utws5/ui/audio.py:194
+#, python-brace-format
+msgid "Der Verstärker bietet danach an: {codecs}."
+msgstr "سيتيح المضخّم بعد ذلك: {codecs}."
+
+#: src/utws5/ui/audio.py:195
+msgid "Dafür startet er neu. Verbindung und Wiedergabe brechen für etwa 15 Sekunden ab; UTWS Control verbindet danach von selbst wieder."
+msgstr "لهذا يعيد المضخّم التشغيل. ينقطع الاتصال والتشغيل نحو 15 ثانية، ثم يعيد UTWS Control الاتصال تلقائيًا."
+
+#: src/utws5/ui/audio.py:197
+msgid "Übernehmen und neu starten"
+msgstr "تطبيق وإعادة تشغيل"
+
+#: src/utws5/ui/device.py:19
+msgid "1× drücken"
+msgstr "ضغطة واحدة"
+
+#: src/utws5/ui/device.py:19
+msgid "2 s halten"
+msgstr "ضغط مطوّل 2 s"
+
+#: src/utws5/ui/device.py:19
+msgid "2× drücken"
+msgstr "ضغطتان"
+
+#: src/utws5/ui/device.py:19
+msgid "3× drücken"
+msgstr "3 ضغطات"
+
+#: src/utws5/ui/device.py:22
+msgid "Wiedergabe starten · Lauter · Anruf annehmen"
+msgstr "بدء التشغيل · رفع الصوت · الرد على المكالمة"
+
+#: src/utws5/ui/device.py:22
+msgid "Wiedergabe starten · Leiser · Anruf annehmen"
+msgstr "بدء التشغيل · خفض الصوت · الرد على المكالمة"
+
+#: src/utws5/ui/device.py:23
+msgid "Pause · Anruf ablehnen"
+msgstr "إيقاف مؤقت · رفض المكالمة"
+
+#: src/utws5/ui/device.py:23
+msgid "Sprachassistent · Anruf ablehnen"
+msgstr "المساعد الصوتي · رفض المكالمة"
+
+#: src/utws5/ui/device.py:24
+msgid "Ambient ein/aus (inoffiziell, von FiiO nicht dokumentiert)"
+msgstr "تشغيل/إيقاف الصوت المحيط (غير رسمي ولم توثّقه FiiO)"
+
+#: src/utws5/ui/device.py:25
+msgid "Nächster Titel · Auflegen"
+msgstr "المقطع التالي · إنهاء المكالمة"
+
+#: src/utws5/ui/device.py:25
+msgid "Vorheriger Titel · Auflegen"
+msgstr "المقطع السابق · إنهاء المكالمة"
+
+#: src/utws5/ui/device.py:29
+msgid "Wiedergabe fortsetzen · Lauter · Anruf annehmen"
+msgstr "متابعة التشغيل · رفع الصوت · الرد على المكالمة"
+
+#: src/utws5/ui/device.py:29
+msgid "Wiedergabe fortsetzen · Leiser · Anruf annehmen"
+msgstr "متابعة التشغيل · خفض الصوت · الرد على المكالمة"
+
+#: src/utws5/ui/device.py:30
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#: src/utws5/ui/device.py:31
+msgid "Ambient ein/aus"
+msgstr "تشغيل/إيقاف الصوت المحيط"
+
+#: src/utws5/ui/device.py:31 src/utws5/ui/device.py:38
+msgid "Sprachassistent"
+msgstr "المساعد الصوتي"
+
+#: src/utws5/ui/device.py:32
+msgid "Nächster Titel · Auflegen · Anruf ablehnen"
+msgstr "المقطع التالي · إنهاء المكالمة · رفض المكالمة"
+
+#: src/utws5/ui/device.py:32
+msgid "Vorheriger Titel · Auflegen · Anruf ablehnen"
+msgstr "المقطع السابق · إنهاء المكالمة · رفض المكالمة"
+
+#: src/utws5/ui/device.py:36
+msgid "Wiedergabe/Pause · Anruf annehmen/auflegen"
+msgstr "تشغيل/إيقاف مؤقت · الرد على المكالمة/إنهاؤها"
+
+#: src/utws5/ui/device.py:37
+msgid "Nächster Titel · Anruf ablehnen"
+msgstr "المقطع التالي · رفض المكالمة"
+
+#: src/utws5/ui/device.py:37
+msgid "Vorheriger Titel · Anruf ablehnen"
+msgstr "المقطع السابق · رفض المكالمة"
+
+#: src/utws5/ui/device.py:39
+msgid "1× drücken, dann halten"
+msgstr "ضغطة واحدة ثم ضغط مطوّل"
+
+#: src/utws5/ui/device.py:39
+msgid "Lauter"
+msgstr "رفع الصوت"
+
+#: src/utws5/ui/device.py:39
+msgid "Leiser"
+msgstr "خفض الصوت"
+
+#: src/utws5/ui/device.py:43
+msgid "Ausgeschaltet 2 s halten"
+msgstr "ضغط مطوّل 2 s وهو متوقف"
+
+#: src/utws5/ui/device.py:43
+msgid "Einschalten"
+msgstr "تشغيل الجهاز"
+
+#: src/utws5/ui/device.py:44
+msgid "5 s halten"
+msgstr "ضغط مطوّل 5 s"
+
+#: src/utws5/ui/device.py:44 src/utws5/ui/device.py:172
+#: src/utws5/ui/sysaudio.py:116
+msgid "Ausschalten"
+msgstr "إيقاف تشغيل الجهاز"
+
+#: src/utws5/ui/device.py:64 src/utws5/ui/home.py:21
+#: src/utws5/ui/widgets.py:104
+msgid "Links"
+msgstr "اليسار"
+
+#: src/utws5/ui/device.py:64 src/utws5/ui/home.py:21
+#: src/utws5/ui/widgets.py:104
+msgid "Rechts"
+msgstr "اليمين"
+
+#: src/utws5/ui/device.py:83
+msgid "Status-LEDs"
+msgstr "مؤشرات LED للحالة"
+
+#: src/utws5/ui/device.py:85
+msgid "Automatisch ausschalten"
+msgstr "إيقاف التشغيل تلقائيًا"
+
+#: src/utws5/ui/device.py:92
+msgid "Tastenbelegung"
+msgstr "وظائف الأزرار"
+
+#: src/utws5/ui/device.py:93
+msgid "So sind die Tasten der beiden Verstärker gerade belegt. Die App ändert die Belegung nie."
+msgstr "هذه هي وظائف أزرار المضخّمين حاليًا. لا يغيّرها التطبيق أبدًا."
+
+#: src/utws5/ui/device.py:97
+msgid "Nur mit der dritten Belegung der FiiO-App („Button function 3“) schaltet der linke Verstärker mit dreimal Drücken den Ambient-Modus. Stelle sie in der Original-App von FiiO zurück."
+msgstr "لا يبدّل المضخّم الأيسر وضع الصوت المحيط بثلاث ضغطات إلا مع التوزيع الثالث في تطبيق FiiO («Button function 3»). أعد ضبطه في تطبيق FiiO الأصلي."
+
+#: src/utws5/ui/device.py:104
+msgid "Belegung nach den Hilfetexten von FiiO (UTWS5) und der Kurzanleitung des UTWS5 2025. Der Dreifachdruck links für Ambient ist nicht dokumentiert, funktioniert aber mit dieser Belegung."
+msgstr "الوظائف بحسب نصوص المساعدة من FiiO (‏UTWS5) والدليل السريع لجهاز UTWS5 2025. الضغط ثلاث مرات يسارًا للصوت المحيط غير موثّق، لكنه يعمل مع هذا التوزيع."
+
+#: src/utws5/ui/device.py:109
+msgid "IEM-Verstärker"
+msgstr "مضخّم IEM"
+
+#: src/utws5/ui/device.py:110
+msgid "Verstärker ausschalten …"
+msgstr "إيقاف تشغيل المضخّم…"
+
+#: src/utws5/ui/device.py:112
+msgid "Kopplung zurücksetzen …"
+msgstr "إعادة ضبط الاقتران…"
+
+#: src/utws5/ui/device.py:119
+msgid "Verbindung"
+msgstr "الاتصال"
+
+#: src/utws5/ui/device.py:120 src/utws5/ui/window.py:27
+msgid "Gerät"
+msgstr "الجهاز"
+
+#: src/utws5/ui/device.py:121
+msgid "Gerät wählen …"
+msgstr "اختيار جهاز…"
+
+#: src/utws5/ui/device.py:124
+msgid "Steuerkanal"
+msgstr "قناة التحكم"
+
+#: src/utws5/ui/device.py:132
+msgid "App"
+msgstr "التطبيق"
+
+#: src/utws5/ui/device.py:136
+msgid "Sprache"
+msgstr "اللغة"
+
+#: src/utws5/ui/device.py:137
+msgid "Systemsprache"
+msgstr "لغة النظام"
+
+#: src/utws5/ui/device.py:140
+msgid "Beim Schließen im Hintergrund weiterlaufen"
+msgstr "الاستمرار في الخلفية عند إغلاق النافذة"
+
+#: src/utws5/ui/device.py:141
+msgid "Das Fenster zu schließen beendet die App nicht: Verbindung und Symbol im Benachrichtigungsbereich bleiben. Beendet wird über „Beenden“ im Menü oder Strg+Q."
+msgstr "إغلاق النافذة لا ينهي التطبيق: يبقى الاتصال والأيقونة في شريط النظام. لإنهائه استخدم «إنهاء» في القائمة أو Ctrl+Q."
+
+#: src/utws5/ui/device.py:144
+msgid "Beim Anmelden starten"
+msgstr "البدء عند تسجيل الدخول"
+
+#: src/utws5/ui/device.py:152
+msgid "Diagnose"
+msgstr "التشخيص"
+
+#: src/utws5/ui/device.py:153 src/utws5/ui/dialogs.py:437
+#: src/utws5/ui/window.py:57
+msgid "Neu vom Gerät lesen"
+msgstr "إعادة القراءة من الجهاز"
+
+#: src/utws5/ui/device.py:155
+msgid "Gesendete und empfangene GAIA-Frames"
+msgstr "إطارات GAIA المُرسلة والمُستقبلة"
+
+#: src/utws5/ui/device.py:155 src/utws5/ui/dialogs.py:247
+msgid "Protokoll"
+msgstr "السجل"
+
+#: src/utws5/ui/device.py:170
+msgid "Verstärker ausschalten?"
+msgstr "هل تريد إيقاف تشغيل المضخّم؟"
+
+#: src/utws5/ui/device.py:171
+msgid "Beide Verstärker schalten sich aus und die Verbindung endet. Zum Einschalten die Taste an jedem Verstärker zwei Sekunden halten."
+msgstr "يتوقف المضخّمان وينتهي الاتصال. لتشغيلهما اضغط مطوّلًا على زر كل مضخّم لمدة ثانيتين."
+
+#: src/utws5/ui/device.py:176
+msgid "Kopplung zurücksetzen?"
+msgstr "هل تريد إعادة ضبط الاقتران؟"
+
+#: src/utws5/ui/device.py:177
+msgid "Der Verstärker löscht seine gesamte Kopplungsliste. Danach kann sich kein Gerät mehr mit ihm verbinden – auch dieser Rechner und dein Telefon nicht –, bis es neu gekoppelt wurde. Dazu den UTWS5 auf jedem Gerät aus der Bluetooth-Liste entfernen und neu koppeln."
+msgstr "يحذف المضخّم قائمة الاقتران بالكامل. بعد ذلك لن يتمكن أي جهاز من الاتصال به، ولا حتى هذا الحاسوب أو هاتفك، إلى أن يُعاد إقرانه. لذلك احذف UTWS5 من قائمة البلوتوث على كل جهاز ثم أقرنه من جديد."
+
+#: src/utws5/ui/device.py:180
+msgid "Kopplung zurücksetzen"
+msgstr "إعادة ضبط الاقتران"
+
+#: src/utws5/ui/device.py:181
+msgid "Mir ist klar, dass danach alle Geräte neu gekoppelt werden müssen."
+msgstr "أدرك أنه يجب بعد ذلك إقران كل الأجهزة من جديد."
+
+#: src/utws5/ui/device.py:200
+msgid "Sprache geändert"
+msgstr "تم تغيير اللغة"
+
+#: src/utws5/ui/device.py:201
+msgid "Die neue Sprache gilt nach einem Neustart der App. Die Verbindung zum Verstärker wird dabei kurz getrennt."
+msgstr "تسري اللغة الجديدة بعد إعادة تشغيل التطبيق. ينقطع الاتصال بالمضخّم لفترة وجيزة أثناء ذلك."
+
+#: src/utws5/ui/device.py:202
+msgid "Später"
+msgstr "لاحقًا"
+
+#: src/utws5/ui/device.py:203
+msgid "Jetzt neu starten"
+msgstr "إعادة التشغيل الآن"
+
+#: src/utws5/ui/device.py:225
+msgid "Der Autostart-Eintrag konnte nicht geschrieben werden."
+msgstr "تعذّرت كتابة إدخال البدء التلقائي."
+
+#: src/utws5/ui/device.py:254 src/utws5/ui/window.py:392
+msgid "Kein Gerät gewählt"
+msgstr "لم يتم اختيار جهاز"
+
+#: src/utws5/ui/device.py:259
+msgid "„Trennen“ gibt den Steuerkanal frei, z. B. für die App auf dem Telefon"
+msgstr "يحرّر «قطع الاتصال» قناة التحكم، مثلًا للتطبيق على الهاتف"
+
+#: src/utws5/ui/device.py:260 src/utws5/ui/dialogs.py:28
+#: src/utws5/ui/dialogs.py:58 src/utws5/ui/dialogs.py:117
+#: src/utws5/ui/sysaudio.py:489 src/utws5/ui/sysaudio.py:540
+#: src/utws5/ui/sysaudio.py:573 src/utws5/ui/window.py:402
+msgid "Abbrechen"
+msgstr "إلغاء"
+
+#: src/utws5/ui/device.py:277
+msgid "Es gibt schon einen Autostart-Eintrag, der beim Anmelden das Fenster öffnet. Einschalten ersetzt ihn durch einen Start im Hintergrund."
+msgstr "يوجد بالفعل إدخال بدء تلقائي يفتح النافذة عند تسجيل الدخول. تفعيل هذا الخيار يستبدله ببدء في الخلفية."
+
+#: src/utws5/ui/device.py:280
+msgid "Startet ohne Fenster im Hintergrund"
+msgstr "يبدأ في الخلفية من دون نافذة"
+
+#: src/utws5/ui/dialogs.py:23 src/utws5/ui/dialogs.py:102
+msgid "Name"
+msgstr "الاسم"
+
+#: src/utws5/ui/dialogs.py:75
+msgid "Profil löschen?"
+msgstr "هل تريد حذف ملف الصوت؟"
+
+#: src/utws5/ui/dialogs.py:76
+#, python-brace-format
+msgid "„{name}“ wird aus der Bibliothek entfernt – auch auf den Geräten, mit denen abgeglichen wird. Was im Verstärker gespeichert ist, bleibt dort."
+msgstr "سيُزال «{name}» من المكتبة، وكذلك من الأجهزة التي تتم مزامنتها. يبقى المحفوظ في المضخّم كما هو."
+
+#: src/utws5/ui/dialogs.py:78
+msgid "Löschen"
+msgstr "حذف"
+
+#: src/utws5/ui/dialogs.py:85 src/utws5/ui/window.py:307
+msgid "Profil importieren"
+msgstr "استيراد ملف صوت"
+
+#: src/utws5/ui/dialogs.py:86
+#, python-format
+msgid "%d Profil importieren"
+msgid_plural "%d Profile importieren"
+msgstr[0] "استيراد 0 ملف صوت"
+msgstr[1] "استيراد ملف صوت واحد"
+msgstr[2] "استيراد ملفي صوت"
+msgstr[3] "استيراد %d ملفات صوت"
+msgstr[4] "استيراد %d ملف صوت"
+msgstr[5] "استيراد %d ملف صوت"
+
+#: src/utws5/ui/dialogs.py:97 src/utws5/ui/eq.py:209
+#, python-brace-format
+msgid "Preamp {gain}"
+msgstr "‏Preamp ‏{gain}"
+
+#: src/utws5/ui/dialogs.py:113
+msgid "Das Profil kommt in die Bibliothek. In den Verstärker lädst du es von dort mit „In Slot laden“."
+msgstr "يُضاف ملف الصوت إلى المكتبة. من هناك يمكنك تحميله إلى المضخّم عبر «تحميل إلى خانة»."
+
+#: src/utws5/ui/dialogs.py:118 src/utws5/ui/eq.py:107
+msgid "Importieren"
+msgstr "استيراد"
+
+#: src/utws5/ui/dialogs.py:140
+msgid "AutoEq-Datenbank"
+msgstr "قاعدة بيانات AutoEq"
+
+#: src/utws5/ui/dialogs.py:146
+msgid "Kopfhörer suchen"
+msgstr "البحث عن سماعات"
+
+#: src/utws5/ui/dialogs.py:154
+msgid "Fertige Korrekturen für tausende Kopfhörer"
+msgstr "تصحيحات جاهزة لآلاف السماعات"
+
+#: src/utws5/ui/dialogs.py:155
+msgid "Gib mindestens zwei Zeichen ein, z. B. „Blessing 2“. Viele Modelle gibt es mehrfach – je Messquelle ein Eintrag, u. a. nach Messungen von crinacle und oratory1990."
+msgstr "أدخل حرفين على الأقل، مثل «Blessing 2». تظهر طرازات كثيرة أكثر من مرة: إدخال لكل مصدر قياس، ومنها قياسات crinacle وoratory1990."
+
+#: src/utws5/ui/dialogs.py:157
+msgid "Kein Treffer"
+msgstr "لا توجد نتائج"
+
+#: src/utws5/ui/dialogs.py:159
+msgid "Datenbank nicht erreichbar"
+msgstr "تعذّر الوصول إلى قاعدة البيانات"
+
+#: src/utws5/ui/dialogs.py:159
+msgid "Prüfe die Internetverbindung."
+msgstr "تحقق من اتصال الإنترنت."
+
+#: src/utws5/ui/dialogs.py:203
+msgid "Gekoppelte Geräte"
+msgstr "الأجهزة المقترنة"
+
+#: src/utws5/ui/dialogs.py:209 src/utws5/ui/window.py:407
+msgid "Wähle deinen UTWS5 aus den Geräten, die mit diesem Rechner gekoppelt sind."
+msgstr "اختر جهاز UTWS5 الخاص بك من الأجهزة المقترنة بهذا الحاسوب."
+
+#: src/utws5/ui/dialogs.py:211
+msgid "verbunden"
+msgstr "متصل"
+
+#: src/utws5/ui/dialogs.py:223
+msgid "Kein gekoppeltes Gerät"
+msgstr "لا يوجد جهاز مقترن"
+
+#: src/utws5/ui/dialogs.py:224
+msgid "Kopple den UTWS5 zuerst in den Bluetooth-Einstellungen dieses Rechners."
+msgstr "أقرن UTWS5 أولًا من إعدادات البلوتوث في هذا الحاسوب."
+
+#: src/utws5/ui/dialogs.py:225
+msgid "Bluetooth-Einstellungen"
+msgstr "إعدادات البلوتوث"
+
+#: src/utws5/ui/dialogs.py:252
+msgid "Alles kopieren"
+msgstr "نسخ الكل"
+
+#: src/utws5/ui/dialogs.py:253
+msgid "Leeren"
+msgstr "مسح السجل"
+
+#: src/utws5/ui/dialogs.py:260
+msgid "Noch keine Frames"
+msgstr "لا توجد إطارات بعد"
+
+#: src/utws5/ui/dialogs.py:269
+msgid "Protokoll kopiert"
+msgstr "تم نسخ السجل"
+
+#: src/utws5/ui/dialogs.py:294
+msgid "gerade eben"
+msgstr "الآن"
+
+#: src/utws5/ui/dialogs.py:296
+#, python-format
+msgid "vor %d Minute"
+msgid_plural "vor %d Minuten"
+msgstr[0] "قبل أقل من دقيقة"
+msgstr[1] "قبل دقيقة"
+msgstr[2] "قبل دقيقتين"
+msgstr[3] "قبل %d دقائق"
+msgstr[4] "قبل %d دقيقة"
+msgstr[5] "قبل %d دقيقة"
+
+#: src/utws5/ui/dialogs.py:297
+#, python-format
+msgid "vor %d Stunde"
+msgid_plural "vor %d Stunden"
+msgstr[0] "قبل أقل من ساعة"
+msgstr[1] "قبل ساعة"
+msgstr[2] "قبل ساعتين"
+msgstr[3] "قبل %d ساعات"
+msgstr[4] "قبل %d ساعة"
+msgstr[5] "قبل %d ساعة"
+
+#: src/utws5/ui/dialogs.py:304
+msgid "Bibliothek abgleichen"
+msgstr "مزامنة المكتبة"
+
+#: src/utws5/ui/dialogs.py:314
+msgid "Hält die Profile der Bibliothek auf allen Geräten gleich, auf denen UTWS Control im selben Netz läuft – Telefon und Rechner. Abgeglichen wird von selbst, sobald sich die Geräte sehen oder sich etwas ändert. Was in den Slots des Verstärkers steht, lesen ohnehin alle Geräte direkt aus dem Verstärker."
+msgstr "يُبقي ملفات الصوت في المكتبة متطابقة على كل الأجهزة التي تشغّل UTWS Control في الشبكة نفسها، من هواتف وحواسيب. تتم المزامنة تلقائيًا بمجرد أن تعثر الأجهزة بعضها على بعض أو عند حدوث تغيير. أما محتوى خانات المضخّم فتقرؤه كل الأجهزة مباشرة من المضخّم."
+
+#: src/utws5/ui/dialogs.py:317
+msgid "Im lokalen Netz abgleichen"
+msgstr "المزامنة في الشبكة المحلية"
+
+#: src/utws5/ui/dialogs.py:323
+msgid "Sync-Code"
+msgstr "رمز المزامنة"
+
+#: src/utws5/ui/dialogs.py:324
+msgid "Nur Geräte mit demselben Code gleichen miteinander ab. Trage diesen Code auf den anderen Geräten ein – oder übernimm hier den Code eines anderen Geräts."
+msgstr "لا تتزامن إلا الأجهزة التي تستخدم الرمز نفسه. أدخل هذا الرمز على أجهزتك الأخرى، أو استخدم هنا رمز جهاز آخر."
+
+#: src/utws5/ui/dialogs.py:326
+msgid "Code dieses Geräts"
+msgstr "رمز هذا الجهاز"
+
+#: src/utws5/ui/dialogs.py:328
+msgid "Code kopieren"
+msgstr "نسخ الرمز"
+
+#: src/utws5/ui/dialogs.py:331
+msgid "Code eines anderen Geräts eingeben …"
+msgstr "إدخال رمز جهاز آخر…"
+
+#: src/utws5/ui/dialogs.py:333
+msgid "Neuen Code erzeugen …"
+msgstr "إنشاء رمز جديد…"
+
+#: src/utws5/ui/dialogs.py:339
+msgid "Gefundene Geräte"
+msgstr "الأجهزة التي عُثر عليها"
+
+#: src/utws5/ui/dialogs.py:340
+msgid "Jetzt abgleichen"
+msgstr "المزامنة الآن"
+
+#: src/utws5/ui/dialogs.py:362
+msgid "Code kopiert"
+msgstr "تم نسخ الرمز"
+
+#: src/utws5/ui/dialogs.py:366
+msgid "Der Code hat zehn Zeichen, zum Beispiel K7PQ2-XM4WD."
+msgstr "يتكون الرمز من عشرة أحرف وأرقام، مثل K7PQ2-XM4WD."
+
+#: src/utws5/ui/dialogs.py:370
+msgid "Das ist kein gültiger Sync-Code."
+msgstr "رمز المزامنة هذا غير صالح."
+
+#: src/utws5/ui/dialogs.py:372
+msgid "Code eines anderen Geräts"
+msgstr "رمز جهاز آخر"
+
+#: src/utws5/ui/dialogs.py:372
+msgid "Übernehmen"
+msgstr "تطبيق"
+
+#: src/utws5/ui/dialogs.py:375
+msgid "Neuen Code erzeugen?"
+msgstr "هل تريد إنشاء رمز جديد؟"
+
+#: src/utws5/ui/dialogs.py:376
+msgid "Dieses Gerät gleicht danach nur noch mit Geräten ab, auf denen der neue Code eingetragen ist."
+msgstr "بعد ذلك لن يتزامن هذا الجهاز إلا مع الأجهزة التي أُدخل فيها الرمز الجديد."
+
+#: src/utws5/ui/dialogs.py:377
+msgid "Erzeugen"
+msgstr "إنشاء"
+
+#: src/utws5/ui/dialogs.py:396
+msgid "Der Sync-Code stimmt nicht überein"
+msgstr "رمز المزامنة غير متطابق"
+
+#: src/utws5/ui/dialogs.py:397
+msgid "Andere Programmversion – bitte beide Apps aktualisieren"
+msgstr "إصدار مختلف من التطبيق، يُرجى تحديث التطبيقين"
+
+#: src/utws5/ui/dialogs.py:398
+msgid "Unverständliche Antwort"
+msgstr "رد غير مفهوم"
+
+#: src/utws5/ui/dialogs.py:399
+msgid "Nicht erreichbar"
+msgstr "تعذّر الوصول إليه"
+
+#: src/utws5/ui/dialogs.py:406
+#, python-brace-format
+msgid "Abgeglichen {when}"
+msgstr "تمت المزامنة {when}"
+
+#: src/utws5/ui/dialogs.py:408
+msgid "Gefunden, noch nicht abgeglichen"
+msgstr "عُثر عليه ولم تتم مزامنته بعد"
+
+#: src/utws5/ui/dialogs.py:410
+msgid "gerade nicht im Netz"
+msgstr "ليس في الشبكة حاليًا"
+
+#: src/utws5/ui/dialogs.py:418
+msgid "Der Abgleich konnte nicht gestartet werden."
+msgstr "تعذّر بدء المزامنة."
+
+#: src/utws5/ui/dialogs.py:420
+msgid "Die Geräteerkennung ist nicht verfügbar. Dafür muss der Dienst avahi-daemon laufen."
+msgstr "البحث عن الأجهزة غير متاح. يتطلب ذلك تشغيل خدمة avahi-daemon."
+
+#: src/utws5/ui/dialogs.py:422
+msgid "Noch kein anderes Gerät gefunden. Öffne UTWS Control auf dem anderen Gerät im selben Netz und trage dort denselben Code ein."
+msgstr "لم يُعثر على جهاز آخر بعد. افتح UTWS Control على الجهاز الآخر في الشبكة نفسها وأدخل فيه الرمز نفسه."
+
+#: src/utws5/ui/dialogs.py:426
+#, python-format
+msgid "%d weiteres Gerät mit anderem Code in der Nähe"
+msgid_plural "%d weitere Geräte mit anderem Code in der Nähe"
+msgstr[0] "لا توجد أجهزة أخرى قريبة برمز مختلف"
+msgstr[1] "يوجد جهاز آخر قريب برمز مختلف"
+msgstr[2] "يوجد جهازان آخران قريبان برمز مختلف"
+msgstr[3] "توجد %d أجهزة أخرى قريبة برمز مختلف"
+msgstr[4] "يوجد %d جهازًا آخر قريبًا برمز مختلف"
+msgstr[5] "يوجد %d جهاز آخر قريب برمز مختلف"
+
+#: src/utws5/ui/dialogs.py:435
+msgid "Allgemein"
+msgstr "عام"
+
+#: src/utws5/ui/dialogs.py:436
+msgid "Übersicht, Ambient, Equalizer, Audio, Gerät"
+msgstr "نظرة عامة، الصوت المحيط، المعادل، الصوت، الجهاز"
+
+#: src/utws5/ui/dialogs.py:438 src/utws5/ui/window.py:59
+msgid "Tastenkürzel"
+msgstr "اختصارات لوحة المفاتيح"
+
+#: src/utws5/ui/dialogs.py:442 src/utws5/ui/eq.py:240
+#: src/utws5/ui/window.py:182
+msgid "Neues Profil"
+msgstr "ملف صوت جديد"
+
+#: src/utws5/ui/dialogs.py:443
+msgid "AutoEq-Datenbank durchsuchen"
+msgstr "البحث في قاعدة بيانات AutoEq"
+
+#: src/utws5/ui/dialogs.py:444
+msgid "Datei importieren"
+msgstr "استيراد ملف"
+
+#: src/utws5/ui/dialogs.py:445
+msgid "Aus Zwischenablage importieren"
+msgstr "استيراد من الحافظة"
+
+#: src/utws5/ui/dialogs.py:446 src/utws5/ui/window.py:369
+msgid "Alle Profile sichern"
+msgstr "نسخ كل ملفات الصوت احتياطيًا"
+
+#: src/utws5/ui/dialogs.py:447
+msgid "Equalizer ein/aus"
+msgstr "تشغيل/إيقاف المعادل"
+
+#: src/utws5/ui/dialogs.py:449
+msgid "In der Kurve"
+msgstr "في المنحنى"
+
+#: src/utws5/ui/dialogs.py:450
+msgid "Gain des gewählten Bandes"
+msgstr "كسب النطاق المحدد"
+
+#: src/utws5/ui/dialogs.py:451
+msgid "Frequenz des gewählten Bandes"
+msgstr "تردد النطاق المحدد"
+
+#: src/utws5/ui/dialogs.py:452
+msgid "Größere Schritte"
+msgstr "خطوات أكبر"
+
+#: src/utws5/ui/dialogs.py:453
+msgid "Nächstes / vorheriges Band"
+msgstr "النطاق التالي / السابق"
+
+#: src/utws5/ui/dialogs.py:469
+msgid "Steuerung für den FiiO UTWS5 (2025): Ambient-Modus, parametrischer Equalizer mit Presets und Profilen, Codecs, DAC-Filter, Lautstärken und Geräteeinstellungen."
+msgstr "تحكم في FiiO UTWS5 (2025): وضع الصوت المحيط، ومعادل بارامتري مع إعدادات مسبقة وملفات صوت، وبرامج الترميز، ومرشح DAC، ومستويات الصوت، وإعدادات الجهاز."
+
+#: src/utws5/ui/dialogs.py:471
+msgid "Eigene, inoffizielle App. Sie spricht das Gerät direkt über Bluetooth an und sendet nur Befehle, die per Mitschnitt gesichert sind."
+msgstr "تطبيق مستقل وغير رسمي. يتواصل مع الجهاز مباشرة عبر البلوتوث ولا يرسل إلا أوامر تم التحقق منها بتسجيل حركة البيانات."
+
+#: src/utws5/ui/eq.py:49
+#, python-brace-format
+msgid "Band {number} auswählen"
+msgstr "تحديد النطاق {number}"
+
+#: src/utws5/ui/eq.py:52
+#, python-brace-format
+msgid "Gain Band {number}"
+msgstr "كسب النطاق {number}"
+
+#: src/utws5/ui/eq.py:89
+msgid "Im IEM-Verstärker"
+msgstr "في مضخّم IEM"
+
+#: src/utws5/ui/eq.py:100
+msgid "Bibliothek"
+msgstr "المكتبة"
+
+#: src/utws5/ui/eq.py:104
+msgid "AutoEq-Datenbank durchsuchen …"
+msgstr "البحث في قاعدة بيانات AutoEq…"
+
+#: src/utws5/ui/eq.py:105
+msgid "Datei öffnen …"
+msgstr "فتح ملف…"
+
+#: src/utws5/ui/eq.py:106
+msgid "Aus Zwischenablage einfügen"
+msgstr "لصق من الحافظة"
+
+#: src/utws5/ui/eq.py:109
+msgid "Alle Profile sichern …"
+msgstr "نسخ كل ملفات الصوت احتياطيًا…"
+
+#: src/utws5/ui/eq.py:110
+msgid "Im Netzwerk abgleichen …"
+msgstr "المزامنة عبر الشبكة…"
+
+#: src/utws5/ui/eq.py:113
+msgid "Importieren und sichern"
+msgstr "الاستيراد والنسخ الاحتياطي"
+
+#: src/utws5/ui/eq.py:114
+msgid "Neues Profil (Strg+N)"
+msgstr "ملف صوت جديد (Ctrl+N)"
+
+#: src/utws5/ui/eq.py:145
+#, python-brace-format
+msgid "Aktionen für „{name}“"
+msgstr "إجراءات «{name}»"
+
+#: src/utws5/ui/eq.py:152 src/utws5/ui/eq.py:203 src/utws5/ui/eq.py:214
+#: src/utws5/ui/eq.py:473
+#, python-brace-format
+msgid "Slot {number}"
+msgstr "الخانة {number}"
+
+#: src/utws5/ui/eq.py:154
+msgid "in der Bibliothek"
+msgstr "في المكتبة"
+
+#: src/utws5/ui/eq.py:156
+msgid "weicht vom Profil ab"
+msgstr "يختلف عن ملف الصوت"
+
+#: src/utws5/ui/eq.py:158
+msgid "nur im Verstärker"
+msgstr "في المضخّم فقط"
+
+#: src/utws5/ui/eq.py:180 src/utws5/ui/eq.py:217
+msgid "Umbenennen …"
+msgstr "إعادة تسمية…"
+
+#: src/utws5/ui/eq.py:181 src/utws5/ui/eq.py:281
+msgid "In der Bibliothek sichern"
+msgstr "حفظ في المكتبة"
+
+#: src/utws5/ui/eq.py:184 src/utws5/ui/eq.py:297
+msgid "Lange Namen einrichten …"
+msgstr "إعداد الأسماء الطويلة…"
+
+#: src/utws5/ui/eq.py:207
+msgid "Neutral"
+msgstr "مستوٍ"
+
+#: src/utws5/ui/eq.py:213 src/utws5/ui/eq.py:472
+#, python-brace-format
+msgid "Slot {number} – ersetzt „{name}“"
+msgstr "الخانة {number} – يحل محل «{name}»"
+
+#: src/utws5/ui/eq.py:215 src/utws5/ui/eq.py:261
+msgid "In den Verstärker laden"
+msgstr "تحميل إلى المضخّم"
+
+#: src/utws5/ui/eq.py:218
+msgid "Duplizieren …"
+msgstr "إنشاء نسخة…"
+
+#: src/utws5/ui/eq.py:221
+msgid "Als Textdatei speichern …"
+msgstr "حفظ كملف نصي…"
+
+#: src/utws5/ui/eq.py:222
+msgid "Als Profildatei speichern …"
+msgstr "حفظ كملف صوت للتطبيق…"
+
+#: src/utws5/ui/eq.py:223
+msgid "Filterliste kopieren"
+msgstr "نسخ قائمة المرشحات"
+
+#: src/utws5/ui/eq.py:224
+msgid "Exportieren"
+msgstr "تصدير"
+
+#: src/utws5/ui/eq.py:226
+msgid "Löschen …"
+msgstr "حذف…"
+
+#: src/utws5/ui/eq.py:236
+msgid "Noch kein Profil"
+msgstr "لا توجد ملفات صوت بعد"
+
+#: src/utws5/ui/eq.py:237
+msgid "Lege ein Profil an oder importiere eines. Sobald der UTWS5 verbunden ist, erscheinen hier auch seine Presets und die beiden eigenen Slots."
+msgstr "أنشئ ملف صوت أو استورد واحدًا. عند اتصال UTWS5 تظهر هنا أيضًا إعداداته المسبقة والخانتان المخصصتان لك."
+
+#: src/utws5/ui/eq.py:241
+msgid "AutoEq durchsuchen"
+msgstr "البحث في AutoEq"
+
+#: src/utws5/ui/eq.py:254
+msgid "Presets und Profile anzeigen"
+msgstr "عرض الإعدادات المسبقة وملفات الصوت"
+
+#: src/utws5/ui/eq.py:263 src/utws5/ui/eq.py:268
+msgid "Equalizer aktiv"
+msgstr "المعادل نشط"
+
+#: src/utws5/ui/eq.py:273
+msgid "Equalizer einschalten"
+msgstr "تشغيل المعادل"
+
+#: src/utws5/ui/eq.py:276
+msgid "Der Equalizer ist ausgeschaltet. Solange er aus ist, bleibt im Verstärker alles unverändert: kein Presetwechsel, keine Werte, kein Laden in einen Slot. Profile anlegen und importieren geht weiterhin."
+msgstr "المعادل متوقف. ما دام متوقفًا لا يتغير شيء في المضخّم: لا الإعداد المسبق ولا القيم ولا التحميل إلى الخانات. يظل بإمكانك إنشاء ملفات الصوت واستيرادها."
+
+#: src/utws5/ui/eq.py:284
+msgid "Dieser EQ steht bisher nur im Verstärker. In der Bibliothek gesichert, bleibt er erhalten, wenn der Slot überschrieben wird."
+msgstr "هذا الـ EQ موجود حتى الآن في المضخّم فقط. إذا حفظته في المكتبة فسيبقى حتى لو استُبدل محتوى الخانة."
+
+#: src/utws5/ui/eq.py:289
+msgid "Vom Verstärker übernehmen"
+msgstr "الأخذ من المضخّم"
+
+#: src/utws5/ui/eq.py:291
+msgid "Profil senden"
+msgstr "إرسال ملف الصوت"
+
+#: src/utws5/ui/eq.py:316
+msgid "Punkte ziehen: Frequenz und Gain · Umschalt: nur Gain · Mausrad: Güte"
+msgstr "اسحب النقاط: التردد والكسب · Shift: الكسب فقط · عجلة الفأرة: Q"
+
+#: src/utws5/ui/eq.py:328 src/utws5/ui/eq.py:330
+msgid "Preamp"
+msgstr "Preamp"
+
+#: src/utws5/ui/eq.py:333
+msgid "Auto"
+msgstr "تلقائي"
+
+#: src/utws5/ui/eq.py:334
+msgid "Senkt den Preamp so weit, dass die Kurve nirgends über 0 dB liegt und nichts übersteuert"
+msgstr "يخفض Preamp بما يكفي كي لا يتجاوز المنحنى 0 dB في أي موضع ولا يحدث تشويه"
+
+#: src/utws5/ui/eq.py:387
+msgid "Alle Bänder auf 0 dB"
+msgstr "ضبط كل النطاقات على 0 dB"
+
+#: src/utws5/ui/eq.py:389
+msgid "Weitere Aktionen"
+msgstr "إجراءات أخرى"
+
+#: src/utws5/ui/eq.py:390
+msgid "Frequenz"
+msgstr "التردد"
+
+#: src/utws5/ui/eq.py:390
+msgid "Gain"
+msgstr "الكسب"
+
+#: src/utws5/ui/eq.py:391
+msgid "Güte (Q)"
+msgstr "معامل Q"
+
+#: src/utws5/ui/eq.py:442
+msgid "Festes Preset des Verstärkers"
+msgstr "إعداد مسبق مدمج في المضخّم"
+
+#: src/utws5/ui/eq.py:445
+#, python-brace-format
+msgid "Slot {number} im Verstärker"
+msgstr "الخانة {number} في المضخّم"
+
+#: src/utws5/ui/eq.py:447
+msgid "nicht verbunden"
+msgstr "غير متصل"
+
+#: src/utws5/ui/eq.py:449
+msgid "Equalizer ist aus, gesperrt"
+msgstr "المعادل متوقف، مقفل"
+
+#: src/utws5/ui/eq.py:451
+msgid "wird übertragen …"
+msgstr "جارٍ النقل…"
+
+#: src/utws5/ui/eq.py:453
+msgid "wird gelesen …"
+msgstr "جارٍ القراءة…"
+
+#: src/utws5/ui/eq.py:454
+msgid "Änderungen wirken sofort"
+msgstr "تسري التغييرات فورًا"
+
+#: src/utws5/ui/eq.py:457
+#, python-brace-format
+msgid "Bibliothek · steckt in Slot {number}, Equalizer ist aus, gesperrt"
+msgstr "المكتبة · محمّل في الخانة {number}، المعادل متوقف، مقفل"
+
+#: src/utws5/ui/eq.py:458
+msgid "Bibliothek · Änderungen werden gespeichert"
+msgstr "المكتبة · يتم حفظ التغييرات"
+
+#: src/utws5/ui/eq.py:487
+msgid "Nicht verbunden – die Presets des Verstärkers lassen sich erst nach dem Verbinden wählen."
+msgstr "غير متصل: لا يمكن اختيار الإعدادات المسبقة للمضخّم إلا بعد الاتصال."
+
+#: src/utws5/ui/eq.py:489
+msgid "Der Equalizer ist aus – das aktive Preset lässt sich erst nach dem Einschalten wechseln."
+msgstr "المعادل متوقف: لا يمكن تغيير الإعداد المسبق النشط إلا بعد تشغيله."
+
+#: src/utws5/ui/eq.py:491
+msgid "Anklicken aktiviert das Preset im Verstärker."
+msgstr "انقر لتفعيل الإعداد المسبق في المضخّم."
+
+#: src/utws5/ui/eq.py:496
+#, python-format
+msgid "Abgleich mit %d Gerät im Netz"
+msgid_plural "Abgleich mit %d Geräten im Netz"
+msgstr[0] "لا توجد أجهزة للمزامنة في الشبكة"
+msgstr[1] "المزامنة مع جهاز واحد في الشبكة"
+msgstr[2] "المزامنة مع جهازين في الشبكة"
+msgstr[3] "المزامنة مع %d أجهزة في الشبكة"
+msgstr[4] "المزامنة مع %d جهازًا في الشبكة"
+msgstr[5] "المزامنة مع %d جهاز في الشبكة"
+
+#: src/utws5/ui/eq.py:497
+msgid "Abgleich an – noch kein anderes Gerät gefunden"
+msgstr "المزامنة مفعّلة، ولم يُعثر على جهاز آخر بعد"
+
+#: src/utws5/ui/eq.py:499
+msgid "Mit anderen Geräten im Netz abgleichen"
+msgstr "المزامنة مع أجهزة أخرى في الشبكة"
+
+#: src/utws5/ui/eq.py:503
+#, python-format
+msgid "%d Profil"
+msgid_plural "%d Profile"
+msgstr[0] "لا توجد ملفات صوت"
+msgstr[1] "ملف صوت واحد"
+msgstr[2] "ملفا صوت"
+msgstr[3] "%d ملفات صوت"
+msgstr[4] "%d ملف صوت"
+msgstr[5] "%d ملف صوت"
+
+#: src/utws5/ui/eq.py:507
+msgid "Noch leer. Profile bleiben auf diesem Rechner und lassen sich in einen der beiden Slots laden."
+msgstr "لا تزال فارغة. تبقى ملفات الصوت على هذا الحاسوب ويمكن تحميلها إلى إحدى الخانتين."
+
+#: src/utws5/ui/eq.py:530
+#, python-brace-format
+msgid "Im Slot steht etwas anderes als im Profil „{name}“ der Bibliothek. Übernimm den Stand des Verstärkers ins Profil oder sende das Profil erneut."
+msgstr "محتوى الخانة يختلف عن ملف الصوت «{name}» في المكتبة. انقل نسخة المضخّم إلى ملف الصوت، أو أرسل ملف الصوت من جديد."
+
+#: src/utws5/ui/eq.py:538
+#, python-brace-format
+msgid "Im Verstärker heißt dieser Slot nur „{short}“ – das Profil heißt „{name}“. Von Haus aus fasst ein Slotname acht Zeichen."
+msgstr "اسم هذه الخانة في المضخّم هو «{short}» فقط، بينما اسم ملف الصوت «{name}». في الأصل يتسع اسم الخانة لثمانية أحرف."
+
+#: src/utws5/ui/eq.py:545
+msgid "Dieses Preset ist fest im Verstärker hinterlegt. Seine Kurve lässt sich weder auslesen noch ändern. Für eigene Kurven gibt es die beiden Slots und die Bibliothek."
+msgstr "هذا الإعداد المسبق مدمج في المضخّم. لا يمكن قراءة منحناه ولا تغييره. لمنحنياتك الخاصة استخدم الخانتين والمكتبة."
+
+#: src/utws5/ui/eq.py:552 src/utws5/ui/sysaudio.py:254
+#: src/utws5/ui/sysaudio.py:339 src/utws5/ui/sysaudio.py:378
+#: src/utws5/ui/sysaudio.py:404
+msgid "Wird gelesen …"
+msgstr "جارٍ القراءة…"
+
+#: src/utws5/ui/eq.py:553
+msgid "Der Inhalt dieses Slots steht im Verstärker. Verbinde den UTWS5, um ihn zu sehen."
+msgstr "محتوى هذه الخانة موجود في المضخّم. صِل UTWS5 لعرضه."
+
+#: src/utws5/ui/eq.py:577
+#, python-brace-format
+msgid "Band {number}"
+msgstr "النطاق {number}"
+
+#: src/utws5/ui/fmt.py:54
+msgid "Nie"
+msgstr "أبدًا"
+
+#: src/utws5/ui/fmt.py:54
+#, python-brace-format
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: src/utws5/ui/fmt.py:60
+msgid "Mitte"
+msgstr "المنتصف"
+
+#: src/utws5/ui/fmt.py:69
+msgid "Keine Wiedergabe"
+msgstr "لا يوجد تشغيل"
+
+#: src/utws5/ui/fmt.py:70
+#, python-brace-format
+msgid "Unbekannt (0x{code})"
+msgstr "غير معروف (0x{code})"
+
+#: src/utws5/ui/graph.py:45
+msgid "Frequenzgang des Equalizers"
+msgstr "استجابة التردد للمعادل"
+
+#: src/utws5/ui/home.py:40
+#, python-brace-format
+msgid "Akku {side}: {level}"
+msgstr "بطارية {side}: {level}"
+
+#: src/utws5/ui/home.py:55
+msgid "FiiO UTWS5 in der Ladeschale"
+msgstr "‏FiiO UTWS5 في علبة الشحن"
+
+#: src/utws5/ui/home.py:73
+msgid "Schnellzugriff"
+msgstr "وصول سريع"
+
+#: src/utws5/ui/home.py:74
+msgid "Ambient-Modus"
+msgstr "وضع الصوت المحيط"
+
+#: src/utws5/ui/home.py:81
+msgid "Einstellungen öffnen"
+msgstr "فتح الإعدادات"
+
+#: src/utws5/ui/home.py:85
+msgid "Codec dieses Rechners ändern"
+msgstr "تغيير برنامج ترميز هذا الحاسوب"
+
+#: src/utws5/ui/home.py:107
+msgid "Die Bitrate ist gemessen: So viel Ton sendet dieser Rechner gerade über Bluetooth."
+msgstr "معدل البت مقيس: هذه كمية الصوت التي يرسلها هذا الحاسوب الآن عبر البلوتوث."
+
+#: src/utws5/ui/home.py:140
+#, python-brace-format
+msgid "Gerade verwendet: {codec}"
+msgstr "المستخدم الآن: {codec}"
+
+#: src/utws5/ui/home.py:141
+msgid "Codec und Klangqualität wählen"
+msgstr "اختيار برنامج الترميز وجودة الصوت"
+
+#: src/utws5/ui/home.py:144
+#, python-brace-format
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/s"
+
+#: src/utws5/ui/home.py:168
+#, python-brace-format
+msgid "Ein · Stufe {level}"
+msgstr "يعمل · المستوى {level}"
+
+#: src/utws5/ui/home.py:170
+#, python-brace-format
+msgid "Aus · Stufe {level} beim Einschalten"
+msgstr "متوقف · المستوى {level} عند التشغيل"
+
+#: src/utws5/ui/home.py:183
+#, python-brace-format
+msgid "Aus · {name}"
+msgstr "متوقف · {name}"
+
+#: src/utws5/ui/home.py:183
+#, python-brace-format
+msgid "Ein · {name}"
+msgstr "يعمل · {name}"
+
+#: src/utws5/ui/impulse.py:35
+msgid "Impulsantwort (schematisch)"
+msgstr "الاستجابة النبضية (توضيحية)"
+
+#: src/utws5/ui/sysaudio.py:85
+msgid "Codec dieses Rechners einstellen"
+msgstr "ضبط برنامج ترميز هذا الحاسوب"
+
+#: src/utws5/ui/sysaudio.py:86
+msgid "Hier wählst du, mit welchem Codec und in welcher Qualität dieser Rechner den Ton an den Verstärker sendet."
+msgstr "اختر هنا برنامج الترميز والجودة اللذين يرسل بهما هذا الحاسوب الصوت إلى المضخّم."
+
+#: src/utws5/ui/sysaudio.py:88
+msgid "Audiosystem"
+msgstr "نظام الصوت"
+
+#: src/utws5/ui/sysaudio.py:92
+msgid "Neu lesen"
+msgstr "إعادة القراءة"
+
+#: src/utws5/ui/sysaudio.py:97
+msgid "Codec zum Verstärker"
+msgstr "برنامج الترميز إلى المضخّم"
+
+#: src/utws5/ui/sysaudio.py:101
+msgid "LDAC-Qualität"
+msgstr "جودة LDAC"
+
+#: src/utws5/ui/sysaudio.py:102 src/utws5/ui/sysaudio.py:109
+#: src/utws5/ui/sysaudio.py:114 src/utws5/ui/sysaudio.py:120
+msgid "Voreinstellung des Systems"
+msgstr "الإعداد الافتراضي للنظام"
+
+#: src/utws5/ui/sysaudio.py:103
+msgid "Automatisch – passt sich der Verbindung an"
+msgstr "تلقائي – يتكيف مع الاتصال"
+
+#: src/utws5/ui/sysaudio.py:104
+msgid "Hoch – 990 kbit/s"
+msgstr "عالٍ – 990 kbit/s"
+
+#: src/utws5/ui/sysaudio.py:105
+msgid "Standard – 660 kbit/s"
+msgstr "قياسي – 660 kbit/s"
+
+#: src/utws5/ui/sysaudio.py:106
+msgid "Mobil – 330 kbit/s"
+msgstr "للتنقل – 330 kbit/s"
+
+#: src/utws5/ui/sysaudio.py:108
+msgid "AAC-Bitrate"
+msgstr "معدل بت AAC"
+
+#: src/utws5/ui/sysaudio.py:110
+msgid "Konstante Bitrate"
+msgstr "معدل بت ثابت"
+
+#: src/utws5/ui/sysaudio.py:111
+#, python-format
+msgid "Variable Bitrate, Qualitätsstufe %d"
+msgstr "معدل بت متغير، مستوى الجودة %d"
+
+#: src/utws5/ui/sysaudio.py:113
+msgid "SBC-XQ"
+msgstr "SBC-XQ"
+
+#: src/utws5/ui/sysaudio.py:115
+msgid "Für alle Geräte einschalten"
+msgstr "تفعيل لكل الأجهزة"
+
+#: src/utws5/ui/sysaudio.py:118
+msgid "Gilt für alle Bluetooth-Geräte an diesem Rechner"
+msgstr "يسري على كل أجهزة البلوتوث في هذا الحاسوب"
+
+#: src/utws5/ui/sysaudio.py:119
+msgid "Abtastrate"
+msgstr "معدل أخذ العينات"
+
+#: src/utws5/ui/sysaudio.py:123
+msgid "Wunschrate für alle Bluetooth-Geräte; mehr als 48 kHz überträgt nur LDAC"
+msgstr "المعدل المفضل لكل أجهزة البلوتوث. لا ينقل أكثر من 48 kHz سوى LDAC"
+
+#: src/utws5/ui/sysaudio.py:128
+msgid "Dauerhafte Einstellungen nicht möglich"
+msgstr "الإعدادات الدائمة غير ممكنة"
+
+#: src/utws5/ui/sysaudio.py:132
+msgid "Auch in anderen Konfigurationsdateien gesetzt"
+msgstr "مضبوط أيضًا في ملفات إعداد أخرى"
+
+#: src/utws5/ui/sysaudio.py:137
+msgid "Änderungen sind gespeichert, aber noch nicht wirksam"
+msgstr "تم حفظ التغييرات لكنها لم تسرِ بعد"
+
+#: src/utws5/ui/sysaudio.py:138
+msgid "Sie gelten nach einem Neustart von WirePlumber."
+msgstr "تسري بعد إعادة تشغيل WirePlumber."
+
+#: src/utws5/ui/sysaudio.py:140
+msgid "Anwenden …"
+msgstr "تطبيق…"
+
+#: src/utws5/ui/sysaudio.py:145
+msgid "Einstellungen zurücksetzen"
+msgstr "إعادة ضبط الإعدادات"
+
+#: src/utws5/ui/sysaudio.py:152
+msgid "Höhere SBC-XQ-Bitrate"
+msgstr "معدل بت أعلى مع SBC-XQ"
+
+#: src/utws5/ui/sysaudio.py:154
+msgid "Status"
+msgstr "الحالة"
+
+#: src/utws5/ui/sysaudio.py:160 src/utws5/ui/sysaudio.py:382
+msgid "SBC-XQ-Fix im Terminal ausführen …"
+msgstr "تشغيل إصلاح SBC-XQ في الطرفية…"
+
+#: src/utws5/ui/sysaudio.py:166
+msgid "PulseAudio läuft noch mit dem alten Stand"
+msgstr "لا يزال PulseAudio يعمل بالحالة القديمة"
+
+#: src/utws5/ui/sysaudio.py:167
+msgid "Die Änderung gilt nach einem Neustart von PulseAudio."
+msgstr "يسري التغيير بعد إعادة تشغيل PulseAudio."
+
+#: src/utws5/ui/sysaudio.py:169
+msgid "Neu starten …"
+msgstr "إعادة التشغيل…"
+
+#: src/utws5/ui/sysaudio.py:224
+msgid "Kein Audiosystem gefunden (weder PipeWire noch PulseAudio läuft)."
+msgstr "لم يُعثر على نظام صوت (لا يعمل PipeWire ولا PulseAudio)."
+
+#: src/utws5/ui/sysaudio.py:233
+msgid "kein Sitzungsmanager"
+msgstr "لا يوجد مدير جلسة"
+
+#: src/utws5/ui/sysaudio.py:234
+msgid "PulseAudio-Schnittstelle (pipewire-pulse)"
+msgstr "واجهة PulseAudio (‏pipewire-pulse)"
+
+#: src/utws5/ui/sysaudio.py:234
+msgid "ohne PulseAudio-Schnittstelle"
+msgstr "من دون واجهة PulseAudio"
+
+#: src/utws5/ui/sysaudio.py:241
+msgid "Ohne laufendes Audiosystem gibt es nichts einzustellen."
+msgstr "من دون نظام صوت قيد التشغيل لا يوجد ما يمكن ضبطه."
+
+#: src/utws5/ui/sysaudio.py:242
+msgid "PulseAudio kennt diese Einstellungen nicht: LDAC-Qualität, SBC-XQ-Schalter und Abtastrate gibt es nur mit PipeWire und WirePlumber."
+msgstr "لا يوفر PulseAudio هذه الإعدادات: جودة LDAC ومفتاح SBC-XQ ومعدل أخذ العينات متاحة فقط مع PipeWire وWirePlumber."
+
+#: src/utws5/ui/sysaudio.py:244
+msgid "pipewire-media-session wird nicht mehr gepflegt und hier nicht unterstützt. Mit WirePlumber ab 0.5 lassen sich die Einstellungen festlegen."
+msgstr "لم يعد pipewire-media-session مدعومًا من مطوريه وهو غير مدعوم هنا. يمكن تحديد الإعدادات مع WirePlumber 0.5 أو أحدث."
+
+#: src/utws5/ui/sysaudio.py:246
+msgid "Es läuft kein Sitzungsmanager. Mit WirePlumber ab 0.5 lassen sich die Einstellungen festlegen."
+msgstr "لا يوجد مدير جلسة قيد التشغيل. يمكن تحديد الإعدادات مع WirePlumber 0.5 أو أحدث."
+
+#: src/utws5/ui/sysaudio.py:247
+msgid "Diese WirePlumber-Version nutzt noch das alte Lua-Format. Unterstützt wird WirePlumber ab 0.5."
+msgstr "إصدار WirePlumber هذا لا يزال يستخدم تنسيق Lua القديم. المدعوم هو WirePlumber 0.5 أو أحدث."
+
+#: src/utws5/ui/sysaudio.py:290
+msgid "Was hier gewählt wird, hat Vorrang; „Voreinstellung des Systems“ überlässt es jenen Dateien."
+msgstr "ما تختاره هنا له الأولوية، أما «الإعداد الافتراضي للنظام» فيترك القرار لتلك الملفات."
+
+#: src/utws5/ui/sysaudio.py:301 src/utws5/ui/sysaudio.py:322
+msgid "Erst ein Gerät wählen."
+msgstr "اختر جهازًا أولًا."
+
+#: src/utws5/ui/sysaudio.py:303
+msgid "Zum Lesen und Umschalten fehlt die PulseAudio-Schnittstelle (pactl)."
+msgstr "واجهة PulseAudio (‏pactl) اللازمة للقراءة والتبديل غير موجودة."
+
+#: src/utws5/ui/sysaudio.py:305
+msgid "Der Verstärker ist an diesem Rechner gerade kein Audiogerät."
+msgstr "المضخّم ليس جهاز صوت في هذا الحاسوب حاليًا."
+
+#: src/utws5/ui/sysaudio.py:314
+#, python-format
+msgid "%d Bit"
+msgstr "%d بت"
+
+#: src/utws5/ui/sysaudio.py:315
+#, python-format
+msgid "%d Kanäle"
+msgstr "%d قنوات"
+
+#: src/utws5/ui/sysaudio.py:315
+msgid "Mono"
+msgstr "أحادي"
+
+#: src/utws5/ui/sysaudio.py:315
+msgid "Stereo"
+msgstr "ستيريو"
+
+#: src/utws5/ui/sysaudio.py:317
+msgid "Das Audiosystem nennt keine umschaltbaren Codecs."
+msgstr "لا يعرض نظام الصوت أي برامج ترميز يمكن التبديل بينها."
+
+#: src/utws5/ui/sysaudio.py:325
+msgid "Gilt für den gewählten Verstärker"
+msgstr "يسري على المضخّم المختار"
+
+#: src/utws5/ui/sysaudio.py:329
+#, python-format
+msgid "Gerade wirksam: %s"
+msgstr "الساري الآن: %s"
+
+#: src/utws5/ui/sysaudio.py:343
+msgid "Für dieses System nicht verfügbar: Es läuft weder PipeWire noch PulseAudio."
+msgstr "غير متاح لهذا النظام: لا يعمل PipeWire ولا PulseAudio."
+
+#: src/utws5/ui/sysaudio.py:372
+#, python-format
+msgid "PipeWire sendet SBC-XQ mit Bitpool 43 bzw. 39 (rund %(old)d kbit/s). Der Fix hebt ihn auf 53: %(new441)d kbit/s bei 44,1 kHz, %(new48)d bei 48 kHz. Dafür wird PipeWire aus den Arch-Paketquellen mit dieser einen Änderung neu gebaut und das Paket mit dem SBC-Codec ersetzt. Nimmt der Verstärker weniger an, gilt weiter sein Höchstwert."
+msgstr "يرسل PipeWire ترميز SBC-XQ بقيمة Bitpool تبلغ 43 أو 39 (نحو %(old)d kbit/s). يرفعها الإصلاح إلى 53: أي %(new441)d kbit/s عند 44.1 kHz و%(new48)d عند 48 kHz. لهذا يُعاد بناء PipeWire من مصادر حزم Arch بهذا التغيير وحده، وتُستبدل الحزمة التي تحتوي على برنامج ترميز SBC. إذا كان المضخّم يقبل قيمة أقل، فيظل حده الأقصى هو الساري."
+
+#: src/utws5/ui/sysaudio.py:381
+msgid "installierte Version unbekannt"
+msgstr "الإصدار المثبّت غير معروف"
+
+#: src/utws5/ui/sysaudio.py:384
+#, python-format
+msgid "Aktiv in %s."
+msgstr "مفعّل في %s."
+
+#: src/utws5/ui/sysaudio.py:386
+msgid "Die laufenden Audiodienste nutzen noch die alte Bibliothek: einmal ab- und anmelden oder die Dienste neu starten."
+msgstr "لا تزال خدمات الصوت العاملة تستخدم المكتبة البرمجية القديمة: سجّل الخروج ثم الدخول مرة واحدة، أو أعد تشغيل الخدمات."
+
+#: src/utws5/ui/sysaudio.py:387 src/utws5/ui/sysaudio.py:391
+msgid "SBC-XQ-Fix erneut ausführen …"
+msgstr "تشغيل إصلاح SBC-XQ مرة أخرى…"
+
+#: src/utws5/ui/sysaudio.py:389
+#, python-format
+msgid "Nicht mehr aktiv: Ein Update hat ihn überschrieben (angewendet für %(old)s, installiert ist %(new)s). Bitte erneut ausführen."
+msgstr "لم يعد مفعّلًا: استبدله تحديث (طُبّق على %(old)s والمثبّت الآن %(new)s). يُرجى تشغيله مرة أخرى."
+
+#: src/utws5/ui/sysaudio.py:393
+#, python-format
+msgid "Nicht aktiv. Installiert ist das unveränderte %s."
+msgstr "غير مفعّل. المثبّت هو %s من دون تعديل."
+
+#: src/utws5/ui/sysaudio.py:395
+msgid "Für dieses System nicht verfügbar: Der SBC-Codec von PipeWire ist nicht installiert."
+msgstr "غير متاح لهذا النظام: برنامج ترميز SBC الخاص بـ PipeWire غير مثبّت."
+
+#: src/utws5/ui/sysaudio.py:408
+msgid "Dieses PulseAudio bringt SBC-XQ in drei festen Stufen mit: 453, 512 und 552 kbit/s. Gewählt wird die Stufe oben bei „Codec zum Verstärker“. Ein höherer Bitpool per Konfiguration ist für dieses System nicht verfügbar."
+msgstr "يوفر PulseAudio هذا SBC-XQ بثلاث درجات ثابتة: 453 و512 و552 kbit/s. اختر الدرجة أعلاه في «برنامج الترميز إلى المضخّم». لا يتيح هذا النظام رفع Bitpool عبر ملف الإعداد."
+
+#: src/utws5/ui/sysaudio.py:412
+msgid "Nicht prüfbar: Der Verstärker ist an diesem Rechner gerade kein Audiogerät."
+msgstr "لا يمكن التحقق: المضخّم ليس جهاز صوت في هذا الحاسوب حاليًا."
+
+#: src/utws5/ui/sysaudio.py:414
+#, python-format
+msgid "Aktiv: %s."
+msgstr "مفعّل: %s."
+
+#: src/utws5/ui/sysaudio.py:416
+#, python-format
+msgid "Nicht aktiv: Der Verstärker läuft gerade mit %s."
+msgstr "غير مفعّل: يعمل المضخّم حاليًا مع %s."
+
+#: src/utws5/ui/sysaudio.py:421
+msgid "Für dieses System nicht verfügbar: Dieses PulseAudio kennt weder die Einstellung für den Bitpool (pulseaudio-modules-bt) noch eigene SBC-XQ-Codecs (ab PulseAudio 15)."
+msgstr "غير متاح لهذا النظام: لا يوفر PulseAudio هذا إعداد Bitpool (‏pulseaudio-modules-bt) ولا برامج ترميز SBC-XQ خاصة به (بدءًا من PulseAudio 15)."
+
+#: src/utws5/ui/sysaudio.py:426
+#, python-format
+msgid "Dieses PulseAudio nimmt den Bitpool als Einstellung entgegen. Die App trägt dafür einen eigenen Abschnitt in dein Startskript ein: SBC im Dual-Channel-Modus mit Bitpool 53, das sind %(new441)d kbit/s bei 44,1 kHz und %(new48)d bei 48 kHz. Gebaut wird nichts; nötig ist nur ein Neustart von PulseAudio."
+msgstr "يقبل PulseAudio هذا قيمة Bitpool كإعداد. يضيف التطبيق لذلك قسمًا خاصًا به إلى نص بدء التشغيل لديك: SBC في وضع القناة المزدوجة مع Bitpool بقيمة 53، أي %(new441)d kbit/s عند 44.1 kHz و%(new48)d عند 48 kHz. لا يتم بناء أي شيء، ويكفي إعادة تشغيل PulseAudio."
+
+#: src/utws5/ui/sysaudio.py:432
+#, python-format
+msgid "Aktiv. Eingetragen in %s."
+msgstr "مفعّل. مسجّل في %s."
+
+#: src/utws5/ui/sysaudio.py:434
+#, python-format
+msgid "Noch aktiv, aber nicht mehr in %s eingetragen. Nach dem Neustart von PulseAudio gilt wieder die Voreinstellung."
+msgstr "لا يزال مفعّلًا لكنه لم يعد مسجّلًا في %s. بعد إعادة تشغيل PulseAudio يعود الإعداد الافتراضي."
+
+#: src/utws5/ui/sysaudio.py:436
+msgid "Aktiv."
+msgstr "مفعّل."
+
+#: src/utws5/ui/sysaudio.py:438
+#, python-format
+msgid "Eingetragen in %s, aber noch nicht aktiv: PulseAudio muss neu starten."
+msgstr "مسجّل في %s لكنه غير مفعّل بعد: يجب إعادة تشغيل PulseAudio."
+
+#: src/utws5/ui/sysaudio.py:440
+msgid "Nicht aktiv."
+msgstr "غير مفعّل."
+
+#: src/utws5/ui/sysaudio.py:444
+msgid "Eintrag wieder entfernen"
+msgstr "إزالة الإدخال"
+
+#: src/utws5/ui/sysaudio.py:444
+msgid "Höhere SBC-XQ-Bitrate einrichten"
+msgstr "إعداد معدل بت أعلى مع SBC-XQ"
+
+#: src/utws5/ui/sysaudio.py:466
+msgid "Der Codec ließ sich nicht umschalten."
+msgstr "تعذّر تبديل برنامج الترميز."
+
+#: src/utws5/ui/sysaudio.py:476
+msgid "Die Konfigurationsdatei konnte nicht geschrieben werden."
+msgstr "تعذّرت كتابة ملف الإعداد."
+
+#: src/utws5/ui/sysaudio.py:481
+msgid "Die Konfigurationsdatei konnte nicht entfernt werden."
+msgstr "تعذّرت إزالة ملف الإعداد."
+
+#: src/utws5/ui/sysaudio.py:486
+msgid "WirePlumber neu starten?"
+msgstr "هل تريد إعادة تشغيل WirePlumber؟"
+
+#: src/utws5/ui/sysaudio.py:487
+msgid "Damit die Einstellungen gelten, startet der Sitzungsmanager neu. Der Ton setzt dabei für einen Moment aus und Bluetooth-Audio verbindet sich neu. Die Steuerverbindung dieser App zum Verstärker bleibt bestehen."
+msgstr "يُعاد تشغيل مدير الجلسة كي تسري الإعدادات. ينقطع الصوت لحظة ويعيد صوت البلوتوث الاتصال. يبقى اتصال التحكم بين هذا التطبيق والمضخّم قائمًا."
+
+#: src/utws5/ui/sysaudio.py:490 src/utws5/ui/sysaudio.py:541
+msgid "Neu starten"
+msgstr "إعادة التشغيل"
+
+#: src/utws5/ui/sysaudio.py:505
+msgid "WirePlumber ließ sich nicht neu starten."
+msgstr "تعذّرت إعادة تشغيل WirePlumber."
+
+#: src/utws5/ui/sysaudio.py:505
+msgid "WirePlumber wurde neu gestartet."
+msgstr "تمت إعادة تشغيل WirePlumber."
+
+#: src/utws5/ui/sysaudio.py:530
+msgid "Das Startskript konnte nicht geändert werden."
+msgstr "تعذّر تعديل نص بدء التشغيل."
+
+#: src/utws5/ui/sysaudio.py:532
+msgid "Das Startskript konnte nicht geschrieben werden."
+msgstr "تعذّرت كتابة نص بدء التشغيل."
+
+#: src/utws5/ui/sysaudio.py:537
+msgid "PulseAudio neu starten?"
+msgstr "هل تريد إعادة تشغيل PulseAudio؟"
+
+#: src/utws5/ui/sysaudio.py:538
+msgid "Damit die Änderung gilt, startet PulseAudio neu. Laufende Wiedergabe bricht dabei ab und Bluetooth-Audio verbindet sich neu. Die Steuerverbindung dieser App zum Verstärker bleibt bestehen."
+msgstr "يُعاد تشغيل PulseAudio كي يسري التغيير. يتوقف التشغيل الجاري ويعيد صوت البلوتوث الاتصال. يبقى اتصال التحكم بين هذا التطبيق والمضخّم قائمًا."
+
+#: src/utws5/ui/sysaudio.py:556
+msgid "PulseAudio ließ sich nicht neu starten."
+msgstr "تعذّرت إعادة تشغيل PulseAudio."
+
+#: src/utws5/ui/sysaudio.py:556
+msgid "PulseAudio wurde neu gestartet."
+msgstr "تمت إعادة تشغيل PulseAudio."
+
+#: src/utws5/ui/sysaudio.py:567
+msgid "SBC-XQ-Fix ausführen?"
+msgstr "هل تريد تشغيل إصلاح SBC-XQ؟"
+
+#: src/utws5/ui/sysaudio.py:568
+#, python-format
+msgid ""
+"Es öffnet sich ein Terminal. Das Skript lädt die Arch-Paketquelle der installierten PipeWire-Version, setzt den Bitpool von SBC-XQ auf 53, baut PipeWire (einige Minuten, mehrere Gigabyte im Cache-Ordner) und ersetzt danach das Systempaket %s. Für fehlende Build-Abhängigkeiten und die Installation fragt es im Terminal nach dem sudo-Passwort. Vor dem Start fragt das Skript noch einmal nach.\n"
+"\n"
+"Ein späteres PipeWire-Update überschreibt den Fix; diese Seite zeigt das an."
+msgstr ""
+"ستُفتح نافذة طرفية. ينزّل النص البرمجي مصدر حزمة Arch لإصدار PipeWire المثبّت، ويضبط Bitpool الخاص بـ SBC-XQ على 53، ويبني PipeWire (بضع دقائق وعدة غيغابايت في مجلد التخزين المؤقت)، ثم يستبدل حزمة النظام %s. يطلب كلمة مرور sudo في الطرفية لتثبيت اعتماديات البناء الناقصة وللتثبيت. وقبل البدء يطلب النص البرمجي التأكيد مرة أخرى.\n"
+"\n"
+"أي تحديث لاحق لـ PipeWire يلغي الإصلاح، وستعرض هذه الصفحة ذلك."
+
+#: src/utws5/ui/sysaudio.py:574
+msgid "Terminal öffnen"
+msgstr "فتح الطرفية"
+
+#: src/utws5/ui/sysaudio.py:587
+msgid "Kein Terminal gefunden"
+msgstr "لم يُعثر على طرفية"
+
+#: src/utws5/ui/sysaudio.py:588
+msgid "Führe diesen Befehl in einem Terminal aus:"
+msgstr "نفّذ هذا الأمر في الطرفية:"
+
+#: src/utws5/ui/sysaudio.py:591
+msgid "Schließen"
+msgstr "إغلاق"
+
+#: src/utws5/ui/sysaudio.py:592
+msgid "Befehl kopieren"
+msgstr "نسخ الأمر"
+
+#: src/utws5/ui/sysaudio.py:600
+msgid "Befehl kopiert"
+msgstr "تم نسخ الأمر"
+
+#: src/utws5/ui/window.py:23
+msgid "Übersicht"
+msgstr "نظرة عامة"
+
+#: src/utws5/ui/window.py:26
+msgid "Audio"
+msgstr "الصوت"
+
+#: src/utws5/ui/window.py:60
+#, python-brace-format
+msgid "Info zu {app}"
+msgstr "حول {app}"
+
+#: src/utws5/ui/window.py:64
+msgid "Hauptmenü"
+msgstr "القائمة الرئيسية"
+
+#: src/utws5/ui/window.py:182
+msgid "Anlegen"
+msgstr "إنشاء"
+
+#: src/utws5/ui/window.py:182
+msgid "Mein Profil"
+msgstr "ملف الصوت الخاص بي"
+
+#: src/utws5/ui/window.py:215
+#, python-brace-format
+msgid "Slot {number} überschreiben?"
+msgstr "هل تريد استبدال محتوى الخانة {number}؟"
+
+#: src/utws5/ui/window.py:216
+#, python-brace-format
+msgid "In diesem Slot steht „{name}“. Dieser EQ ist nicht in der Bibliothek gesichert und geht beim Überschreiben verloren."
+msgstr "تحتوي هذه الخانة على «{name}». هذا الـ EQ غير محفوظ في المكتبة وسيُفقد عند الاستبدال."
+
+#: src/utws5/ui/window.py:218
+msgid "Überschreiben"
+msgstr "استبدال"
+
+#: src/utws5/ui/window.py:235
+#, python-brace-format
+msgid "Im Verstärker steht dann „{name}“. Ohne eingerichtete lange Namen fasst ein Slot nur acht Zeichen."
+msgstr "سيظهر في المضخّم «{name}». من دون إعداد الأسماء الطويلة لا تتسع الخانة إلا لثمانية أحرف."
+
+#: src/utws5/ui/window.py:236
+#, python-brace-format
+msgid "Im Verstärker steht dann „{name}“ – mehr passt nicht in den Namensspeicher."
+msgstr "سيظهر في المضخّم «{name}»، فمخزن الأسماء لا يتسع لأكثر من ذلك."
+
+#: src/utws5/ui/window.py:238
+#, python-brace-format
+msgid "Slot {number} umbenennen"
+msgstr "إعادة تسمية الخانة {number}"
+
+#: src/utws5/ui/window.py:238 src/utws5/ui/window.py:271
+msgid "Umbenennen"
+msgstr "إعادة تسمية"
+
+#: src/utws5/ui/window.py:243
+msgid "Lange Namen einrichten?"
+msgstr "هل تريد إعداد الأسماء الطويلة؟"
+
+#: src/utws5/ui/window.py:244
+msgid "Von Haus aus fasst der Name eines Slots nur acht Zeichen. UTWS Control kann längere Namen speichern, indem es den dritten Slot des Verstärkers (UserEq3) als Namensspeicher benutzt. Was dort als EQ steht, wird dabei überschrieben; als Preset wird UserEq3 von dieser App nie angeboten oder aktiviert."
+msgstr "في الأصل لا يتسع اسم الخانة إلا لثمانية أحرف. يمكن لتطبيق UTWS Control حفظ أسماء أطول باستخدام الخانة الثالثة في المضخّم (UserEq3) مخزنًا للأسماء. يُستبدل أي EQ موجود هناك، ولا يعرض هذا التطبيق UserEq3 كإعداد مسبق ولا يفعّله أبدًا."
+
+#: src/utws5/ui/window.py:247
+msgid "Die Original-App von FiiO zeigt für diesen Slot danach den Namen „NameExt2“ und unsinnige Bandwerte – dort bitte nicht verändern."
+msgstr "سيعرض تطبيق FiiO الأصلي بعد ذلك لهذه الخانة الاسم «NameExt2» وقيم نطاقات بلا معنى، فلا تغيّرها هناك."
+
+#: src/utws5/ui/window.py:249
+msgid "Einrichten"
+msgstr "إعداد"
+
+#: src/utws5/ui/window.py:271
+msgid "Profil umbenennen"
+msgstr "إعادة تسمية ملف الصوت"
+
+#: src/utws5/ui/window.py:276
+msgid "Duplizieren"
+msgstr "إنشاء نسخة"
+
+#: src/utws5/ui/window.py:276
+msgid "Profil duplizieren"
+msgstr "إنشاء نسخة من ملف الصوت"
+
+#: src/utws5/ui/window.py:276
+#, python-brace-format
+msgid "{name} (Kopie)"
+msgstr "{name} (نسخة)"
+
+#: src/utws5/ui/window.py:288
+msgid "Filterliste kopiert"
+msgstr "تم نسخ قائمة المرشحات"
+
+#: src/utws5/ui/window.py:308
+msgid "Alle Dateien"
+msgstr "كل الملفات"
+
+#: src/utws5/ui/window.py:308
+msgid "EQ-Dateien (Text, JSON)"
+msgstr "ملفات EQ (نص، JSON)"
+
+#: src/utws5/ui/window.py:326
+msgid "Zwischenablage"
+msgstr "الحافظة"
+
+#: src/utws5/ui/window.py:361 src/utws5/ui/window.py:364
+#, python-brace-format
+msgid "„{name}“ exportieren"
+msgstr "تصدير «{name}»"
+
+#: src/utws5/ui/window.py:407
+msgid "Gerät wählen"
+msgstr "اختيار جهاز"
+
+#: src/utws5/ui/window.py:410
+msgid "Der Verstärker startet neu. UTWS Control verbindet gleich von selbst wieder."
+msgstr "تجري إعادة تشغيل المضخّم. سيعيد UTWS Control الاتصال تلقائيًا بعد قليل."
+
+#: src/utws5/ui/window.py:412
+msgid "Erneut verbinden"
+msgstr "إعادة الاتصال"
+
+#~ msgid "Privates Projekt"
+#~ msgstr "مشروع شخصي"
+
+#~ msgid "Bluetooth-Audio dieses Rechners"
+#~ msgstr "صوت البلوتوث في هذا الحاسوب"
+
+#~ msgid "Was auf dem Telefon in den Entwickleroptionen steht – hier für das Audiosystem dieses Rechners."
+#~ msgstr "ما تجده على الهاتف في خيارات المطورين، هنا لنظام الصوت في هذا الحاسوب."

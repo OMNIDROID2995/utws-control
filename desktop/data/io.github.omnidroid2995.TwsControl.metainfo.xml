@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.omnidroid2995.TwsControl</id>
+  <name>UTWS Control</name>
+  <summary>Ambient mode, equalizer, codecs and settings of the FiiO UTWS5</summary>
+  <summary xml:lang="de">Ambient-Modus, Equalizer, Codecs und Einstellungen des FiiO UTWS5</summary>
+  <summary xml:lang="zh_CN">FiiO UTWS5 的环境声模式、均衡器、编解码器和设置</summary>
+  <summary xml:lang="hi">FiiO UTWS5 का एंबिएंट मोड, इक्वलाइज़र, कोडेक और सेटिंग्स</summary>
+  <summary xml:lang="es">Modo ambiente, ecualizador, códecs y ajustes del FiiO UTWS5</summary>
+  <summary xml:lang="fr">Mode ambiant, égaliseur, codecs et réglages du FiiO UTWS5</summary>
+  <summary xml:lang="ar">وضع الصوت المحيط والمعادل وبرامج الترميز وإعدادات FiiO UTWS5</summary>
+  <summary xml:lang="bn">FiiO UTWS5-এর অ্যাম্বিয়েন্ট মোড, ইকুয়ালাইজার, কোডেক ও সেটিংস</summary>
+  <summary xml:lang="pt_BR">Modo ambiente, equalizador, codecs e ajustes do FiiO UTWS5</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer id="io.github.omnidroid2995">
+    <name>OMNIDROID2995</name>
+  </developer>
+  <url type="homepage">https://github.com/OMNIDROID2995/utws-control</url>
+  <url type="bugtracker">https://github.com/OMNIDROID2995/utws-control/issues</url>
+  <description>
+    <p>An independent, unofficial control app for the FiiO UTWS5 (2025) true wireless amplifier. It talks to the device directly over Bluetooth and responds without delay.</p>
+    <p xml:lang="de">Eigene, inoffizielle Steuer-App für den True-Wireless-Verstärker FiiO UTWS5 (2025). Sie spricht das Gerät direkt über Bluetooth an und reagiert ohne Wartezeit.</p>
+    <ul>
+      <li>Ambient mode on and off, level in 16 steps, restored after power-on</li>
+      <li xml:lang="de">Ambient-Modus ein- und ausschalten, Pegel in 16 Stufen, Wiederherstellen nach dem Einschalten</li>
+      <li>Parametric equalizer with ten bands, a curve you can drag, the built-in presets, both user slots and a library with any number of profiles</li>
+      <li xml:lang="de">Parametrischer Equalizer mit zehn Bändern, Kurve zum Anfassen, den festen Presets, beiden Slots und einer Bibliothek mit beliebig vielen Profilen</li>
+      <li>Import from the AutoEq database, Equalizer APO filter lists and GraphicEQ curves; export as text or profile file</li>
+      <li xml:lang="de">Import aus der AutoEq-Datenbank, aus Equalizer-APO-Filterlisten und GraphicEQ-Kurven; Export als Text oder Profildatei</li>
+      <li>Profile library kept in sync with other UTWS Control apps on the local network</li>
+      <li xml:lang="de">Abgleich der Bibliothek mit anderen UTWS-Control-Apps im lokalen Netz</li>
+      <li>Codec selection, DAC low-pass filter, balance, volumes, voice prompt language, status LEDs, auto power-off, battery level of both sides</li>
+      <li xml:lang="de">Codec-Auswahl, DAC-Tiefpassfilter, Balance, Lautstärken, Sprache der Ansagen, Status-LEDs, automatisches Ausschalten, Akkustand beider Seiten</li>
+      <li>Bluetooth codec settings of this computer and the SBC-XQ bitrate fix for PipeWire and PulseAudio</li>
+      <li xml:lang="de">Bluetooth-Codec-Einstellungen dieses Rechners und der SBC-XQ-Fix für PipeWire und PulseAudio</li>
+      <li>Tray icon and start at login</li>
+      <li xml:lang="de">Symbol im Benachrichtigungsbereich und Start beim Anmelden</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.omnidroid2995.TwsControl.desktop</launchable>
+  <provides>
+    <binary>utws-control</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+  <releases>
+    <release version="0.2.0" date="2026-12-19">
+      <description>
+        <p>Built-in presets and two user slots with long names, profile library with network sync, codec selection, DAC filters, balance, voice prompt language, power off, reset pairing, button controls, nine interface languages, computer codec settings and the SBC-XQ fix.</p>
+        <p xml:lang="de">Feste Presets und zwei Slots mit langen Namen, Bibliothek mit Abgleich im Netz, Codec-Auswahl, DAC-Filter, Balance, Sprache der Ansagen, Ausschalten, Kopplung zurücksetzen, Tastenbelegung, neun Sprachen der Oberfläche, Codec-Einstellungen des Rechners und der SBC-XQ-Fix.</p>
+      </description>
+    </release>
+    <release version="0.1.1" date="2026-12-18">
+      <description>
+        <p>Closing the window no longer quits the app: it keeps running in the system tray.</p>
+        <p xml:lang="de">Das Fenster zu schließen beendet die App nicht mehr: Sie läuft im Benachrichtigungsbereich weiter.</p>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-12-18">
+      <description>
+        <p>First desktop release.</p>
+        <p xml:lang="de">Erste Desktop-Ausgabe.</p>
+      </description>
+    </release>
+  </releases>
+</component>

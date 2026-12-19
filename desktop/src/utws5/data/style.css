@@ -1,0 +1,75 @@
+/* Die „Bühne“ mit dem Produktfoto: sehr helles Flieder, in hell und dunkel gleich. */
+.stage {
+  background-color: #EDE4FA;
+  color: #1D1B20;
+  border-radius: 24px;
+  padding: 24px;
+}
+.stage .stage-title { font-size: 1.35em; font-weight: 700; }
+.stage .stage-status { opacity: 0.72; }
+.stage .battery {
+  background-color: rgba(255, 255, 255, 0.66);
+  border-radius: 16px;
+  padding: 10px 16px;
+}
+.stage .battery-value { font-size: 1.5em; font-weight: 700; font-feature-settings: "tnum"; }
+.stage levelbar trough { background-color: rgba(29, 27, 32, 0.12); min-height: 6px; border-radius: 3px; }
+.stage levelbar block.filled { background-color: #1D1B20; border-radius: 3px; min-height: 6px; }
+.stage levelbar block.empty { background-color: transparent; }
+.stage levelbar.low block.filled { background-color: #D9251B; }
+
+/* Seitenfarben wie an den MMCX-Steckern des Geräts: links blau, rechts rot. */
+.side-badge {
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: 13px;
+  font-weight: 700;
+  color: white;
+}
+.side-badge.left { background-color: #2F8FF0; }
+.side-badge.right { background-color: #D9251B; }
+.side-badge.small { min-width: 18px; min-height: 18px; border-radius: 9px; font-size: 0.75em; }
+
+.device-card { padding: 12px; margin: 6px 10px 2px 10px; border-radius: 14px; background-color: alpha(currentColor, 0.06); }
+.status-dot { min-width: 8px; min-height: 8px; border-radius: 4px; background-color: alpha(currentColor, 0.35); }
+.status-dot.connected { background-color: @success_color; }
+.status-dot.connecting { background-color: @warning_color; }
+
+.numeric { font-feature-settings: "tnum"; }
+
+/* Equalizer */
+.eq-frame { border-radius: 16px; background-color: alpha(currentColor, 0.045); }
+.band-strip { padding: 10px 6px 12px 6px; }
+.band-column > button.band-head { padding: 2px 4px; min-height: 26px; border-radius: 9px; font-weight: 700; }
+.band-column .band-type { font-size: 0.72em; font-weight: 700; opacity: 0.6; }
+.band-column .band-gain { font-feature-settings: "tnum"; font-size: 0.9em; }
+.band-column .band-freq { font-feature-settings: "tnum"; font-size: 0.8em; opacity: 0.65; }
+.band-column.selected { background-color: alpha(@accent_bg_color, 0.14); border-radius: 12px; }
+.band-column { padding: 4px 0; }
+.band-detail { padding: 10px 14px; }
+.notice { padding: 10px 14px; border-radius: 14px; background-color: alpha(@warning_bg_color, 0.18); }
+.notice.locked { background-color: alpha(currentColor, 0.07); }
+.profile-row { padding: 8px 6px 8px 10px; }
+.profile-row .active-mark { color: @accent_color; }
+.log-view { font-family: monospace; font-size: 0.9em; padding: 12px; }
+
+/* Listen im Equalizer: der gerade gezeigte Eintrag */
+.eq-list row.viewed { background-color: alpha(currentColor, 0.1); }
+
+/* Übersicht: aktiver Codec */
+.codec-chip {
+  min-height: 0;
+  background-color: rgba(255, 255, 255, 0.66);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 0.9em;
+}
+
+/* Audio: Karten der DAC-Filter */
+.filter-grid { margin: 0; }
+button.filter-card { padding: 14px; font-weight: normal; border: 2px solid transparent; }
+button.filter-card.chosen { border-color: @accent_bg_color; background-color: alpha(@accent_bg_color, 0.08); }
+
+/* Gerät: Tastenbelegung */
+.button-table { padding: 14px 16px; }

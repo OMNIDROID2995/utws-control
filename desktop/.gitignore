@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+/build/
+/packaging/src/
+/packaging/pkg/
+/packaging/*.pkg.tar.*
+/src/utws5/data/locale/

@@ -1,0 +1,175 @@
+[
+ {
+  "text": "Truthear Hexa - 711 in-ear",
+  "stored": "Truthear Hexa - 711 in-ear",
+  "stream_hex": "0c5284",
+  "name_field_hex": "7f0c528400000000",
+  "bands_gain_freq_q100_filter": null
+ },
+ {
+  "text": "Sennheiser HD 600 - over-ear",
+  "stored": "Sennheiser HD 600 - over-ear",
+  "stream_hex": "f55f85",
+  "name_field_hex": "7ff55f8500000000",
+  "bands_gain_freq_q100_filter": null
+ },
+ {
+  "text": "Audio-Technica ATH-ADX5000 (Yaxi A2000Z,AD2000X earpads) - GRAS 43AG-7 over-ear",
+  "stored": "Audio-Technica ATH-ADX5000 (Yaxi A2000Z,AD2000X earpads) - GRAS 43AG-7 over-ear",
+  "stream_hex": "cffca418ce2041f9e75a2c4144f9e758a7b1be",
+  "name_field_hex": "7fcffca418ce2041",
+  "bands_gain_freq_q100_filter": [
+   [
+    -41,
+    2019,
+    142,
+    1
+   ],
+   [
+    -86,
+    12569,
+    64,
+    1
+   ],
+   [
+    -77,
+    3781,
+    183,
+    1
+   ],
+   [
+    0,
+    15892,
+    25,
+    0
+   ],
+   [
+    0,
+    20,
+    25,
+    0
+   ]
+  ]
+ },
+ {
+  "text": "Soranik ION-4 (Vietnamese domestic market edition) - 711 in-ear",
+  "stored": "Soranik ION-4 (Vietnamese domestic market edition) - 711 in-ear",
+  "stream_hex": "109720494f4e2d34a80c5484",
+  "name_field_hex": "7f109720494f4e2d",
+  "bands_gain_freq_q100_filter": [
+   [
+    -76,
+    441,
+    153,
+    1
+   ],
+   [
+    0,
+    4644,
+    25,
+    0
+   ],
+   [
+    0,
+    20,
+    25,
+    0
+   ],
+   [
+    0,
+    20,
+    25,
+    0
+   ],
+   [
+    0,
+    20,
+    25,
+    0
+   ]
+  ]
+ },
+ {
+  "text": "Bässe +3 für Zugfahrten",
+  "stored": "Bässe +3 für Zugfahrten",
+  "stream_hex": "42f001737365202b332066f00372205a75676661687274656e",
+  "name_field_hex": "7f42f00173736520",
+  "bands_gain_freq_q100_filter": [
+   [
+    -6,
+    365,
+    331,
+    0
+   ],
+   [
+    -24,
+    7124,
+    52,
+    1
+   ],
+   [
+    -36,
+    200,
+    494,
+    1
+   ],
+   [
+    -107,
+    9845,
+    233,
+    1
+   ],
+   [
+    0,
+    14918,
+    391,
+    0
+   ]
+  ]
+ },
+ {
+  "text": "Hexa Crinacle",
+  "stored": "Hexa Crinacle",
+  "stream_hex": "48657861f24d",
+  "name_field_hex": "7f48657861f24d00",
+  "bands_gain_freq_q100_filter": null
+ },
+ {
+  "text": "Mein eigenes Preset 2027 - Bässe +3 für lange Fahrten",
+  "stored": "Mein eigenes Preset 2027",
+  "stream_hex": "4d65696e20656967656e6573205072657365742032303237",
+  "name_field_hex": "7f4d65696e206569",
+  "bands_gain_freq_q100_filter": [
+   [
+    -109,
+    847,
+    111,
+    1
+   ],
+   [
+    -10,
+    5600,
+    283,
+    1
+   ],
+   [
+    -28,
+    9438,
+    486,
+    1
+   ],
+   [
+    -96,
+    13364,
+    125,
+    0
+   ],
+   [
+    0,
+    6447,
+    281,
+    0
+   ]
+  ]
+ }
+]
