@@ -1,112 +1,116 @@
 # UTWS Control – Desktop (GNOME)
 
-Die Desktop-Ausgabe der Steuer-App für den FiiO UTWS5 (2025): Python, GTK 4 und libadwaita,
-gebaut für das aktuelle GNOME unter Arch Linux. Funktionsumfang und Profilformat entsprechen der
-Android-App; exportierte Profile (`.json`) lassen sich in beide Richtungen austauschen.
+The desktop edition of the control app for the FiiO UTWS5 (2025): Python, GTK 4 and libadwaita, built for
+current GNOME on Arch Linux. Features and profile format match the Android app. Exported profiles (`.json`)
+work in both directions.
 
-## Installieren
+## Install
+
+Download the package from the [releases page](https://github.com/OMNIDROID2995/utws-control/releases) or build
+it yourself:
 
 ```bash
-./build-package.sh        # baut packaging/utws-control-<version>-1-any.pkg.tar.zst und nennt den Befehl
+./build-package.sh        # builds packaging/utws-control-<version>-<release>-any.pkg.tar.zst and prints the command
 sudo pacman -U packaging/utws-control-*.pkg.tar.zst
-sudo pacman -R utws-control                    # wieder entfernen
+sudo pacman -R utws-control                    # uninstall
 ```
 
-Danach steht „UTWS Control“ in der Anwendungsübersicht; im Terminal heißt der Befehl `utws-control`.
-Einstellungen und Profile liegen in `~/.config/utws-control/` und bleiben beim Entfernen des Pakets
-erhalten.
+"UTWS Control" then appears in the app overview. The terminal command is `utws-control`. Settings and profiles
+are stored in `~/.config/utws-control/` and stay there when the package is removed.
 
-Ohne Installation, direkt aus dem Quellbaum: `python3 run.py`.
+To run it from the source tree without installing: `python3 run.py`.
 
-## Erste Schritte
+## Getting started
 
-1. Bluetooth einschalten und den UTWS5 in den GNOME-Einstellungen koppeln und verbinden.
-2. App starten, „Gerät wählen“. Hängt der UTWS5 schon am Rechner, baut die App den Steuerkanal von
-   selbst auf – auch später jedes Mal, wenn er sich verbindet. „Verbinden“ holt ihn aktiv heran.
-3. Der Steuerkanal verträgt nur eine App: Wer sich zuerst verbindet, behält die Kontrolle. Eine Steuer-App
-   auf dem Telefon vorher trennen; sonst kann kurz die ganze Bluetooth-Verbindung abbrechen.
+1. Turn on Bluetooth, then pair and connect the UTWS5 in the GNOME settings.
+2. Start the app and choose the device. If the UTWS5 is already connected to the computer, the app opens the
+   control channel on its own, and does so again every time the amplifier connects. "Connect" actively brings
+   the amplifier over to this computer.
+3. Only one app can use the control channel, and the one that connects first keeps control. Disconnect a
+   control app on your phone first, otherwise the whole Bluetooth connection can drop for a moment.
 
-## Bedienung
+## Using the app
 
-- **Seitenleiste** mit Übersicht, Ambient, Equalizer, Audio, Gerät (`Strg+1` … `Strg+5`). In schmalen
-  Fenstern klappt sie ein; der Equalizer blendet dann auch seine Listen aus.
-- **Equalizer**: links „Im Verstärker“ (die sieben festen Presets und die beiden Slots UserEq1/UserEq2) und
-  „Bibliothek“ (Profile, die in der App liegen). Ein Klick auf ein Preset aktiviert es im Verstärker. Slots
-  und Profile lassen sich bearbeiten: Punkte in der Kurve ziehen (Umschalt: nur Gain, Mausrad: Güte,
-  Pfeiltasten), senkrechte Regler je Band, darunter die genauen Werte. „In den Verstärker laden“ schreibt
-  ein Profil samt Namen in einen Slot; danach gehören beide zusammen und Änderungen wirken auf beide.
-  Import aus der AutoEq-Datenbank (`Strg+F`), aus Dateien (`Strg+O`, oder Datei aufs Fenster ziehen)
-  und aus der Zwischenablage (`Strg+Umschalt+V`). Alle Kürzel: `Strg+?`.
-- **Lange Namen**: Ein Slotname fasst von Haus aus acht Zeichen. „Lange Namen einrichten“ nutzt den
-  dritten Slot (UserEq3) als Namensspeicher (NameExt2); er wird nie als Preset angeboten oder aktiviert.
-- **EQ-Sperre**: Ist der Equalizer am Gerät aus, wird nichts EQ-bezogenes gesendet – kein
-  Presetwechsel, keine Werte, kein Laden in einen Slot, kein Umbenennen. Profile anlegen, importieren
-  und (solange sie in keinem Slot stecken) bearbeiten geht weiter.
-- **Abgleich**: Die Bibliothek lässt sich mit anderen UTWS-Control-Apps im lokalen Netz abgleichen
-  (Knopf mit den zwei Pfeilen über der Bibliothek). Geräte mit demselben Sync-Code finden sich über
-  Avahi von selbst und gleichen ab, sobald sie sich sehen oder sich etwas ändert.
-- **Audio**: Lautstärken und Balance, DAC-Tiefpassfilter mit Impulsantwort und Hinweisen, Codecs des
-  Verstärkers (Änderung startet den Verstärker neu), Sprache der Ansagen. Darunter das Bluetooth-Audio dieses
-  Rechners (Codec, LDAC-Qualität, SBC-XQ) und der SBC-XQ-Fix: unter PipeWire baut ein Skript im
-  Terminal das Paket `pipewire-audio` mit Bitpool 53 neu und installiert es, unter PulseAudio genügt
-  ein Eintrag im Startskript und ein Neustart des Dienstes. Die Seite zeigt, ob der Fix aktiv ist.
-- **Gerät**: Status-LEDs, automatisches Ausschalten, die Bedienung der Tasten in der aktuellen
-  Belegung, Verstärker ausschalten, Kopplung zurücksetzen (beides mit Rückfrage), Verbindung, Sprache der
-  App (neun Sprachen, sonst die des Systems), Hintergrundbetrieb und Diagnose.
-- **Im Hintergrund**: Das Fenster zu schließen beendet die App nicht (abschaltbar auf der Seite „Gerät“,
-  beendet wird über „Beenden“ oder Strg+Q). Sie sitzt dann als Symbol im Benachrichtigungsbereich
-  (StatusNotifierItem; unter GNOME mit der Erweiterung „AppIndicator and KStatusNotifierItem
-  Support“) – mit Akkustand, aktivem Codec, Schaltern für Ambient und Equalizer und Presetwechsel.
-  „Beim Anmelden starten“ legt `~/.config/autostart/io.github.omnidroid2995.TwsControl.desktop` an und startet die
-  App mit `--background` ohne Fenster.
+- **Sidebar** with Overview, Ambient, Equalizer, Audio and Device (`Ctrl+1` … `Ctrl+5`). It collapses in narrow
+  windows, and the equalizer then hides its lists as well.
+- **Equalizer**: on the left are the presets in the amplifier (the seven built-in ones and the two slots UserEq1
+  and UserEq2) and the library (profiles stored in the app). Clicking a preset activates it in the amplifier.
+  Slots and profiles can be edited: drag the points in the curve (Shift: gain only, mouse wheel: Q, arrow keys),
+  use the vertical slider of each band, or enter exact values below. Loading a profile into the amplifier writes
+  it to a slot together with its name. The two are then linked, and changes apply to both. Import from the AutoEq
+  database (`Ctrl+F`), from files (`Ctrl+O`, or drop a file onto the window) and from the clipboard
+  (`Ctrl+Shift+V`). All shortcuts: `Ctrl+?`.
+- **Long names**: by default, a slot name holds eight characters. Setting up long names uses the third slot
+  (UserEq3) as a name store (NameExt2). It is never offered or activated as a preset.
+- **EQ lock**: while the equalizer is turned off on the device, nothing related to the EQ is sent. No preset
+  change, no values, no loading into a slot, no renaming. Profiles can still be created, imported and (as long
+  as they are not in a slot) edited.
+- **Sync**: the library can be synced with other UTWS Control apps on the local network (button with the two
+  arrows above the library). Devices with the same sync code find each other through Avahi and sync as soon as
+  they see each other or something changes.
+- **Audio**: volumes and balance, DAC low-pass filter with impulse response and notes, codecs of the amplifier
+  (a change restarts the amplifier), language of the voice prompts. Also the Bluetooth audio of this computer
+  (codec, LDAC quality, SBC-XQ) and the SBC-XQ fix: on PipeWire, a script in the terminal rebuilds the
+  `pipewire-audio` package with bitpool 53 and installs it. On PulseAudio, an entry in the startup script and a
+  restart of the service are enough. The page shows whether the fix is active.
+- **Device**: status LEDs, automatic power-off, what the buttons do with the current scheme, turn off the
+  amplifier, reset pairing (both ask first), connection, app language (nine languages, system language by
+  default), running in the background, and diagnostics.
+- **In the background**: closing the window does not quit the app (can be changed on the Device page; quit with
+  the menu entry or `Ctrl+Q`). It then sits in the notification area (StatusNotifierItem; on GNOME with the
+  "AppIndicator and KStatusNotifierItem Support" extension) and shows battery levels and the active codec, with
+  switches for ambient mode and equalizer and a preset menu. Starting at login creates
+  `~/.config/autostart/io.github.omnidroid2995.TwsControl.desktop`, which starts the app with `--background`
+  and without a window.
 
-## Aufbau
+## Structure
 
-| Modul (`src/utws5/`) | Inhalt |
+| Module (`src/utws5/`) | Content |
 |---|---|
-| `gaia.py` | Frame-Format, Befehls-Whitelist mit Prüfung je Befehl, Request/Response-Client, RFCOMM-Transport (BlueZ-Socket, Kanal 1) |
-| `names.py` | lange Slot-Namen (NameExt2): Wörterbuch-Kompression, Ablage in UserEq3 |
-| `peq.py`, `eqio.py`, `autoeq.py` | Profilmodell, Filterkurven, Band-Codec; Import/Export; AutoEq-Datenbank |
-| `controller.py` | die eine Stelle, die mit dem Gerät spricht: Sitzung, Auslesen, gebündeltes Schreiben, Nachlesen, EQ-Sperre |
-| `sync.py`, `avahi.py` | Abgleich der Bibliothek im lokalen Netz; Geräteerkennung über Avahi (DNS-SD) |
-| `sysaudio.py`, `data/sbc-xq-fix.sh` | Audiosystem des Rechners erkennen, Codec-Einstellungen, SBC-XQ-Fix |
-| `fake.py` | simuliertes Gerät für Tests und Prüfläufe |
-| `model.py`, `store.py`, `i18n.py` | Anwendungslogik ohne GTK; Einstellungen und Bibliothek als JSON; Sprache |
-| `bluez.py`, `tray.py`, `autostart.py`, `keepalive.py` | gekoppelte Geräte, Tray-Symbol, Start beim Anmelden, Dauer-Stream für „Sprachoptimiertes Profil halten“ |
-| `ui/` | Fenster, die fünf Seiten, EQ-Kurve, Impulsantworten, Dialoge |
+| `gaia.py` | frame format, command whitelist with a check per command, request/response client, RFCOMM transport (BlueZ socket, channel 1) |
+| `names.py` | long slot names (NameExt2): dictionary compression, storage in UserEq3 |
+| `peq.py`, `eqio.py`, `autoeq.py` | profile model, filter curves, band codec; import/export; AutoEq database |
+| `controller.py` | the only place that talks to the device: session, reading, bundled writing, reading back, EQ lock |
+| `sync.py`, `avahi.py` | library sync on the local network; discovery through Avahi (DNS-SD) |
+| `sysaudio.py`, `data/sbc-xq-fix.sh` | detects the audio system of the computer, codec settings, SBC-XQ fix |
+| `fake.py` | simulated device for tests |
+| `model.py`, `store.py`, `i18n.py` | application logic without GTK; settings and library as JSON; language |
+| `bluez.py`, `tray.py`, `autostart.py`, `keepalive.py` | paired devices, tray icon, start at login, continuous stream that keeps the voice-optimized profile active |
+| `ui/` | window, the five pages, EQ curve, impulse responses, dialogs |
 
-Die Sicherheitsregeln aus dem Reverse Engineering gelten unverändert und stecken in `gaia.py`:
-nur Befehle von der Whitelist, jede Payload wird geprüft; das Button-Schema (`cc15`) wird nur gelesen;
-UserEq3 (`cc1a 09`) wird nie aktiviert; Ausschalten (`cc09 03`) und Kopplungs-Reset (`cc07`) gehen nur
-über einen eigenen Weg mit fester Payload und in der Oberfläche nur nach Rückfrage; nach dem
-Verbinden prüft `cc05`, ob der Verstärker antwortet – sonst wird nichts weiter gesendet.
-`tests/test_gaia.py` prüft das.
+The safety rules from [docs/PROTOCOL.md](../docs/PROTOCOL.md) are implemented in `gaia.py`: only whitelisted
+commands are sent, and every payload is checked. The button scheme (`cc15`) is only read. UserEq3 (`cc1a 09`) is
+never activated. Shutting down (`cc09 03`) and resetting the pairing (`cc07`) use a separate path with a fixed
+payload, and the interface always asks first. After connecting, `cc05` checks whether the amplifier responds. If it
+does not, nothing else is sent. `tests/test_gaia.py` verifies this.
 
-## Sprachen
+The comments in the source code are in German.
 
-Deutsch ist die Ausgangssprache (die deutschen Texte stehen im Quelltext). Übersetzungen liegen als
-`po/<sprache>.po` vor: en, zh, hi, es, fr, ar, bn, pt.
+## Languages
 
-```bash
-tools/update_po.sh        # Texte neu aus dem Quelltext lesen, po-Dateien abgleichen
-tools/check_po.py         # Vollständigkeit, Platzhalter, Pluralformen prüfen
-tools/build_locale.sh     # po → src/utws5/data/locale/<sprache>/LC_MESSAGES/utws-control.mo
-tools/build_metadata.py   # Starter und Metadaten unter data/ mit den Übersetzungen aus po/extra/ füllen
-```
-
-## Prüfen
+German is the source language (the German texts are in the source code). Translations are in
+`po/<language>.po`: en, zh, hi, es, fr, ar, bn, pt.
 
 ```bash
-python3 -m pytest tests                      # Protokoll, Namen, Abgleich, Import/Export, Controller, Logik, Paketangaben
-tools/headless.sh tools/check_ui.py          # bedient die echte Oberfläche gegen das simulierte Gerät
-tools/snapshot.sh <ordner> [szenario] [sprache]   # Bildschirmfotos eines Durchlaufs
+tools/update_po.sh        # extract the texts from the source code again and update the po files
+tools/check_po.py         # check completeness, placeholders and plural forms
+tools/build_locale.sh     # po → src/utws5/data/locale/<language>/LC_MESSAGES/utws-control.mo
+tools/build_metadata.py   # fill the launcher and metadata in data/ with the translations from po/extra/
 ```
 
-Die beiden letzten laufen in einem unsichtbaren Compositor mit eigenem Einstellungsordner; auf dem
-Bildschirm erscheint nichts und `~/.config` bleibt unberührt.
+## Testing
 
-## Name, Icon, Bilder
+```bash
+python3 -m pytest tests                      # protocol, names, sync, import/export, controller, logic, package metadata
+tools/headless.sh tools/check_ui.py          # operates the real interface against the simulated device
+tools/snapshot.sh <folder> [scenario] [language]   # screenshots of a run ("readme" creates the ones in docs/)
+```
 
-- Name, Kennung und Version: `src/utws5/__init__.py` (dazu `meson.build`, `packaging/PKGBUILD` und
-  die Dateien unter `data/`; `tests/test_packaging.py` hält sie beisammen).
-- Icons und Foto: Die eigenen Zeichnungen liegen in `../artwork/` (`python3 tools/make_assets.py`).
+The last two run in an invisible compositor with their own settings folder. Nothing appears on the screen, and
+`~/.config` is not touched.
+
+## Name, icon, images
+
+- Name, ID and version: `src/utws5/__init__.py` (also in `meson.build`, `packaging/PKGBUILD` and the files in
+  `data/`; `tests/test_packaging.py` keeps them consistent).
+- Icons and device image: the drawings are in `../artwork/` (`python3 tools/make_assets.py`).

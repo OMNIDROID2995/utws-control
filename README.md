@@ -1,24 +1,76 @@
 # UTWS Control
 
-Unofficial companion app for the **FiiO UTWS5 (2025)** true wireless IEM amplifier, for **Android**
-and **Linux (GNOME)**.
+A project that makes the **FiiO UTWS5 (2025)** a lot nicer to use. It also brings ambient mode back on
+firmware v1.0 and makes it configurable. On top of that, there are a few other nice features. For **Android**
+and **Linux**.
 
-> **Not a FiiO product.** This project is not affiliated with, endorsed by or supported by FiiO.
-> FiiO and UTWS5 are names of their respective owner and only say which hardware is supported.
-> Use at your own risk.
-
-**Supported:** UTWS5 (2025) only. Other UTWS models are untested. They may use different commands, so
-please do not use the app with them.
-
-## Screenshots
-
-### Android
+> This is not an official FiiO project and is not affiliated with FiiO in any way.
 
 <p align="center">
   <img src="docs/screenshots/android-overview.webp" width="32%" alt="Overview with battery levels, ambient mode and equalizer">
   <img src="docs/screenshots/android-equalizer.webp" width="32%" alt="Parametric equalizer with ten bands">
   <img src="docs/screenshots/android-autoeq.webp" width="32%" alt="Searching the AutoEq database">
 </p>
+
+> [!NOTE]
+> **To everyone who wants to fork this project, and to FiiO, in case someone from the company is reading this:**
+>
+> Please do fork it. I'm begging you. iOS fork, Windows fork… bring it on.
+>
+> And FiiO… help yourselves. Get inspired. Maybe I'll even get myself the newer FiiO UTWS17 (TWS LINK) one
+> day. If this project really got things moving in your software and firmware policy, FiiO would be leading
+> the pack in this niche. Listening to the community can take a company to the top pretty quickly. And
+> actually, I love FiiO.
+
+## Why this exists
+
+I'm tired of seeing really good hardware hit the market and then hardly ever reach its full potential. With
+FiiO, you unfortunately often have to put up with badly made software. I don't want to put the blame directly
+on FiiO or bash them for it. After all, there is Qualcomm hardware in almost every FiiO product with
+Bluetooth. And Qualcomm is, at least to me, what Nvidia was to the Linux community years ago. "So Qualcomm…
+
+f… y…"
+
+## What it does differently
+
+- **No waiting.** This app does not show you loading spinners for seconds on end. Most settings of the
+  UTWS5 (2025) can be changed right away.
+- **Codec settings on Android.** As a bonus, the Android app controls the codec settings from the developer
+  options directly, for example the LDAC quality: automatic, 330 kbps, 660 kbps, 990 kbps and more.
+- **Codec settings on Linux.** No problem at all in the Arch Linux app, because Linux.
+- **Not just for GNOME.** The desktop app is built for GNOME, but should run on any other desktop environment
+  with the required GTK packages. I may work on a Flatpak package in the future.
+- **Long preset names.** Far more than 8 characters when naming a preset. WAY more. The price: you have to give
+  up one of the three user EQ presets with this app, because the UserEq3 slot stores the names for UserEq1
+  and UserEq2.
+- **EQ presets in sync.** In return, your EQ presets can be synced between all devices on your local network
+  that have the companion app installed.
+
+## Before you install
+
+> [!IMPORTANT]
+> **Do this before you install this app and uninstall the official FiiO Control app:**
+>
+> Set the **Button Control Scheme** to **profile 3** in FiiO Control. It is the only profile that still lets you
+> toggle ambient mode on firmware v1.0, with a triple press on the left earhook.
+>
+> My app keeps profile 3 and cannot switch to another one, so that ambient mode stays as usable as possible.
+> The sound profile and the ambient level can be adjusted in the app.
+
+> [!WARNING]
+> **Only the UTWS5 (2025) is supported.** Other UTWS models are untested and may use different commands, so
+> please do not use the app with them.
+
+## Open source
+
+This is an open source project. You can read and check all of the code. Everything here is out in the open,
+but please note that **you use this software at your own risk**. Pull requests, reports of any kind,
+suggestions and so on are very welcome.
+
+## More screenshots
+
+### Android
+
 <p align="center">
   <img src="docs/screenshots/android-ambient.webp" width="32%" alt="Ambient mode with 16 levels">
   <img src="docs/screenshots/android-dac-filter.webp" width="32%" alt="DAC filters with impulse responses">
@@ -63,6 +115,12 @@ The translations have not been reviewed by native speakers. Corrections are welc
 Ready-made packages (APK for Android, pacman package for Arch Linux) are on the
 [releases page](https://github.com/OMNIDROID2995/utws-control/releases).
 
+## One app at a time
+
+Only one app can control the amplifier at a time, even across devices: the one that connects first
+keeps control. Disconnect any other control app (including FiiO's own) first. Using a second one at
+the same time can briefly drop the whole Bluetooth connection, including audio.
+
 ## Android (10 or newer)
 
 ```bash
@@ -73,13 +131,9 @@ Ready-made packages (APK for Android, pacman package for Arch Linux) are on the
 Needs the Android SDK (path in `local.properties`). `./gradlew assembleRelease` builds an unsigned
 release unless a `keystore.properties` with your own key exists.
 
-Only one app can control the amplifier at a time, even across devices: the one that connects first
-keeps control. Disconnect any other control app (including FiiO's own) first. Using a second one at
-the same time can briefly drop the whole Bluetooth connection, including audio.
-
 ## Linux
 
-Python, GTK 4 and libadwaita, packaged for Arch Linux. See [desktop/README.md](desktop/README.md) (German).
+Python, GTK 4 and libadwaita, packaged for Arch Linux. See [desktop/README.md](desktop/README.md).
 
 ```bash
 desktop/build-package.sh                   # prints the pacman -U command
@@ -103,3 +157,5 @@ at runtime. The dictionary for long preset names is derived from AutoEq model na
 ## License
 
 [GPL-3.0](LICENSE). It covers the code and artwork in this repository, not FiiO's hardware, firmware or names.
+
+FiiO and UTWS5 are names of their respective owner and are used here only to say which hardware is supported.
