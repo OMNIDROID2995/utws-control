@@ -7,12 +7,12 @@
 # liegt ebenfalls in einem Ordner namens src/ und darf damit nichts zu tun haben.
 
 pkgname=utws-control
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Unofficial control app for the FiiO UTWS5 (2025): ambient mode, equalizer, codecs, DAC filters, settings"
 url='https://github.com/OMNIDROID2995/utws-control'
 arch=('any')
-license=('GPL-3.0-only')
+license=('MIT')
 depends=(
   'python'
   'python-gobject'
@@ -46,4 +46,5 @@ check() {
 
 package() {
   meson install -C build --destdir "$pkgdir"
+  install -Dm644 "$startdir/../../LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

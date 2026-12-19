@@ -29,6 +29,7 @@ src/utws5/ui/fmt.py
 src/utws5/ui/graph.py
 src/utws5/ui/home.py
 src/utws5/ui/impulse.py
+src/utws5/ui/intro.py
 src/utws5/ui/sysaudio.py
 src/utws5/ui/widgets.py
 src/utws5/ui/window.py

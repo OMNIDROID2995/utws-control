@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Grund des Startbilds; die Startanimation (StartAnimation.kt) beginnt mit genau dieser Farbe. -->
+    <color name="start_stage">#1C1A1F</color>
+</resources>

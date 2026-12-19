@@ -61,6 +61,9 @@ DESCRIPTION = {
 
 # Neueste zuerst: Version, Datum, englischer und deutscher Text.
 RELEASES = (
+    ("0.2.1", "2026-12-19",
+     "New start animation and the MIT license.",
+     "Neue Startanimation und MIT-Lizenz."),
     ("0.2.0", "2026-12-19",
      "Built-in presets and two user slots with long names, profile library with network sync, codec selection, "
      "DAC filters, balance, voice prompt language, power off, reset pairing, button controls, nine interface languages, "
@@ -116,7 +119,7 @@ def metainfo(texts: dict[str, dict]) -> str:
     for code, entry in texts.items():
         if code != "en":
             out.append(f'  <summary xml:lang="{LOCALES.get(code, code)}">{escape(entry["comment"])}</summary>')
-    out += ["  <metadata_license>CC0-1.0</metadata_license>", "  <project_license>GPL-3.0-only</project_license>",
+    out += ["  <metadata_license>CC0-1.0</metadata_license>", "  <project_license>MIT</project_license>",
             '  <developer id="io.github.omnidroid2995">', "    <name>OMNIDROID2995</name>",
             "  </developer>", f'  <url type="homepage">{utws5.WEBSITE}</url>', f'  <url type="bugtracker">{utws5.WEBSITE}/issues</url>',
             "  <description>"]

@@ -139,7 +139,7 @@ msgstr "No se puede acceder al UTWS5. ¿Está encendido y fuera del estuche de c
 msgid "Equalizer ist aus – der Verstärker bleibt unverändert."
 msgstr "El ecualizador está desactivado: nada cambia en el amplificador."
 
-#: src/utws5/model.py:634 src/utws5/ui/window.py:414
+#: src/utws5/model.py:634 src/utws5/ui/window.py:415
 msgid "Der UTWS5 ist nicht verbunden."
 msgstr "El UTWS5 no está conectado."
 
@@ -172,7 +172,7 @@ msgstr "Este archivo JSON no es un perfil de esta aplicación."
 msgid "Die Datei konnte nicht gelesen werden."
 msgstr "No se pudo leer el archivo."
 
-#: src/utws5/model.py:706 src/utws5/ui/window.py:326
+#: src/utws5/model.py:706 src/utws5/ui/window.py:327
 msgid "Importiertes Profil"
 msgstr "Perfil importado"
 
@@ -258,68 +258,68 @@ msgstr "Desactivado"
 msgid "Umgebung wird über die Mikrofone eingespielt"
 msgstr "Oyes tu entorno a través de los micrófonos"
 
-#: src/utws5/ui/app.py:50
+#: src/utws5/ui/app.py:53
 msgid "Ohne Fenster im Hintergrund starten (für den Start beim Anmelden)"
 msgstr "Iniciar en segundo plano sin ventana (para el inicio de sesión)"
 
-#: src/utws5/ui/app.py:51
+#: src/utws5/ui/app.py:54
 msgid "Version ausgeben"
 msgstr "Mostrar la versión"
 
-#: src/utws5/ui/app.py:68
+#: src/utws5/ui/app.py:72
 msgid "keine grafische Sitzung gefunden."
 msgstr "no se ha encontrado ninguna sesión gráfica."
 
-#: src/utws5/ui/app.py:147
+#: src/utws5/ui/app.py:153
 #, python-brace-format
 msgid "{app} läuft im Hintergrund weiter"
 msgstr "{app} sigue en segundo plano"
 
-#: src/utws5/ui/app.py:148
+#: src/utws5/ui/app.py:154
 msgid "Die Verbindung zum UTWS5 bleibt bestehen. Zum Öffnen die App erneut starten."
 msgstr "La conexión con el UTWS5 se mantiene. Para abrir la aplicación, iníciala de nuevo."
 
-#: src/utws5/ui/app.py:149 src/utws5/ui/app.py:223 src/utws5/ui/dialogs.py:439
-#: src/utws5/ui/window.py:61
+#: src/utws5/ui/app.py:155 src/utws5/ui/app.py:229 src/utws5/ui/dialogs.py:439
+#: src/utws5/ui/window.py:62
 msgid "Beenden"
 msgstr "Salir"
 
-#: src/utws5/ui/app.py:191
+#: src/utws5/ui/app.py:197
 #, python-brace-format
 msgid "{app} öffnen"
 msgstr "Abrir {app}"
 
-#: src/utws5/ui/app.py:197
+#: src/utws5/ui/app.py:203
 #, python-brace-format
 msgid "Akku: L {left} · R {right}"
 msgstr "Batería: L {left} · R {right}"
 
-#: src/utws5/ui/app.py:199 src/utws5/ui/home.py:142
+#: src/utws5/ui/app.py:205 src/utws5/ui/home.py:142
 #, python-brace-format
 msgid "Codec: {name}"
 msgstr "Códec: {name}"
 
-#: src/utws5/ui/app.py:204 src/utws5/ui/window.py:24
+#: src/utws5/ui/app.py:210 src/utws5/ui/window.py:25
 msgid "Ambient"
 msgstr "Ambiente"
 
-#: src/utws5/ui/app.py:204
+#: src/utws5/ui/app.py:210
 #, python-brace-format
 msgid "Ambient · Stufe {level}"
 msgstr "Ambiente · Nivel {level}"
 
-#: src/utws5/ui/app.py:207 src/utws5/ui/dialogs.py:441 src/utws5/ui/home.py:76
-#: src/utws5/ui/window.py:25
+#: src/utws5/ui/app.py:213 src/utws5/ui/dialogs.py:441 src/utws5/ui/home.py:76
+#: src/utws5/ui/window.py:26
 msgid "Equalizer"
 msgstr "Ecualizador"
 
-#: src/utws5/ui/app.py:220 src/utws5/ui/device.py:260
-#: src/utws5/ui/window.py:402
+#: src/utws5/ui/app.py:226 src/utws5/ui/device.py:260
+#: src/utws5/ui/window.py:403
 msgid "Trennen"
 msgstr "Desconectar"
 
-#: src/utws5/ui/app.py:222 src/utws5/ui/device.py:264
-#: src/utws5/ui/window.py:402 src/utws5/ui/window.py:414
+#: src/utws5/ui/app.py:228 src/utws5/ui/device.py:264
+#: src/utws5/ui/window.py:403 src/utws5/ui/window.py:415
 msgid "Verbinden"
 msgstr "Conectar"
 
@@ -635,7 +635,7 @@ msgstr "Restablecer emparejamiento…"
 msgid "Verbindung"
 msgstr "Conexión"
 
-#: src/utws5/ui/device.py:120 src/utws5/ui/window.py:27
+#: src/utws5/ui/device.py:120 src/utws5/ui/window.py:28
 msgid "Gerät"
 msgstr "Dispositivo"
 
@@ -676,7 +676,7 @@ msgid "Diagnose"
 msgstr "Diagnóstico"
 
 #: src/utws5/ui/device.py:153 src/utws5/ui/dialogs.py:437
-#: src/utws5/ui/window.py:57
+#: src/utws5/ui/window.py:58
 msgid "Neu vom Gerät lesen"
 msgstr "Volver a leer del dispositivo"
 
@@ -732,7 +732,7 @@ msgstr "Reiniciar ahora"
 msgid "Der Autostart-Eintrag konnte nicht geschrieben werden."
 msgstr "No se pudo escribir la entrada de inicio automático."
 
-#: src/utws5/ui/device.py:254 src/utws5/ui/window.py:392
+#: src/utws5/ui/device.py:254 src/utws5/ui/window.py:393
 msgid "Kein Gerät gewählt"
 msgstr "Ningún dispositivo elegido"
 
@@ -743,7 +743,7 @@ msgstr "«Desconectar» libera el canal de control, p. ej. para la aplicación d
 #: src/utws5/ui/device.py:260 src/utws5/ui/dialogs.py:28
 #: src/utws5/ui/dialogs.py:58 src/utws5/ui/dialogs.py:117
 #: src/utws5/ui/sysaudio.py:489 src/utws5/ui/sysaudio.py:540
-#: src/utws5/ui/sysaudio.py:573 src/utws5/ui/window.py:402
+#: src/utws5/ui/sysaudio.py:573 src/utws5/ui/window.py:403
 msgid "Abbrechen"
 msgstr "Cancelar"
 
@@ -772,7 +772,7 @@ msgstr "«{name}» se quitará de la biblioteca, también en los dispositivos co
 msgid "Löschen"
 msgstr "Eliminar"
 
-#: src/utws5/ui/dialogs.py:85 src/utws5/ui/window.py:307
+#: src/utws5/ui/dialogs.py:85 src/utws5/ui/window.py:308
 msgid "Profil importieren"
 msgstr "Importar perfil"
 
@@ -828,7 +828,7 @@ msgstr "Comprueba la conexión a Internet."
 msgid "Gekoppelte Geräte"
 msgstr "Dispositivos emparejados"
 
-#: src/utws5/ui/dialogs.py:209 src/utws5/ui/window.py:407
+#: src/utws5/ui/dialogs.py:209 src/utws5/ui/window.py:408
 msgid "Wähle deinen UTWS5 aus den Geräten, die mit diesem Rechner gekoppelt sind."
 msgstr "Elige tu UTWS5 entre los dispositivos emparejados con este equipo."
 
@@ -1014,12 +1014,12 @@ msgstr "General"
 msgid "Übersicht, Ambient, Equalizer, Audio, Gerät"
 msgstr "Resumen, Ambiente, Ecualizador, Audio, Dispositivo"
 
-#: src/utws5/ui/dialogs.py:438 src/utws5/ui/window.py:59
+#: src/utws5/ui/dialogs.py:438 src/utws5/ui/window.py:60
 msgid "Tastenkürzel"
 msgstr "Atajos de teclado"
 
 #: src/utws5/ui/dialogs.py:442 src/utws5/ui/eq.py:240
-#: src/utws5/ui/window.py:182
+#: src/utws5/ui/window.py:183
 msgid "Neues Profil"
 msgstr "Perfil nuevo"
 
@@ -1035,7 +1035,7 @@ msgstr "Importar archivo"
 msgid "Aus Zwischenablage importieren"
 msgstr "Importar del portapapeles"
 
-#: src/utws5/ui/dialogs.py:446 src/utws5/ui/window.py:369
+#: src/utws5/ui/dialogs.py:446 src/utws5/ui/window.py:370
 msgid "Alle Profile sichern"
 msgstr "Hacer copia de todos los perfiles"
 
@@ -1865,127 +1865,127 @@ msgstr "Copiar orden"
 msgid "Befehl kopiert"
 msgstr "Orden copiada"
 
-#: src/utws5/ui/window.py:23
+#: src/utws5/ui/window.py:24
 msgid "Übersicht"
 msgstr "Resumen"
 
-#: src/utws5/ui/window.py:26
+#: src/utws5/ui/window.py:27
 msgid "Audio"
 msgstr "Audio"
 
-#: src/utws5/ui/window.py:60
+#: src/utws5/ui/window.py:61
 #, python-brace-format
 msgid "Info zu {app}"
 msgstr "Acerca de {app}"
 
-#: src/utws5/ui/window.py:64
+#: src/utws5/ui/window.py:65
 msgid "Hauptmenü"
 msgstr "Menú principal"
 
-#: src/utws5/ui/window.py:182
+#: src/utws5/ui/window.py:183
 msgid "Anlegen"
 msgstr "Crear"
 
-#: src/utws5/ui/window.py:182
+#: src/utws5/ui/window.py:183
 msgid "Mein Profil"
 msgstr "Mi perfil"
 
-#: src/utws5/ui/window.py:215
+#: src/utws5/ui/window.py:216
 #, python-brace-format
 msgid "Slot {number} überschreiben?"
 msgstr "¿Sobrescribir la ranura {number}?"
 
-#: src/utws5/ui/window.py:216
+#: src/utws5/ui/window.py:217
 #, python-brace-format
 msgid "In diesem Slot steht „{name}“. Dieser EQ ist nicht in der Bibliothek gesichert und geht beim Überschreiben verloren."
 msgstr "En esta ranura está «{name}». Este EQ no está guardado en la biblioteca y se perderá al sobrescribirlo."
 
-#: src/utws5/ui/window.py:218
+#: src/utws5/ui/window.py:219
 msgid "Überschreiben"
 msgstr "Sobrescribir"
 
-#: src/utws5/ui/window.py:235
+#: src/utws5/ui/window.py:236
 #, python-brace-format
 msgid "Im Verstärker steht dann „{name}“. Ohne eingerichtete lange Namen fasst ein Slot nur acht Zeichen."
 msgstr "En el amplificador aparecerá «{name}». Sin los nombres largos configurados, una ranura solo admite ocho caracteres."
 
-#: src/utws5/ui/window.py:236
+#: src/utws5/ui/window.py:237
 #, python-brace-format
 msgid "Im Verstärker steht dann „{name}“ – mehr passt nicht in den Namensspeicher."
 msgstr "En el amplificador aparecerá «{name}»: no cabe más en la memoria de nombres."
 
-#: src/utws5/ui/window.py:238
+#: src/utws5/ui/window.py:239
 #, python-brace-format
 msgid "Slot {number} umbenennen"
 msgstr "Cambiar nombre de la ranura {number}"
 
-#: src/utws5/ui/window.py:238 src/utws5/ui/window.py:271
+#: src/utws5/ui/window.py:239 src/utws5/ui/window.py:272
 msgid "Umbenennen"
 msgstr "Cambiar nombre"
 
-#: src/utws5/ui/window.py:243
+#: src/utws5/ui/window.py:244
 msgid "Lange Namen einrichten?"
 msgstr "¿Configurar nombres largos?"
 
-#: src/utws5/ui/window.py:244
+#: src/utws5/ui/window.py:245
 msgid "Von Haus aus fasst der Name eines Slots nur acht Zeichen. UTWS Control kann längere Namen speichern, indem es den dritten Slot des Verstärkers (UserEq3) als Namensspeicher benutzt. Was dort als EQ steht, wird dabei überschrieben; als Preset wird UserEq3 von dieser App nie angeboten oder aktiviert."
 msgstr "De fábrica, el nombre de una ranura solo admite ocho caracteres. UTWS Control puede guardar nombres más largos usando la tercera ranura del amplificador (UserEq3) como memoria de nombres. El EQ que haya allí se sobrescribe; esta aplicación nunca ofrece ni activa UserEq3 como preajuste."
 
-#: src/utws5/ui/window.py:247
+#: src/utws5/ui/window.py:248
 msgid "Die Original-App von FiiO zeigt für diesen Slot danach den Namen „NameExt2“ und unsinnige Bandwerte – dort bitte nicht verändern."
 msgstr "Después, la aplicación original de FiiO mostrará para esta ranura el nombre «NameExt2» y valores de banda sin sentido; no los cambies allí."
 
-#: src/utws5/ui/window.py:249
+#: src/utws5/ui/window.py:250
 msgid "Einrichten"
 msgstr "Configurar"
 
-#: src/utws5/ui/window.py:271
+#: src/utws5/ui/window.py:272
 msgid "Profil umbenennen"
 msgstr "Cambiar nombre del perfil"
 
-#: src/utws5/ui/window.py:276
+#: src/utws5/ui/window.py:277
 msgid "Duplizieren"
 msgstr "Duplicar"
 
-#: src/utws5/ui/window.py:276
+#: src/utws5/ui/window.py:277
 msgid "Profil duplizieren"
 msgstr "Duplicar perfil"
 
-#: src/utws5/ui/window.py:276
+#: src/utws5/ui/window.py:277
 #, python-brace-format
 msgid "{name} (Kopie)"
 msgstr "{name} (copia)"
 
-#: src/utws5/ui/window.py:288
+#: src/utws5/ui/window.py:289
 msgid "Filterliste kopiert"
 msgstr "Lista de filtros copiada"
 
-#: src/utws5/ui/window.py:308
+#: src/utws5/ui/window.py:309
 msgid "Alle Dateien"
 msgstr "Todos los archivos"
 
-#: src/utws5/ui/window.py:308
+#: src/utws5/ui/window.py:309
 msgid "EQ-Dateien (Text, JSON)"
 msgstr "Archivos de EQ (texto, JSON)"
 
-#: src/utws5/ui/window.py:326
+#: src/utws5/ui/window.py:327
 msgid "Zwischenablage"
 msgstr "Portapapeles"
 
-#: src/utws5/ui/window.py:361 src/utws5/ui/window.py:364
+#: src/utws5/ui/window.py:362 src/utws5/ui/window.py:365
 #, python-brace-format
 msgid "„{name}“ exportieren"
 msgstr "Exportar «{name}»"
 
-#: src/utws5/ui/window.py:407
+#: src/utws5/ui/window.py:408
 msgid "Gerät wählen"
 msgstr "Elegir dispositivo"
 
-#: src/utws5/ui/window.py:410
+#: src/utws5/ui/window.py:411
 msgid "Der Verstärker startet neu. UTWS Control verbindet gleich von selbst wieder."
 msgstr "El amplificador se está reiniciando. UTWS Control volverá a conectarse solo en breve."
 
-#: src/utws5/ui/window.py:412
+#: src/utws5/ui/window.py:413
 msgid "Erneut verbinden"
 msgstr "Volver a conectar"
 

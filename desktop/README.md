@@ -76,7 +76,7 @@ To run it from the source tree without installing: `python3 run.py`.
 | `fake.py` | simulated device for tests |
 | `model.py`, `store.py`, `i18n.py` | application logic without GTK; settings and library as JSON; language |
 | `bluez.py`, `tray.py`, `autostart.py`, `keepalive.py` | paired devices, tray icon, start at login, continuous stream that keeps the voice-optimized profile active |
-| `ui/` | window, the five pages, EQ curve, impulse responses, dialogs |
+| `ui/` | window, the five pages, start animation, EQ curve, impulse responses, dialogs |
 
 The safety rules from [docs/PROTOCOL.md](../docs/PROTOCOL.md) are implemented in `gaia.py`: only whitelisted
 commands are sent, and every payload is checked. The button scheme (`cc15`) is only read. UserEq3 (`cc1a 09`) is

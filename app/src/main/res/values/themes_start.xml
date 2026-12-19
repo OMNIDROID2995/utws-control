@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nur für das Startbild; MainActivity wechselt beim Anlegen auf Theme.Companion. -->
+    <style name="Theme.Companion.Start">
+        <item name="android:windowBackground">@color/start_stage</item>
+    </style>
+</resources>

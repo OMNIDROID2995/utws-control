@@ -12,6 +12,7 @@ from .audio import AudioPage
 from .device import DevicePage
 from .eq import EqPage
 from .home import HomePage
+from .intro import IntroOverlay
 from .widgets import battery_icon, keep_left_to_right, side_badge
 
 PAGE_NAMES = ("home", "ambient", "eq", "audio", "device")
@@ -29,7 +30,7 @@ def pages() -> tuple[tuple[str, str, str], ...]:
 
 
 class Window(Adw.ApplicationWindow):
-    def __init__(self, application: Adw.Application, model: AppModel) -> None:
+    def __init__(self, application: Adw.Application, model: AppModel, intro: bool = False) -> None:
         settings = model.settings
         super().__init__(application=application, title=APP_NAME,
                          default_width=settings.window_width, default_height=settings.window_height,
@@ -87,7 +88,7 @@ class Window(Adw.ApplicationWindow):
         self._split.set_content(self._content_page)
 
         self._toasts = Adw.ToastOverlay(child=self._split)
-        self.set_content(self._toasts)
+        self.set_content(IntroOverlay(self._toasts) if intro else self._toasts)
 
         # Mittlere Breite: Profilliste des Equalizers wird zum Überlagern eingeklappt, Übersicht einspaltig.
         medium = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 980sp"))

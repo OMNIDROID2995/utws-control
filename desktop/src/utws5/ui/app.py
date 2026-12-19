@@ -32,15 +32,18 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 # Beim Start aus dem Quellbaum liegen die Theme-Icons neben dem Paket.
 SOURCE_ICONS = Path(__file__).resolve().parents[3] / "data" / "icons"
 
+SKIP_INTRO = "UTWS5_SKIP_INTRO"
+
 
 class Application(Adw.Application):
     SHUTDOWN_LIMIT_S = 8
 
-    def __init__(self, transport_for=None, discovery=None) -> None:
+    def __init__(self, transport_for=None, discovery=None, intro: bool = False) -> None:
         """`transport_for` ersetzt in Prüfläufen die Bluetooth-Verbindung durch ein simuliertes Gerät.
 
         Dann werden auch BlueZ, der Dauer-Stream und Avahi nicht angefasst – ein Prüflauf darf am
         Rechner nichts verändern. `discovery` kann dafür eine eigene Geräteerkennung mitgeben.
+        `intro`: Startanimation beim ersten Öffnen des Fensters zeigen.
         """
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
         self._transport_for = transport_for
@@ -52,6 +55,7 @@ class Application(Adw.Application):
         self.model: AppModel | None = None
         self.window: Window | None = None
         self.tray: Tray | None = None
+        self._intro = intro
         self._background_notified = False
         self.restart_requested = False
 
@@ -125,14 +129,16 @@ class Application(Adw.Application):
     def do_command_line(self, command_line: Gio.ApplicationCommandLine) -> int:
         options = command_line.get_options_dict()
         if options.contains("background") and self.window is None:
-            # Start beim Anmelden: kein Fenster, nur Verbindung und Tray-Symbol.
+            # Start beim Anmelden: kein Fenster, nur Verbindung und Tray-Symbol. Wird es später geöffnet,
+            # läuft die App schon – dann ohne Startanimation.
+            self._intro = False
             return 0
         self.activate()
         return 0
 
     def do_activate(self) -> None:
         if self.window is None:
-            self.window = Window(self, self.model)
+            self.window = Window(self, self.model, intro=self._intro)
         self.window.present()
 
     # ---------------------------------------------------------------- Hintergrund
@@ -226,11 +232,13 @@ class Application(Adw.Application):
 
 
 def main() -> int:
-    application = Application()
+    # Nach dem Neustart wegen eines Sprachwechsels nicht noch einmal.
+    application = Application(intro=os.environ.pop(SKIP_INTRO, None) is None)
     status = application.run(sys.argv)
     faulthandler.cancel_dump_traceback_later()
     if application.restart_requested:
         # Derselbe Aufruf noch einmal; die neue Sprache wird beim Start aus den Einstellungen gelesen.
         arguments = [a for a in sys.orig_argv[1:] if a not in ("--background", "-b")]
+        os.environ[SKIP_INTRO] = "1"
         os.execv(sys.executable, [sys.executable, *arguments])
     return status

@@ -4,6 +4,7 @@ import android.app.Application
 import app.utws5.companion.data.JsonStore
 import app.utws5.companion.data.ProfileLibrary
 import app.utws5.companion.data.Settings
+import app.utws5.companion.device.ConnectionState
 import app.utws5.companion.device.FakeMemory
 import app.utws5.companion.device.FakeUtws5
 import app.utws5.companion.device.NameExt
@@ -51,6 +52,15 @@ class AppContainer(app: Application) {
     val sync = SyncManager(app, scope, settings, profiles)
     val phoneCodecs = PhoneCodecs(app)
     val phoneCodecKeeper = PhoneCodecKeeper(app, scope, settings, phoneCodecs)
+
+    private var startAnimationPending = true
+
+    /** Nur beim ersten Öffnen nach einem echten Neustart – nicht, wenn die App schon im Hintergrund verbunden ist. */
+    fun takeStartAnimation(): Boolean {
+        val play = startAnimationPending && controller.state.value.connection == ConnectionState.DISCONNECTED
+        startAnimationPending = false
+        return play
+    }
 
     init {
         // Das Wörterbuch für lange Preset-Namen (223 kB) wird erst gelesen, wenn ein langer Name vorkommt.

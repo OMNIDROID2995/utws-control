@@ -184,9 +184,12 @@ and `desktop/tools/make_assets.py` turn them into the app assets.
 
 Headphone correction data comes from [AutoEq](https://github.com/jaakkopasanen/AutoEq), downloaded
 at runtime. The dictionary for long preset names is derived from AutoEq model names.
+AutoEq is MIT licensed, Copyright (c) 2018-2022 Jaakko Pasanen.
 
 ## License
 
-[GPL-3.0](LICENSE). It covers the code and artwork in this repository, not FiiO's hardware, firmware or names.
+[MIT](LICENSE). Use it for whatever you like, also in closed-source apps. And yes, FiiO, that includes you. Just keep
+the copyright notice. The license covers the code and artwork in this repository, not FiiO's hardware, firmware or
+names.
 
 FiiO and UTWS5 are names of their respective owner and are used here only to say which hardware is supported.

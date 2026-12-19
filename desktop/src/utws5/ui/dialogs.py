@@ -472,5 +472,5 @@ def about_dialog() -> Adw.AboutDialog:
                      "die per Mitschnitt gesichert sind."),
         developer_name="OMNIDROID2995",
         website=WEBSITE,
-        license_type=Gtk.License.GPL_3_0_ONLY,
+        license_type=Gtk.License.MIT_X11,
     )

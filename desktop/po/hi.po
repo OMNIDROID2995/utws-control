@@ -139,7 +139,7 @@ msgstr "UTWS5 से संपर्क नहीं हो पा रहा ह
 msgid "Equalizer ist aus – der Verstärker bleibt unverändert."
 msgstr "इक्वलाइज़र बंद है – एम्पलीफ़ायर में कुछ नहीं बदलेगा।"
 
-#: src/utws5/model.py:634 src/utws5/ui/window.py:414
+#: src/utws5/model.py:634 src/utws5/ui/window.py:415
 msgid "Der UTWS5 ist nicht verbunden."
 msgstr "UTWS5 कनेक्टेड नहीं है।"
 
@@ -172,7 +172,7 @@ msgstr "यह JSON फ़ाइल इस ऐप की प्रोफ़ा�
 msgid "Die Datei konnte nicht gelesen werden."
 msgstr "फ़ाइल पढ़ी नहीं जा सकी।"
 
-#: src/utws5/model.py:706 src/utws5/ui/window.py:326
+#: src/utws5/model.py:706 src/utws5/ui/window.py:327
 msgid "Importiertes Profil"
 msgstr "इंपोर्ट की गई प्रोफ़ाइल"
 
@@ -258,68 +258,68 @@ msgstr "बंद"
 msgid "Umgebung wird über die Mikrofone eingespielt"
 msgstr "माइक्रोफ़ोन के ज़रिए आसपास की आवाज़ें सुनाई जा रही हैं"
 
-#: src/utws5/ui/app.py:50
+#: src/utws5/ui/app.py:53
 msgid "Ohne Fenster im Hintergrund starten (für den Start beim Anmelden)"
 msgstr "बिना विंडो के बैकग्राउंड में शुरू करें (लॉग इन पर शुरू होने के लिए)"
 
-#: src/utws5/ui/app.py:51
+#: src/utws5/ui/app.py:54
 msgid "Version ausgeben"
 msgstr "वर्शन दिखाएँ"
 
-#: src/utws5/ui/app.py:68
+#: src/utws5/ui/app.py:72
 msgid "keine grafische Sitzung gefunden."
 msgstr "कोई ग्राफ़िकल सेशन नहीं मिला।"
 
-#: src/utws5/ui/app.py:147
+#: src/utws5/ui/app.py:153
 #, python-brace-format
 msgid "{app} läuft im Hintergrund weiter"
 msgstr "{app} बैकग्राउंड में चल रहा है"
 
-#: src/utws5/ui/app.py:148
+#: src/utws5/ui/app.py:154
 msgid "Die Verbindung zum UTWS5 bleibt bestehen. Zum Öffnen die App erneut starten."
 msgstr "UTWS5 से कनेक्शन बना रहेगा। खोलने के लिए ऐप को फिर से शुरू करें।"
 
-#: src/utws5/ui/app.py:149 src/utws5/ui/app.py:223 src/utws5/ui/dialogs.py:439
-#: src/utws5/ui/window.py:61
+#: src/utws5/ui/app.py:155 src/utws5/ui/app.py:229 src/utws5/ui/dialogs.py:439
+#: src/utws5/ui/window.py:62
 msgid "Beenden"
 msgstr "ऐप बंद करें"
 
-#: src/utws5/ui/app.py:191
+#: src/utws5/ui/app.py:197
 #, python-brace-format
 msgid "{app} öffnen"
 msgstr "{app} खोलें"
 
-#: src/utws5/ui/app.py:197
+#: src/utws5/ui/app.py:203
 #, python-brace-format
 msgid "Akku: L {left} · R {right}"
 msgstr "बैटरी: L {left} · R {right}"
 
-#: src/utws5/ui/app.py:199 src/utws5/ui/home.py:142
+#: src/utws5/ui/app.py:205 src/utws5/ui/home.py:142
 #, python-brace-format
 msgid "Codec: {name}"
 msgstr "कोडेक: {name}"
 
-#: src/utws5/ui/app.py:204 src/utws5/ui/window.py:24
+#: src/utws5/ui/app.py:210 src/utws5/ui/window.py:25
 msgid "Ambient"
 msgstr "एंबिएंट"
 
-#: src/utws5/ui/app.py:204
+#: src/utws5/ui/app.py:210
 #, python-brace-format
 msgid "Ambient · Stufe {level}"
 msgstr "एंबिएंट · लेवल {level}"
 
-#: src/utws5/ui/app.py:207 src/utws5/ui/dialogs.py:441 src/utws5/ui/home.py:76
-#: src/utws5/ui/window.py:25
+#: src/utws5/ui/app.py:213 src/utws5/ui/dialogs.py:441 src/utws5/ui/home.py:76
+#: src/utws5/ui/window.py:26
 msgid "Equalizer"
 msgstr "इक्वलाइज़र"
 
-#: src/utws5/ui/app.py:220 src/utws5/ui/device.py:260
-#: src/utws5/ui/window.py:402
+#: src/utws5/ui/app.py:226 src/utws5/ui/device.py:260
+#: src/utws5/ui/window.py:403
 msgid "Trennen"
 msgstr "डिस्कनेक्ट करें"
 
-#: src/utws5/ui/app.py:222 src/utws5/ui/device.py:264
-#: src/utws5/ui/window.py:402 src/utws5/ui/window.py:414
+#: src/utws5/ui/app.py:228 src/utws5/ui/device.py:264
+#: src/utws5/ui/window.py:403 src/utws5/ui/window.py:415
 msgid "Verbinden"
 msgstr "कनेक्ट करें"
 
@@ -635,7 +635,7 @@ msgstr "पेयरिंग रीसेट करें…"
 msgid "Verbindung"
 msgstr "कनेक्शन"
 
-#: src/utws5/ui/device.py:120 src/utws5/ui/window.py:27
+#: src/utws5/ui/device.py:120 src/utws5/ui/window.py:28
 msgid "Gerät"
 msgstr "डिवाइस"
 
@@ -676,7 +676,7 @@ msgid "Diagnose"
 msgstr "डायग्नोस्टिक्स"
 
 #: src/utws5/ui/device.py:153 src/utws5/ui/dialogs.py:437
-#: src/utws5/ui/window.py:57
+#: src/utws5/ui/window.py:58
 msgid "Neu vom Gerät lesen"
 msgstr "डिवाइस से फिर पढ़ें"
 
@@ -732,7 +732,7 @@ msgstr "अभी रीस्टार्ट करें"
 msgid "Der Autostart-Eintrag konnte nicht geschrieben werden."
 msgstr "ऑटोस्टार्ट एंट्री लिखी नहीं जा सकी।"
 
-#: src/utws5/ui/device.py:254 src/utws5/ui/window.py:392
+#: src/utws5/ui/device.py:254 src/utws5/ui/window.py:393
 msgid "Kein Gerät gewählt"
 msgstr "कोई डिवाइस नहीं चुना गया"
 
@@ -743,7 +743,7 @@ msgstr "“डिस्कनेक्ट करें” कंट्रोल 
 #: src/utws5/ui/device.py:260 src/utws5/ui/dialogs.py:28
 #: src/utws5/ui/dialogs.py:58 src/utws5/ui/dialogs.py:117
 #: src/utws5/ui/sysaudio.py:489 src/utws5/ui/sysaudio.py:540
-#: src/utws5/ui/sysaudio.py:573 src/utws5/ui/window.py:402
+#: src/utws5/ui/sysaudio.py:573 src/utws5/ui/window.py:403
 msgid "Abbrechen"
 msgstr "रद्द करें"
 
@@ -772,7 +772,7 @@ msgstr "“{name}” लाइब्रेरी से हटा दी जा�
 msgid "Löschen"
 msgstr "मिटाएँ"
 
-#: src/utws5/ui/dialogs.py:85 src/utws5/ui/window.py:307
+#: src/utws5/ui/dialogs.py:85 src/utws5/ui/window.py:308
 msgid "Profil importieren"
 msgstr "प्रोफ़ाइल इंपोर्ट करें"
 
@@ -828,7 +828,7 @@ msgstr "इंटरनेट कनेक्शन जाँचें।"
 msgid "Gekoppelte Geräte"
 msgstr "पेयर किए गए डिवाइस"
 
-#: src/utws5/ui/dialogs.py:209 src/utws5/ui/window.py:407
+#: src/utws5/ui/dialogs.py:209 src/utws5/ui/window.py:408
 msgid "Wähle deinen UTWS5 aus den Geräten, die mit diesem Rechner gekoppelt sind."
 msgstr "इस कंप्यूटर से पेयर किए गए डिवाइसों में से अपना UTWS5 चुनें।"
 
@@ -1014,12 +1014,12 @@ msgstr "सामान्य"
 msgid "Übersicht, Ambient, Equalizer, Audio, Gerät"
 msgstr "ओवरव्यू, एंबिएंट, इक्वलाइज़र, ऑडियो, डिवाइस"
 
-#: src/utws5/ui/dialogs.py:438 src/utws5/ui/window.py:59
+#: src/utws5/ui/dialogs.py:438 src/utws5/ui/window.py:60
 msgid "Tastenkürzel"
 msgstr "कीबोर्ड शॉर्टकट"
 
 #: src/utws5/ui/dialogs.py:442 src/utws5/ui/eq.py:240
-#: src/utws5/ui/window.py:182
+#: src/utws5/ui/window.py:183
 msgid "Neues Profil"
 msgstr "नई प्रोफ़ाइल"
 
@@ -1035,7 +1035,7 @@ msgstr "फ़ाइल इंपोर्ट करें"
 msgid "Aus Zwischenablage importieren"
 msgstr "क्लिपबोर्ड से इंपोर्ट करें"
 
-#: src/utws5/ui/dialogs.py:446 src/utws5/ui/window.py:369
+#: src/utws5/ui/dialogs.py:446 src/utws5/ui/window.py:370
 msgid "Alle Profile sichern"
 msgstr "सभी प्रोफ़ाइलों का बैकअप लें"
 
@@ -1865,127 +1865,127 @@ msgstr "कमांड कॉपी करें"
 msgid "Befehl kopiert"
 msgstr "कमांड कॉपी किया गया"
 
-#: src/utws5/ui/window.py:23
+#: src/utws5/ui/window.py:24
 msgid "Übersicht"
 msgstr "ओवरव्यू"
 
-#: src/utws5/ui/window.py:26
+#: src/utws5/ui/window.py:27
 msgid "Audio"
 msgstr "ऑडियो"
 
-#: src/utws5/ui/window.py:60
+#: src/utws5/ui/window.py:61
 #, python-brace-format
 msgid "Info zu {app}"
 msgstr "{app} के बारे में"
 
-#: src/utws5/ui/window.py:64
+#: src/utws5/ui/window.py:65
 msgid "Hauptmenü"
 msgstr "मुख्य मेन्यू"
 
-#: src/utws5/ui/window.py:182
+#: src/utws5/ui/window.py:183
 msgid "Anlegen"
 msgstr "बनाएँ"
 
-#: src/utws5/ui/window.py:182
+#: src/utws5/ui/window.py:183
 msgid "Mein Profil"
 msgstr "मेरी प्रोफ़ाइल"
 
-#: src/utws5/ui/window.py:215
+#: src/utws5/ui/window.py:216
 #, python-brace-format
 msgid "Slot {number} überschreiben?"
 msgstr "स्लॉट {number} की सामग्री बदलें?"
 
-#: src/utws5/ui/window.py:216
+#: src/utws5/ui/window.py:217
 #, python-brace-format
 msgid "In diesem Slot steht „{name}“. Dieser EQ ist nicht in der Bibliothek gesichert und geht beim Überschreiben verloren."
 msgstr "इस स्लॉट में “{name}” है। यह EQ लाइब्रेरी में सेव नहीं है और बदलने पर हमेशा के लिए मिट जाएगा।"
 
-#: src/utws5/ui/window.py:218
+#: src/utws5/ui/window.py:219
 msgid "Überschreiben"
 msgstr "बदलें"
 
-#: src/utws5/ui/window.py:235
+#: src/utws5/ui/window.py:236
 #, python-brace-format
 msgid "Im Verstärker steht dann „{name}“. Ohne eingerichtete lange Namen fasst ein Slot nur acht Zeichen."
 msgstr "एम्पलीफ़ायर में तब “{name}” दिखेगा। लंबे नाम सेट अप किए बिना स्लॉट में सिर्फ़ आठ अक्षर आते हैं।"
 
-#: src/utws5/ui/window.py:236
+#: src/utws5/ui/window.py:237
 #, python-brace-format
 msgid "Im Verstärker steht dann „{name}“ – mehr passt nicht in den Namensspeicher."
 msgstr "एम्पलीफ़ायर में तब “{name}” दिखेगा – नामों के स्टोरेज में इससे ज़्यादा नहीं आता।"
 
-#: src/utws5/ui/window.py:238
+#: src/utws5/ui/window.py:239
 #, python-brace-format
 msgid "Slot {number} umbenennen"
 msgstr "स्लॉट {number} का नाम बदलें"
 
-#: src/utws5/ui/window.py:238 src/utws5/ui/window.py:271
+#: src/utws5/ui/window.py:239 src/utws5/ui/window.py:272
 msgid "Umbenennen"
 msgstr "नाम बदलें"
 
-#: src/utws5/ui/window.py:243
+#: src/utws5/ui/window.py:244
 msgid "Lange Namen einrichten?"
 msgstr "लंबे नाम सेट अप करें?"
 
-#: src/utws5/ui/window.py:244
+#: src/utws5/ui/window.py:245
 msgid "Von Haus aus fasst der Name eines Slots nur acht Zeichen. UTWS Control kann längere Namen speichern, indem es den dritten Slot des Verstärkers (UserEq3) als Namensspeicher benutzt. Was dort als EQ steht, wird dabei überschrieben; als Preset wird UserEq3 von dieser App nie angeboten oder aktiviert."
 msgstr "सामान्य रूप से स्लॉट के नाम में सिर्फ़ आठ अक्षर आते हैं। UTWS Control एम्पलीफ़ायर के तीसरे स्लॉट (UserEq3) को नामों के स्टोरेज के रूप में इस्तेमाल करके लंबे नाम सेव कर सकता है। वहाँ जो EQ है, वह मिट जाएगा; यह ऐप UserEq3 को प्रीसेट के रूप में न कभी दिखाता है, न चालू करता है।"
 
-#: src/utws5/ui/window.py:247
+#: src/utws5/ui/window.py:248
 msgid "Die Original-App von FiiO zeigt für diesen Slot danach den Namen „NameExt2“ und unsinnige Bandwerte – dort bitte nicht verändern."
 msgstr "इसके बाद FiiO का मूल ऐप इस स्लॉट के लिए “NameExt2” नाम और बेमतलब बैंड मान दिखाएगा – कृपया वहाँ कुछ न बदलें।"
 
-#: src/utws5/ui/window.py:249
+#: src/utws5/ui/window.py:250
 msgid "Einrichten"
 msgstr "सेट अप करें"
 
-#: src/utws5/ui/window.py:271
+#: src/utws5/ui/window.py:272
 msgid "Profil umbenennen"
 msgstr "प्रोफ़ाइल का नाम बदलें"
 
-#: src/utws5/ui/window.py:276
+#: src/utws5/ui/window.py:277
 msgid "Duplizieren"
 msgstr "डुप्लिकेट बनाएँ"
 
-#: src/utws5/ui/window.py:276
+#: src/utws5/ui/window.py:277
 msgid "Profil duplizieren"
 msgstr "प्रोफ़ाइल का डुप्लिकेट बनाएँ"
 
-#: src/utws5/ui/window.py:276
+#: src/utws5/ui/window.py:277
 #, python-brace-format
 msgid "{name} (Kopie)"
 msgstr "{name} (कॉपी)"
 
-#: src/utws5/ui/window.py:288
+#: src/utws5/ui/window.py:289
 msgid "Filterliste kopiert"
 msgstr "फ़िल्टर सूची कॉपी की गई"
 
-#: src/utws5/ui/window.py:308
+#: src/utws5/ui/window.py:309
 msgid "Alle Dateien"
 msgstr "सभी फ़ाइलें"
 
-#: src/utws5/ui/window.py:308
+#: src/utws5/ui/window.py:309
 msgid "EQ-Dateien (Text, JSON)"
 msgstr "EQ फ़ाइलें (टेक्स्ट, JSON)"
 
-#: src/utws5/ui/window.py:326
+#: src/utws5/ui/window.py:327
 msgid "Zwischenablage"
 msgstr "क्लिपबोर्ड"
 
-#: src/utws5/ui/window.py:361 src/utws5/ui/window.py:364
+#: src/utws5/ui/window.py:362 src/utws5/ui/window.py:365
 #, python-brace-format
 msgid "„{name}“ exportieren"
 msgstr "“{name}” एक्सपोर्ट करें"
 
-#: src/utws5/ui/window.py:407
+#: src/utws5/ui/window.py:408
 msgid "Gerät wählen"
 msgstr "डिवाइस चुनें"
 
-#: src/utws5/ui/window.py:410
+#: src/utws5/ui/window.py:411
 msgid "Der Verstärker startet neu. UTWS Control verbindet gleich von selbst wieder."
 msgstr "एम्पलीफ़ायर रीस्टार्ट हो रहा है। UTWS Control थोड़ी देर में अपने आप दोबारा कनेक्ट होगा।"
 
-#: src/utws5/ui/window.py:412
+#: src/utws5/ui/window.py:413
 msgid "Erneut verbinden"
 msgstr "दोबारा कनेक्ट करें"
 

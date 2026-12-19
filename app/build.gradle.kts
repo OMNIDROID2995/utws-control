@@ -17,8 +17,8 @@ android {
         applicationId = "io.github.omnidroid2995.twscontrol"
         minSdk = 29
         targetSdk = 37
-        versionCode = 5
-        versionName = "0.2.0"
+        versionCode = 6
+        versionName = "0.2.1"
     }
 
     // Signatur für Releases: `keystore.properties` im Projektstamm (nicht im Repository) mit

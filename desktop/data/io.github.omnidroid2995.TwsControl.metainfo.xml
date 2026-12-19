@@ -12,7 +12,7 @@
   <summary xml:lang="bn">FiiO UTWS5-এর অ্যাম্বিয়েন্ট মোড, ইকুয়ালাইজার, কোডেক ও সেটিংস</summary>
   <summary xml:lang="pt_BR">Modo ambiente, equalizador, codecs e ajustes do FiiO UTWS5</summary>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-3.0-only</project_license>
+  <project_license>MIT</project_license>
   <developer id="io.github.omnidroid2995">
     <name>OMNIDROID2995</name>
   </developer>
@@ -52,6 +52,12 @@
     <control>touch</control>
   </supports>
   <releases>
+    <release version="0.2.1" date="2026-12-19">
+      <description>
+        <p>New start animation and the MIT license.</p>
+        <p xml:lang="de">Neue Startanimation und MIT-Lizenz.</p>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-12-19">
       <description>
         <p>Built-in presets and two user slots with long names, profile library with network sync, codec selection, DAC filters, balance, voice prompt language, power off, reset pairing, button controls, nine interface languages, computer codec settings and the SBC-XQ fix.</p>
