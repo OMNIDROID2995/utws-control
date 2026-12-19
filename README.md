@@ -137,8 +137,23 @@ The translations have not been reviewed by native speakers. Corrections are welc
 
 ## Download
 
-Ready-made packages (APK for Android, pacman package for Arch Linux) are on the
-[releases page](https://github.com/OMNIDROID2995/utws-control/releases).
+Ready-made packages are on the [releases page](https://github.com/OMNIDROID2995/utws-control/releases/latest). Please read
+[Before you install](#before-you-install) first.
+
+**Android (10 or newer)**
+
+1. Download the `UTWS-Control-….apk` file on your phone and open it. Android asks once to allow installs from that source.
+2. Pair the UTWS5 in the Bluetooth settings.
+3. Open UTWS Control, grant the "Nearby devices" permission and choose the amplifier.
+
+**Arch Linux**
+
+1. Download the `utws-control-….pkg.tar.zst` file.
+2. Install it: `sudo pacman -U utws-control-*.pkg.tar.zst`
+3. Pair the UTWS5 in the Bluetooth settings, then start UTWS Control from the app overview.
+
+**Other Linux distributions:** there is no ready-made package yet. See [desktop/README.md](desktop/README.md) for running
+it from the source code.
 
 > [!TIP]
 > **For the best experience on Android**, allow the app to run in the background without restrictions: open the
@@ -152,7 +167,7 @@ Only one app can control the amplifier at a time, even across devices: the one t
 keeps control. Disconnect any other control app (including FiiO's own) first. Using a second one at
 the same time can briefly drop the whole Bluetooth connection, including audio.
 
-## Android (10 or newer)
+## Building the Android app
 
 ```bash
 ./gradlew installDebug                     # phone connected via USB debugging
@@ -162,7 +177,7 @@ the same time can briefly drop the whole Bluetooth connection, including audio.
 Needs the Android SDK (path in `local.properties`). `./gradlew assembleRelease` builds an unsigned
 release unless a `keystore.properties` with your own key exists.
 
-## Linux
+## Building the Linux app
 
 Python, GTK 4 and libadwaita, packaged for Arch Linux. See [desktop/README.md](desktop/README.md).
 
