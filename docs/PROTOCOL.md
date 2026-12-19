@@ -24,8 +24,8 @@ Der Quelltext verweist auf die Abschnittsnummern; nicht jede Nummer ist belegt.
   Android findet den Channel per SDP). Fallback: `createInsecureRfcommSocketToServiceRecord`.
   Unter Linux funktionierte direkter RFCOMM-Connect auf **Channel 1**.
 - **GAIA-Kanal ist Single-Client**, auch über mehrere Hosts hinweg (Multipoint): Wer sich zuerst verbindet,
-  behält die Kontrolle. Mit Telefon und PC gleichzeitig getestet. Dabei kam es am PC zu mehreren
-  Verbindungsabbrüchen, danach war die Verbindung wieder stabil.
+  behält die Kontrolle. Mit Telefon und PC gleichzeitig getestet. Beim Bedienen der zweiten App
+  brach am PC mehrmals die gesamte Bluetooth-Verbindung ab (nicht nur der Steuerkanal) und kam von selbst wieder.
 
 ---
 

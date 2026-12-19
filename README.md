@@ -38,8 +38,8 @@ Needs the Android SDK (path in `local.properties`). `./gradlew assembleRelease` 
 release unless a `keystore.properties` with your own key exists.
 
 Only one app can control the amplifier at a time, even across devices: the one that connects first
-keeps control. Disconnect any other control app (including FiiO's own) first. A second app trying to
-connect can briefly interrupt the existing connection.
+keeps control. Disconnect any other control app (including FiiO's own) first. Using a second one at
+the same time can briefly drop the whole Bluetooth connection, including audio.
 
 ## Linux
 

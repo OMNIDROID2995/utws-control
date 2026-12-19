@@ -24,7 +24,7 @@ Ohne Installation, direkt aus dem Quellbaum: `python3 run.py`.
 2. App starten, „Gerät wählen“. Hängt der UTWS5 schon am Rechner, baut die App den Steuerkanal von
    selbst auf – auch später jedes Mal, wenn er sich verbindet. „Verbinden“ holt ihn aktiv heran.
 3. Der Steuerkanal verträgt nur eine App: Wer sich zuerst verbindet, behält die Kontrolle. Eine Steuer-App
-   auf dem Telefon vorher trennen; ein zweiter Verbindungsversuch kann die bestehende Verbindung stören.
+   auf dem Telefon vorher trennen; sonst kann kurz die ganze Bluetooth-Verbindung abbrechen.
 
 ## Bedienung
 
