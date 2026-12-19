@@ -52,16 +52,10 @@
     <control>touch</control>
   </supports>
   <releases>
-    <release version="0.2.1" date="2026-12-19">
-      <description>
-        <p>New start animation and the MIT license.</p>
-        <p xml:lang="de">Neue Startanimation und MIT-Lizenz.</p>
-      </description>
-    </release>
     <release version="0.2.0" date="2026-12-19">
       <description>
-        <p>Built-in presets and two user slots with long names, profile library with network sync, codec selection, DAC filters, balance, voice prompt language, power off, reset pairing, button controls, nine interface languages, computer codec settings and the SBC-XQ fix.</p>
-        <p xml:lang="de">Feste Presets und zwei Slots mit langen Namen, Bibliothek mit Abgleich im Netz, Codec-Auswahl, DAC-Filter, Balance, Sprache der Ansagen, Ausschalten, Kopplung zurücksetzen, Tastenbelegung, neun Sprachen der Oberfläche, Codec-Einstellungen des Rechners und der SBC-XQ-Fix.</p>
+        <p>Built-in presets and two user slots with long names, profile library with network sync, codec selection, DAC filters, balance, voice prompt language, power off, reset pairing, button controls, nine interface languages, computer codec settings, the SBC-XQ fix and a start animation.</p>
+        <p xml:lang="de">Feste Presets und zwei Slots mit langen Namen, Bibliothek mit Abgleich im Netz, Codec-Auswahl, DAC-Filter, Balance, Sprache der Ansagen, Ausschalten, Kopplung zurücksetzen, Tastenbelegung, neun Sprachen der Oberfläche, Codec-Einstellungen des Rechners, der SBC-XQ-Fix und eine Startanimation.</p>
       </description>
     </release>
     <release version="0.1.1" date="2026-12-18">

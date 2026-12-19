@@ -184,7 +184,8 @@ and `desktop/tools/make_assets.py` turn them into the app assets.
 
 Headphone correction data comes from [AutoEq](https://github.com/jaakkopasanen/AutoEq), downloaded
 at runtime. The dictionary for long preset names is derived from AutoEq model names.
-AutoEq is MIT licensed, Copyright (c) 2018-2022 Jaakko Pasanen.
+AutoEq is MIT licensed, Copyright (c) 2018-2022 Jaakko Pasanen. The full license texts of everything included in the
+packages are in [third_party_notices.txt](app/src/main/assets/third_party_notices.txt).
 
 ## License
 

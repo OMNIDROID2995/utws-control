@@ -61,16 +61,13 @@ DESCRIPTION = {
 
 # Neueste zuerst: Version, Datum, englischer und deutscher Text.
 RELEASES = (
-    ("0.2.1", "2026-12-19",
-     "New start animation and the MIT license.",
-     "Neue Startanimation und MIT-Lizenz."),
     ("0.2.0", "2026-12-19",
      "Built-in presets and two user slots with long names, profile library with network sync, codec selection, "
      "DAC filters, balance, voice prompt language, power off, reset pairing, button controls, nine interface languages, "
-     "computer codec settings and the SBC-XQ fix.",
+     "computer codec settings, the SBC-XQ fix and a start animation.",
      "Feste Presets und zwei Slots mit langen Namen, Bibliothek mit Abgleich im Netz, Codec-Auswahl, DAC-Filter, Balance, "
      "Sprache der Ansagen, Ausschalten, Kopplung zurücksetzen, Tastenbelegung, neun Sprachen der Oberfläche, "
-     "Codec-Einstellungen des Rechners und der SBC-XQ-Fix."),
+     "Codec-Einstellungen des Rechners, der SBC-XQ-Fix und eine Startanimation."),
     ("0.1.1", "2026-12-18",
      "Closing the window no longer quits the app: it keeps running in the system tray.",
      "Das Fenster zu schließen beendet die App nicht mehr: Sie läuft im Benachrichtigungsbereich weiter."),

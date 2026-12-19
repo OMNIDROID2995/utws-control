@@ -1,5 +1,5 @@
 project('utws-control',
-  version: '0.2.1',  # muss zu VERSION in src/utws5/__init__.py passen (tests/test_packaging.py prüft das)
+  version: '0.2.0',  # muss zu VERSION in src/utws5/__init__.py passen (tests/test_packaging.py prüft das)
   meson_version: '>= 1.1.0',
 )
 

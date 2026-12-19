@@ -18,7 +18,7 @@ android {
         minSdk = 29
         targetSdk = 37
         versionCode = 6
-        versionName = "0.2.1"
+        versionName = "0.2.0"
     }
 
     // Signatur für Releases: `keystore.properties` im Projektstamm (nicht im Repository) mit

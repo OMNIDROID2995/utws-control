@@ -11,40 +11,20 @@ import math
 from gi.repository import Adw, Gdk, GLib, Graphene, Gsk, Gtk, Pango
 
 from .. import APP_NAME
+from . import intro_emblem
+from .easing import in_out, lerp, out, seg, spring
 
 REVEAL_START, DURATION = 1.95, 2.55
 WARM_UP = 0.1
 MAX_STEP = 1 / 25  # stockt der Start kurz, läuft die Animation langsamer weiter, statt zu springen
 
-BLUE, RED, GOLD = (0x2F, 0x8F, 0xF0), (0xD9, 0x25, 0x1B), (0xE9, 0xC4, 0x6A)
+BLUE, RED = (0x2F, 0x8F, 0xF0), (0xD9, 0x25, 0x1B)
 STAGE_TOP, STAGE_BOTTOM = (0x26, 0x24, 0x2A), (0x12, 0x11, 0x15)
 
 # Das Motiv in den Koordinaten von artwork/icon.svg (1024 × 1024).
 POINTS = 120
 CENTER = (512.0, 516.0)
 WAVE_Y = 560.0
-SLIDERS = ((396.4, 310.4), (512.0, 262.8), (627.6, 324.0))  # Mitte und Knopf der drei Regler
-SLIDER_Y, SLIDER_HALF = 290.0, 59.5
-
-
-def seg(t: float, start: float, end: float) -> float:
-    return max(0.0, min(1.0, (t - start) / (end - start)))
-
-
-def out(x: float, power: int = 3) -> float:
-    return 1 - (1 - x) ** power
-
-
-def in_out(x: float) -> float:
-    return 4 * x**3 if x < 0.5 else 1 - (2 - 2 * x) ** 3 / 2
-
-
-def spring(x: float, frequency: float = 2.2, damping: float = 5.5) -> float:
-    return 1 - math.exp(-damping * x) * math.cos(frequency * math.tau * x) if 0 < x < 1 else float(x >= 1)
-
-
-def lerp(a: float, b: float, x: float) -> float:
-    return a + (b - a) * x
 
 
 def _icon(x: float, y: float) -> tuple[float, float]:
@@ -179,14 +159,7 @@ class _Stage(Gtk.Widget):
             for k in range(5, 0, -1):
                 self._dot(snapshot, 512, y, radius * (1 + k * 0.6), (255, 255, 255), 0.09 * (1 - morph))
             self._dot(snapshot, 512, y, radius, (255, 255, 255), 1 - morph)
-        for i, (x, knob) in enumerate(SLIDERS):
-            start = 1.3 + i * 0.08
-            if t <= start:
-                continue
-            half = SLIDER_HALF * out(seg(t, start, start + 0.3), 5)
-            self._line(snapshot, [(x, SLIDER_Y - half), (x, SLIDER_Y + half)], 17, GOLD)
-            k = seg(t, start, start + 0.6)
-            self._dot(snapshot, x, lerp(SLIDER_Y, knob, spring(k, 1.6, 5)), 28.9 * min(1.0, 3 * k), GOLD)
+        intro_emblem.draw(snapshot, t, self._line, self._dot)
 
     def _draw_name(self, snapshot: Gtk.Snapshot, t: float, cx: float, top: float, unit: float, fade: float) -> None:
         alpha = out(seg(t, 1.45, 1.85)) * fade

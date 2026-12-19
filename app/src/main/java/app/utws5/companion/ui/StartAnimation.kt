@@ -43,8 +43,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import androidx.core.view.WindowCompat
 import app.utws5.companion.R
+import app.utws5.companion.ui.StartEasing.inOut
+import app.utws5.companion.ui.StartEasing.out
+import app.utws5.companion.ui.StartEasing.seg
+import app.utws5.companion.ui.StartEasing.spring
 import kotlin.math.PI
-import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.max
@@ -66,7 +69,6 @@ private const val MAX_STEP = 1 / 25f
 
 private val Blue = Color(0xFF2F8FF0)
 private val Red = Color(0xFFD9251B)
-private val Gold = Color(0xFFE9C46A)
 private val NameColor = Color(0xFFEDE8F5)
 
 /** Farbe des Systemstartbilds (`start_stage` in colors.xml); daraus blendet der Verlauf auf. */
@@ -77,18 +79,7 @@ private val StageBottom = Color(0xFF121115)
 // Das Motiv in den Koordinaten von artwork/icon.svg (1024 × 1024).
 private const val POINTS = 120
 private const val WAVE_Y = 560f
-private const val SLIDER_Y = 290f
 private val Center = Offset(512f, 516f)
-private val Sliders = listOf(Offset(396.4f, 310.4f), Offset(512f, 262.8f), Offset(627.6f, 324f))
-
-private fun seg(t: Float, start: Float, end: Float) = ((t - start) / (end - start)).coerceIn(0f, 1f)
-private fun out(x: Float, power: Int = 3) = 1 - (1 - x).pow(power)
-private fun inOut(x: Float) = if (x < 0.5f) 4 * x * x * x else 1 - (2 - 2 * x).pow(3) / 2
-private fun spring(x: Float, frequency: Float = 2.2f, damping: Float = 5.5f) = when {
-    x <= 0f -> 0f
-    x >= 1f -> 1f
-    else -> 1 - exp(-damping * x) * cos(frequency * 2 * PI.toFloat() * x)
-}
 
 private fun icon(x: Float, y: Float) = Offset(277.4f + 1.7f * x, 412 + 1.7f * y)
 
@@ -250,14 +241,7 @@ private fun DrawScope.motif(t: Float, span: Float, path: Path) {
         drawCircle(Color.White, radius, spot, 1 - morph)
     }
 
-    Sliders.forEachIndexed { i, knob ->
-        val start = 1.3f + i * 0.08f
-        if (t <= start) return@forEachIndexed
-        val half = 59.5f * out(seg(t, start, start + 0.3f), 5)
-        drawLine(Gold, Offset(knob.x, SLIDER_Y - half), Offset(knob.x, SLIDER_Y + half), 17f, StrokeCap.Round)
-        val k = seg(t, start, start + 0.6f)
-        drawCircle(Gold, 28.9f * min(1f, 3 * k), Offset(knob.x, lerp(SLIDER_Y, knob.y, spring(k, 1.6f, 5f))))
-    }
+    startEmblem(t)
 }
 
 private fun DrawScope.name(measurer: TextMeasurer, name: String, t: Float, top: Offset, unit: Float, fade: Float) {
