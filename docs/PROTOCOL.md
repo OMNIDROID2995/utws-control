@@ -1,8 +1,9 @@
 # FiiO UTWS5: observed control protocol (GAIA v3)
 
-Unofficial documentation, neither written nor reviewed by FiiO. Everything here comes from Bluetooth
-captures and experiments with a single UTWS5 (2025). Use it at your own risk: wrong commands can shut
-the device down or delete all its pairings (see [Destructive commands](#destructive-commands)).
+Unofficial documentation, neither written nor reviewed by FiiO. The commands and values come from Bluetooth
+captures and experiments with a single UTWS5 (2025); names were cross-checked against FiiO's app. Use it at
+your own risk: wrong commands can shut the device down or delete all its pairings (see
+[Destructive commands](#destructive-commands)).
 
 The source code refers to the section numbers, so they stay fixed and some numbers are missing.
 All numbers in frames and payloads are hexadecimal unless noted otherwise.
