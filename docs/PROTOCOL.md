@@ -117,7 +117,7 @@ Confidence: ✓ confirmed, ~ plausible, ? unknown. "Example" is a value seen on 
 |---|---|---|---|---|
 | `cc02` | `cc01` | `01` | DAC low-pass filter, 0–3 (section 13) | ✓ |
 | `cc05` | – | `61 64` | Battery L/R in % (`61` = 97, `64` = 100) | ✓ |
-| `cc0b` | `cc0a` | `00 00` | L/R balance: `<side: 00 = L, 01 = R> <dB: 00-0c>`, center = 0 dB | ✓ |
+| `cc0b` | `cc0a` | – | L/R balance: `<side: 00 = L, 01 = R> <dB: 00-0c>`, center = 0 dB. Raises one side, does not lower the other | ✓ |
 | `cc0d` | `cc0c` | `0f` | Media volume | ~ |
 | `cc0f` | `cc0e` | `13` | Volume of prompts and tones, persistent | ✓ |
 | `cc11` | `cc10` | `14` | Call volume, persistent | ✓ |
