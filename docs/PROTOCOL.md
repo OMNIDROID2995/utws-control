@@ -1,253 +1,247 @@
-# FiiO UTWS5: beobachtetes Steuerprotokoll (GAIA v3)
+# FiiO UTWS5: observed control protocol (GAIA v3)
 
-Inoffizielle Dokumentation, nicht von FiiO stammend oder geprüft. Alle Angaben beruhen auf
-Bluetooth-Mitschnitten und Versuchen am eigenen Gerät. Nutzung auf eigene Gefahr: Falsche Befehle
-können das Gerät zurücksetzen (siehe Abschnitt 5).
+Unofficial documentation, neither written nor reviewed by FiiO. Everything here comes from Bluetooth
+captures and experiments with a single UTWS5 (2025). Use it at your own risk: wrong commands can shut
+the device down or delete all its pairings (see [Destructive commands](#destructive-commands)).
 
-Der Quelltext verweist auf die Abschnittsnummern; nicht jede Nummer ist belegt.
+The source code refers to the section numbers, so they stay fixed and some numbers are missing.
+All numbers in frames and payloads are hexadecimal unless noted otherwise.
 
 ---
 
-## 1. Gerät & Chip
+## 1. Device and chips
 
-- **FiiO UTWS5** (TWS-Bluetooth-Adapter), unterstützt **Multipoint** (mehrere Hosts gleichzeitig).
-- SoC: **Qualcomm QCC5141** (programmierbarer Kalimba-Audio-DSP, QCC514x-Familie).
-- DAC: **AKM AK4332** (unabhängig pro Seite).
+- **FiiO UTWS5**, a true wireless Bluetooth amplifier with **multipoint** (several hosts at once).
+- SoC: **Qualcomm QCC5141** (programmable Kalimba audio DSP, QCC514x family).
+- DAC: **AKM AK4332**, one per side.
+
 ---
 
 ## 2. Transport
 
-- **Bluetooth Classic (BR/EDR), SPP / RFCOMM.** Kein BLE/GATT für die Steuerung.
-- Im Mitschnitt lief GAIA auf **RFCOMM DLCI 2 = Server-Channel 1**.
-- Für Android: `BluetoothSocket` per Standard-**SPP-UUID**
-  `00001101-0000-1000-8000-00805F9B34FB` (`createRfcommSocketToServiceRecord`,
-  Android findet den Channel per SDP). Fallback: `createInsecureRfcommSocketToServiceRecord`.
-  Unter Linux funktionierte direkter RFCOMM-Connect auf **Channel 1**.
-- **GAIA-Kanal ist Single-Client**, auch über mehrere Hosts hinweg (Multipoint): Wer sich zuerst verbindet,
-  behält die Kontrolle. Mit Telefon und PC gleichzeitig getestet. Beim Bedienen der zweiten App
-  brach am PC mehrmals die gesamte Bluetooth-Verbindung ab (nicht nur der Steuerkanal) und kam von selbst wieder.
+- **Bluetooth Classic (BR/EDR), SPP / RFCOMM.** Control does not use BLE/GATT.
+- In the captures, GAIA ran on **RFCOMM DLCI 2 = server channel 1**.
+- Android: `BluetoothSocket` with the standard **SPP UUID** `00001101-0000-1000-8000-00805F9B34FB`
+  (`createRfcommSocketToServiceRecord`, Android finds the channel via SDP).
+  Fallback: `createInsecureRfcommSocketToServiceRecord`.
+- Linux: a direct RFCOMM connection to **channel 1** works.
+- **The GAIA channel accepts a single client**, even across several hosts (multipoint): the client that
+  connects first keeps control. Tested with a phone and a PC at the same time. While the second app was
+  being used, the whole Bluetooth connection of the PC dropped several times (not just the control
+  channel) and came back on its own.
 
 ---
 
-## 3. Frame-Format (GAIA v3)
+## 3. Frame format (GAIA v3)
 
 ```
-Byte 0 : 0xFF            SOF (Start of Frame)
-Byte 1 : 0x03            Version (3)   [Handshake-Frame nutzt 0x01]
-Byte 2 : flags           beobachtet immer 0x00 (kein Checksum)
-Byte 3 : payload_len     Länge der Nutzdaten
-Byte 4-5: vendor_id      Big-Endian. 0x000A = Standard-GAIA(CSR/Qualcomm), 0x001D = FiiO
-Byte 6-7: command_id     Big-Endian
-Byte 8+: payload         payload_len Bytes
+Byte 0  : 0xFF          SOF (start of frame)
+Byte 1  : 0x03          version (3)   [the handshake frame uses 0x01]
+Byte 2  : flags         always 0x00 in the captures (no checksum)
+Byte 3  : payload_len   length of the payload
+Byte 4-5: vendor_id     big-endian. 0x000A = standard GAIA (CSR/Qualcomm), 0x001D = FiiO
+Byte 6-7: command_id    big-endian
+Byte 8+ : payload       payload_len bytes
 ```
 
-- Kein Checksum (flags=0). Keine Längen-/CRC-Felder darüber hinaus.
-- Ein RFCOMM-Infofeld kann mehrere GAIA-Frames hintereinander enthalten.
+- No checksum (flags = 0) and no other length or CRC fields.
+- One RFCOMM read can contain several GAIA frames, or only part of one.
 
-### Befehls-Schema (FiiO-Vendor 0x001D)
+### Command scheme (FiiO vendor 0x001D)
 
-- Request  = `CC<id>` (Host → Gerät). Ohne Payload = GET, mit Payload = SET.
-- Response = `CD<id>` (Gerät → App). SET wird mit leerer `CD<id>` quittiert.
-- Fehler   = Response mit gesetztem Bit `0x0080` im command, z. B. `CD99` für `CC19`
-  (passiert u. a., wenn ein nötiges Argument fehlt).
-- **Notification** = unaufgefordertes `CD<id>` vom Gerät (z. B. bei Knopfdruck).
+- Request  = `CC<id>` (host → device). Usually without payload = GET, with payload = SET.
+- Response = `CD<id>` (device → host). A SET is acknowledged with an empty `CD<id>`.
+- Error    = response with bit `0x0080` set in the command, e.g. `CD99` for `CC19`
+  (happens, among other cases, when a required argument is missing).
+- **Notification** = unsolicited `CD<id>` from the device (e.g. after a button press).
 
-### Init-Handshake (einmal nach Verbindungsaufbau)
+### Initial handshake (once per connection)
 
 ```
-OUT  ff 01 00 00 00 0a 00 05          # GAIA v1, vendor 000A, cmd 0005 (Get API version)
-IN   ff 03 00 01 00 0a 80 05 01       # Gerät antwortet v3, ack 8005, payload 01
+OUT  ff 01 00 00 00 0a 00 05          # GAIA v1, vendor 000A, cmd 0005 (get API version)
+IN   ff 03 00 01 00 0a 80 05 01       # device answers in v3, ack 8005, payload 01
 ```
 
-Danach läuft alles als v3 / vendor 001D.
+Everything after that is v3 with vendor 001D.
 
-### ⚠️ Ready-Check: Handshake-OK heißt nicht „bereit"
-Der Handshake wird vom GAIA-Kern beantwortet, die FiiO-Befehle (vendor 001D) von einem
-eigenen Feature-Handler. Der kann hängen, während der Kern weiter `8005 01` antwortet.
-Beobachtet: Nach einem Ausschalten und schnellen Wiederverbinden antwortete der Kern, aber kein
-`CCxx`-Befehl mehr. Erst die Ladeschale (= Neustart) hat es behoben.
+### ⚠️ Ready check: a successful handshake does not mean "ready"
 
-Regel für jeden Client:
-1. Nach dem Handshake `cc05` (Akku, harmlos) senden.
-2. Erst wenn `cd05` zurückkommt, gilt das Gerät als bereit. Bis zu 3 Versuche à ~1 s.
-3. Kommt nichts: **nichts weiter senden**, Hinweis anzeigen („Hörer reagiert nicht,
-   kurz in die Ladeschale legen"), Verbindung schließen, beim nächsten ACL-Connect neu
-   versuchen. Insbesondere Auto-Reapply (cc24) erst nach bestandenem Ready-Check.
-4. Optional während der Sitzung: bleibt eine Antwort auf ein GET aus, denselben Check
-   erneut fahren statt weiter Befehle in den toten Kanal zu schicken.
+The GAIA core answers the handshake, while a separate feature handler answers the FiiO commands
+(vendor 001D). That handler can hang while the core keeps answering `8005 01`. Observed once: after
+turning the amplifier off and reconnecting quickly, the core answered but no `CCxx` command did. Only
+the charging case (= a restart) fixed it.
 
-### Linux: `EBUSY` (Errno 16) beim RFCOMM-Connect
-Kommt vom **lokalen** Kernel, nicht vom Hörer: auf dem Rechner existiert noch ein
-RFCOMM-DLC für denselben Kanal, typischerweise die eigene, gerade geschlossene
-Verbindung, deren Abbau noch läuft (Race bei Close → sofort Reconnect), oder ein anderes
-lokales Programm. Abhilfe: Connect bei Errno 16 kurz wiederholen (z. B. 8 × 0,5 s).
+Rules for every client:
+
+1. After the handshake, send `cc05` (battery, harmless).
+2. Treat the device as ready only once `cd05` comes back. Try up to 3 times, about 1 s each.
+3. If nothing comes back, **send nothing else**. Tell the user that the amplifier does not respond and
+   should go into the charging case for a moment, close the connection, and try again on the next ACL
+   connection. In particular, restore the ambient level (`cc24`) only after a successful ready check.
+4. Optional during a session: if a GET stays unanswered, run the same check again instead of sending
+   more commands into a dead channel.
+
+### Linux: `EBUSY` (errno 16) on RFCOMM connect
+
+This comes from the **local** kernel, not from the amplifier: the computer still has an RFCOMM DLC for
+the same channel. Usually it is your own connection that was just closed and is still being torn down
+(close, then immediately reconnect), or another local program. Fix: retry the connect for a short time
+on errno 16 (e.g. 8 × 0.5 s).
+
 ---
 
-## 4. Leakthrough-Pegel (Ambient)
+## 4. Ambient level ("leakthrough")
 
-| Aktion | Frame |
+| Action | Frame |
 |---|---|
-| Pegel setzen (N = 0x00..0x10) | `OUT ff 03 00 01 00 1d cc 24 <N>` |
-| Quittung | `IN  ff 03 00 00 00 1d cd 24` (leer) |
-| Pegel lesen | `OUT ff 03 00 00 00 1d cc 25` |
-| Antwort | `IN  ff 03 00 01 00 1d cd 25 <N>` |
-| Notification bei Knopfdruck | `IN  ff 03 00 01 00 1d cd 25 <N>` (unaufgefordert) |
+| Set level (N = `00`..`10`) | `OUT ff 03 00 01 00 1d cc 24 <N>` |
+| Acknowledgement | `IN  ff 03 00 00 00 1d cd 24` (empty) |
+| Get level | `OUT ff 03 00 00 00 1d cc 25` |
+| Response | `IN  ff 03 00 01 00 1d cd 25 <N>` |
+| Notification on button press | `IN  ff 03 00 01 00 1d cd 25 <N>` (unsolicited) |
 
-- **`cc24` = SET Leakthrough-Pegel, `cc25` = GET.**
-- Wertebereich **0..16 (0x00..0x10)**. `0x00` = aus, `0x10` = Maximum.
-  Werte > 0x10 werden vom Gerät auf 0x10 gekappt.
-- Monoton lauter mit steigendem Wert. Hörbar deutlich mehr als die offiziellen +5 dB.
-- Der **Hardware-Knopf** (Button Control Scheme 3, links 3×) setzt den Mittelwert `0x08`.
-- **NICHT persistent:** Nach Aus-/Einschalten bzw. Case fällt der Pegel auf `0x08`
-  zurück. Deshalb muss die App den Wunschpegel nach jedem Verbinden neu setzen.
+- **`cc24` = SET level, `cc25` = GET level.**
+- Range **0..16** (`00`..`10`). `00` = off, `10` = maximum. The device clamps higher values to `10`.
+- Higher values are always louder, audibly well beyond the official +5 dB.
+- The **hardware button** (button scheme 3, left side 3×) sets the middle level `08`.
+- **Not persistent:** after a power cycle or a stay in the case, the level is back at `08`. An app has
+  to set the desired level again after every connection.
+
 ---
 
-## 5. Vollständige Parameter-Tabelle (aus Mitschnitten)
+## 5. Command table (from captures)
 
-Vertrauensgrad: ✓ gesichert, ~ plausibel, ? unbekannt.
+Confidence: ✓ confirmed, ~ plausible, ? unknown. "Example" is a value seen on the test device.
 
-| ID (GET) | SET | Wert (Beispiel) | Bedeutung | Konf. |
+| GET | SET | Example | Meaning | Conf. |
 |---|---|---|---|---|
-| cc25 | cc24 | 00..10 | **Leakthrough-Pegel** | ✓ |
-| cc0d | cc0c | 01..16 | Lautstärke (wahrsch. Media) | ~ |
-| cc0a | cc0a SET / cc0b GET: **L/R-Balance** = `<Seite:00=L,01=R> <dB:00-0c>`, Mitte=dB 0 | 2 Byte |
-| cc0f / cc11 | GET der Ton-Lautstärke (SET cc0e) / Anruf-Lautstärke (SET cc10), persistent | ✓ |
-| cc05 | — | 2 Bytes, z. B. 61 64 | Akku L/R in % (0x61=97, 0x64=100) | ✓ |
-| cc15 | — | 03 | Button Control Scheme | ✓ |
-| cc21 | — | "FIIO UTWS5" (ff0a-Präfix) | Gerätename | ✓ |
-| cc19 | (cc18?) | braucht Arg `<preset><band>` | EQ-Band: Freq/Gain/Q | ✓ |
-| cc2f | cc30 | braucht Arg `<index>` → "UserEq1".. | EQ-Preset-Name (GET cc2f, SET cc30, Abschnitt 13) | ✓ |
-| cc02 | cc01 | 00–03 | DAC-Tiefpassfilter (Abschnitt 13) | ✓ |
-| cc17 | cc16 | 00/01 | EQ on/off | ✓ |
-| cc13 | cc12 | 18 | Idle-Poweroff in Minuten (00 = aus) | ✓ |
-| cc1b | cc1a | 08 | aktives EQ-Preset (0–9, Abschnitt 11) | ✓ |
-| cc1d | cc1c | 01 | Prompt-Sprache (01 EN, 02 CN) | ✓ |
-| cc1f | cc1e | 01 | Indicator Lights | ✓ |
-| cc23 | — | 00 | ? | ? |
-| cc27 | — | 00 | ? | ? |
-| cc2a | — | 0a | **aktuell aktiver A2DP-Codec** (nur lesen; auch als unsolicited `cd2a`), s. Abschnitt 12 | ✓ |
-| cc2e | — | 4f | Bitmaske der **unterstützten** Zusatz-Codecs (4f = alle fünf) | ✓ |
-| cc29 | cc28 | 0401 | Bitmaske der **aktivierten** Zusatz-Codecs + 1 unbekanntes Byte, s. Abschnitt 12 | ✓ |
-| cc7f | — | 5328e2 | ? | ? |
+| `cc02` | `cc01` | `01` | DAC low-pass filter, 0–3 (section 13) | ✓ |
+| `cc05` | – | `61 64` | Battery L/R in % (`61` = 97, `64` = 100) | ✓ |
+| `cc0b` | `cc0a` | `00 00` | L/R balance: `<side: 00 = L, 01 = R> <dB: 00-0c>`, center = 0 dB | ✓ |
+| `cc0d` | `cc0c` | `0f` | Media volume | ~ |
+| `cc0f` | `cc0e` | `13` | Volume of prompts and tones, persistent | ✓ |
+| `cc11` | `cc10` | `14` | Call volume, persistent | ✓ |
+| `cc13` | `cc12` | `0f` | Automatic power-off in minutes, `00`..`1e` (`00` = off, `0f` = 15, `1e` = 30) | ✓ |
+| `cc15` | do not write | `03` | Button control scheme (see below) | ✓ |
+| `cc17` | `cc16` | `01` | EQ on/off (`01` / `00`) | ✓ |
+| `cc19` | `cc18` | see below | One PEQ band: gain, frequency, Q, filter type | ✓ |
+| `cc1b` | `cc1a` | `08` | Active EQ preset, 0–9 (section 11) | ✓ |
+| `cc1d` | `cc1c` | `01` | Voice prompt language (`01` = English, `02` = Chinese) | ✓ |
+| `cc1f` | `cc1e` | `01` | Status LEDs on/off (`01` / `00`) | ✓ |
+| `cc21` | – | "FIIO UTWS5" | Device name, prefixed with `ff 0a`, split across two frames | ✓ |
+| `cc23` | – | `00` | ? | ? |
+| `cc25` | `cc24` | `08` | Ambient level (section 4) | ✓ |
+| `cc27` | – | `00` | ? | ? |
+| `cc29` | `cc28` | `04 01` | Bitmask of **enabled** extra codecs, plus one unknown byte (section 12) | ✓ |
+| `cc2a` | – | `0a` | **A2DP codec currently in use**, also sent as a notification (section 12) | ✓ |
+| `cc2c` | `cc2b` | `01 ff88` | EQ master gain of a user slot (see below) | ✓ |
+| `cc2e` | – | `4f` | Bitmask of **supported** extra codecs (`4f` = all five) | ✓ |
+| `cc2f` | `cc30` | "UserEq1" | Name of a user preset, needs `<slot>` (section 13) | ✓ |
+| `cc7f` | – | `53 28 e2` | ? | ? |
 
-### EQ-Band-Format (cc19)
-Request: `cc19` + `<preset_id> <band_index>` (je 1 Byte), z. B. `0100`.
-Response-Payload (9 Byte), Beispiel `01 00 00 5a 00 2d 00 19 00`:
-`<preset> <band> <freq:2> <gain:2> <q:2> <?>`. 10 Bänder (band 00..09),
-drei User-Presets (UserEq1/2/3).
+The maximum of the three volume settings is not confirmed. The highest value seen in a capture is `14`.
 
-### EQ / PEQ — SET-Befehle (aus Mitschnitt mit bekannten Werten)
+### PEQ bands (`cc18` / `cc19`)
 
-**`cc18` = PEQ-Band setzen.** Format (9 Byte Payload):
 ```
-cc18 <preset:1> <band:1> <gain:int16 BE> <freq:uint16 BE> <q:uint16 BE> <filter:1>
+SET  cc18 <slot:1> <band:1> <gain:int16 BE> <freq:uint16 BE> <q:uint16 BE> <filter:1>
+GET  cc19 <slot:1> <band:1>     → response with the same 9-byte layout
 ```
-- gain: signed, 0,1-dB-Schritte, Bereich ±120 (= ±12,0 dB). +12dB=0x0078, -12dB=0xff88.
-- freq: Hz direkt (z. B. 50 = 0x0032).
-- Q: Wert ×100 (0,25=0x0019, 0,50=0x0032, 1,41=0x008d).
-- filter: 0x00=Peak/Bell, 0x01=LowShelf, 0x02=HighShelf.
-- band: 0..9 (10 Bänder). preset: 1 (UserEq-Slot).
-- Lesen weiterhin per `cc19` (GET, arg `<preset><band>`), Format identisch.
 
-Beispiel Band 0 → +12 dB / 50 Hz / Q 0,5 / Peak:
+- slot: `00` = UserEq1, `01` = UserEq2, `02` = UserEq3. This is a different index than in `cc1a`
+  (section 11).
+- band: `00`..`09` (ten bands).
+- gain: signed, in steps of 0.1 dB, range ±120 (= ±12.0 dB). +12 dB = `0078`, −12 dB = `ff88`.
+- freq: plain Hz (e.g. 50 Hz = `0032`).
+- q: value × 100 (0.25 = `0019`, 0.50 = `0032`, 1.41 = `008d`).
+- filter: `00` = peak/bell, `01` = low shelf, `02` = high shelf.
+
+Example, UserEq2, band 0 → +12 dB / 50 Hz / Q 0.5 / peak:
 `ff 03 00 09 00 1d cc 18 01 00 00 78 00 32 00 32 00`
 
-Weitere SET-Befehle, aus Mitschnitten zugeordnet:
+Example of a `cd19` payload: `01 00 00 5a 00 2d 00 19 00` = UserEq2, band 0, +9.0 dB, 45 Hz, Q 0.25, peak.
 
-| ID (SET) | Bedeutung | Werte / Format |
-|---|---|---|
-| cc18 | PEQ-Band ✓ am Gerät bestätigt | s. o. |
-| cc16 | EQ on/off | 01 / 00 |
-| cc1e | Indicator Lights on/off | 01 / 00 |
-| cc0c | Earbud Volume | 1 Byte (0b, 0f …) |
-| cc0e | Tone Volume (Ansagen) | 1 Byte (13 …) |
-| cc10 | Call Volume | 1 Byte (14 …) |
-| cc2b | EQ Master Gain ✓ am Gerät bestätigt (GET: cc2c mit Arg `<preset>`) | `<preset> <int16 0,1dB>`, z. B. 01 ff88 = -12 dB |
-| cc12 | idle-poweroff in Minuten ✓ bestätigt (GET: cc13). 0x00 = OFF, 0x1e = 30 Min, 0x0f = 15 Min | 1 Byte, 0x00..0x1e |
-| cc09 | ⚠️ DESTRUKTIV: droppt Verbindung, erzwingt Reconnect — Shutdown oder Clear Pairing (aus Log nicht eindeutig trennbar) | 1 Byte (03) |
+### EQ master gain (`cc2b` / `cc2c`)
 
-Erinnerung an die bisherigen SETs: cc24 (Leakthrough-Pegel), cc0c (Earbud-Vol),
-cc16 (EQ on/off). Die GET-Gegenstücke sind meist die ID+1 (cc18 SET ↔ cc19 GET).
+```
+SET  cc2b <slot:1> <gain:int16 BE, 0.1 dB>     e.g. 01 ff88 = −12 dB for UserEq2
+GET  cc2c <slot:1>
+```
 
-### ⚠️ Destruktive Befehle
-| Befehl | Payload | Funktion | Verhalten im Mitschnitt |
+### Destructive commands
+
+| Command | Payload | Function | Behavior in the captures |
 |---|---|---|---|
-| `cc09` | `03` | **Shutdown** | Antwort `cd09` (leer), ~2 s später Disconnect, Gerät aus. |
-| `cc07` | – (leer) | **Reset Pairing** | Antwort `cd07` (leer), ~6 s später bricht die Verbindung ab; danach muss neu gekoppelt werden. |
+| `cc09` | `03` | **Shut down** | Responds with an empty `cd09`, disconnects about 2 s later and turns off. |
+| `cc07` | – (empty) | **Reset pairing** | Responds with an empty `cd07`. The connection drops about 6 s later and the device has to be paired again. |
 
-Beide nur nach ausdrücklicher Rückfrage senden, nie automatisch. `cc07` löscht die gesamte
-Pairing-Liste: Alle Hosts müssen danach neu koppeln.
+⚠️ Send both only after the user has explicitly confirmed, never automatically. `cc07` clears the whole
+pairing list, so **every** host has to pair again.
 
-### Button Scheme
-`cc15` = Button Control Scheme. Nur mit 03 funktioniert der Hardware-Knopf für den Ambient-Mode
-(links 3×). Die Apps dieses Projekts lesen den Wert nur und schreiben ihn nie.
+### Button scheme
 
-### ⚠️ Warnung: nicht blind enumerieren
-Ungerade IDs sind nicht durchgehend Lesebefehle: `cc07`, `cc09` und `cc01` lösen Aktionen aus.
-Nur die bekannten IDs ansprechen, keinen Vollscan.
+`cc15` reads the button control scheme. The hardware button for ambient mode (left side 3×) only works
+with scheme `03`. The apps in this project read this value and never write it.
+
+### ⚠️ Warning: never scan command IDs
+
+Do not assume that a frame without payload only reads something. `cc07` without payload deletes all
+pairings, and `cc01` and `cc09` trigger actions as well. Use only the known IDs.
 
 ---
 
-## 9. Referenz: Roh-Frames aus dem Mitschnitt
+## 9. Reference: raw frames from a capture
 
 ```
-OUT ff010000000a0005                  init (get api version)
-IN  ff030001000a800501                init ack
-OUT ff030000001dcc21                  get device name
+OUT ff010000000a0005                        init (get API version)
+IN  ff030001000a800501                      init ack
+OUT ff030000001dcc21                        get device name
 IN  ff03000a001dcd21 ff0a4649494f20555457   "..FIIO UTW"
 IN  ff030003001dcd21 5335ff                 "S5."
-OUT ff030001001dcc24 10                set leakthrough = 16
-IN  ff030000001dcd24                  ack (leer)
-OUT ff030000001dcc25                  get leakthrough
+OUT ff030001001dcc24 10                     set ambient level = 16
+IN  ff030000001dcd24                        ack (empty)
+OUT ff030000001dcc25                        get ambient level
 IN  ff030001001dcd25 10                     = 16
-IN  ff030001001dcd25 08                unsolicited (Knopf → 8)
-IN  ff030001001dcd25 00                unsolicited (Knopf → aus)
+IN  ff030001001dcd25 08                     unsolicited (button → 8)
+IN  ff030001001dcd25 00                     unsolicited (button → off)
 ```
 
 ---
 
-## 11. EQ komplett: Preset-Auswahl & Slot-Konvention (bestätigt am Gerät)
+## 11. EQ presets and slots (confirmed on the device)
 
-**Aktives Preset wählen:** `cc1a` SET / `cc1b` GET, 1 Byte, Wert 0..9:
+**Select the active preset:** `cc1a` SET / `cc1b` GET, 1 byte, value 0..9:
 
-| 0 Jazz | 1 Pop | 2 Rock | 3 Dance | 4 R&B | 5 Klassik | 6 Hip-Hop | 7 UserEq1 | 8 UserEq2 | 9 UserEq3 |
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| Jazz | Pop | Rock | Dance | R&B | Classical | Hip-Hop | UserEq1 | UserEq2 | UserEq3 |
 
-Built-in-Presets (0..6) werden nur per `cc1a` gewählt; ihre Bänder sind fest.
-Editierbar sind nur die drei User-Slots.
+The built-in presets (0..6) can only be selected, their bands are fixed. Only the three user slots can be
+edited.
 
-**User-Slot-Byte (anderer Index als cc1a!)** für `cc18` (SET band), `cc19`
-(GET band) und `cc2f` (GET name):
+**The slot byte counts differently than `cc1a`.** It is used by `cc18`, `cc19`, `cc2b`, `cc2c`, `cc2f` and
+`cc30`:
 
 - `00` = UserEq1
 - `01` = UserEq2
 - `02` = UserEq3
 
-Also: `cc18 <slot:0-2> <band:0-9> <gain:int16 0.1dB> <freq:u16 Hz> <q:u16 ×100> <filter>`.
-`cc2b`/`cc2c` (Master-Gain) nutzen dasselbe Slot-Byte.
-`cc2f <0-2>` → `<index><ASCII-Name\0>` (z. B. „UserEq2").
-
-**Konsequenz:** Das Gerät ist die gemeinsame Quelle der Wahrheit für die Slots.
-
-### Weitere neu gemappte Befehle
-- `cc16` = EQ on/off (bestätigt).
-- `cc1c` SET / `cc1d` GET = Prompt-Sprache: `01`=Englisch, `02`=Chinesisch.
-- `cc0a` SET / `cc0b` GET = **L/R-Balance**: `<Seite:00=L,01=R> <dB:0-12>`. Mitte = dB 0. Anhebung einer Seite, keine Dämpfung.
-- `cc09 03` = Shutdown, `cc07` = Reset Pairing (s. „Destruktive Befehle", Abschnitt 5).
+The device stores the slots itself, so it is the shared source of truth for all clients.
 
 ---
 
-## 12. Codec-Auswahl
+## 12. Codec selection
 
-| Befehl | Richtung | Payload | Bedeutung |
+| Command | Direction | Payload | Meaning |
 |---|---|---|---|
-| `cc28` | SET | `<maske:1 Byte>` | aktivierte Zusatz-Codecs setzen. Antwort `cd28` (leer), **~0,5 s später startet der Hörer neu** (Disconnect 0x13, Reconnect nach 11–15 s). |
-| `cc29` | GET | `<maske> <byte2>` | aktivierte Zusatz-Codecs lesen |
-| `cc2e` | GET | `<maske>` | vom Gerät unterstützte Zusatz-Codecs (`4f`) |
-| `cc2a` | GET / Notification | `<codec>` | gerade ausgehandelter A2DP-Codec |
+| `cc28` | SET | `<mask>` | Set the enabled extra codecs. Responds with an empty `cd28`, then **the amplifier restarts about 0.5 s later** (disconnect reason 0x13, reconnects after 11–15 s). |
+| `cc29` | GET | → `<mask> <byte2>` | Get the enabled extra codecs |
+| `cc2e` | GET | → `<mask>` | Get the extra codecs supported by the device (`4f`) |
+| `cc2a` | GET / notification | → `<codec>` | A2DP codec negotiated right now |
 
-**Bitmaske (cc28 / cc29 / cc2e):** SBC ist immer an und hat kein Bit.
+**Bitmask (`cc28` / `cc29` / `cc2e`).** SBC is always enabled and has no bit.
 
-| Bit | Wert | Codec |
+| Bit | Value | Codec |
 |---|---|---|
 | 0 | `01` | aptX Adaptive |
 | 1 | `02` | AAC |
@@ -255,155 +249,166 @@ Also: `cc18 <slot:0-2> <band:0-9> <gain:int16 0.1dB> <freq:u16 Hz> <q:u16 ×100>
 | 3 | `08` | aptX |
 | 6 | `40` | LHDC |
 
-Belegt durch die Schreibfolge `00` (alle aus) → `40` → `08` → `04` → `02` → `01` → `4f`
-(alle), jeweils nach dem Reconnect per `cc29` zurückgelesen. Bits 4, 5, 7 sind
-unbenutzt; nicht setzen.
+Confirmed by writing `00` (all off) → `40` → `08` → `04` → `02` → `01` → `4f` (all) and reading each value
+back with `cc29` after the reconnect. Bits 4, 5 and 7 are unused, do not set them.
 
-**Aktiver Codec (cc2a):** `00` = noch kein A2DP-Stream konfiguriert, `01` = SBC,
-`03` = AAC, `05` = aptX, `0a` = LDAC. Werte für aptX Adaptive und LHDC sind unbekannt:
-das Testtelefon hat bei „nur aptX Adaptive" und „nur LHDC" jeweils SBC (`01`) ausgehandelt.
-Direkt nach dem Connect kommt oft erst `00`, kurz danach unsolicited `cd2a <codec>`.
+**Active codec (`cc2a`):** `00` = no A2DP stream configured yet, `01` = SBC, `03` = AAC, `05` = aptX,
+`0a` = LDAC. The values for aptX Adaptive and LHDC are unknown: with only one of them enabled, the test
+phone negotiated SBC (`01`) in both cases. Right after connecting, the answer is often `00`, followed
+shortly by an unsolicited `cd2a <codec>`.
 
-**Offen:** Die Bedeutung des zweiten Bytes von `cc29` ist unbekannt.
+**Open question:** the meaning of the second byte of `cc29`.
 
-**Für die App:** Checkboxen aus `cc2e` (unterstützt) und `cc29` (aktiv) aufbauen,
-Schreiben per `cc28` nur nach Rückfrage („Hörer startet neu"), danach Reconnect +
-Ready-Check abwarten und `cc29` zurücklesen. Aktiven Codec aus `cc2a` anzeigen und
-`cd2a`-Notifications mitlesen.
+**For apps:** build the list from `cc2e` (supported) and `cc29` (enabled). Write `cc28` only after asking the
+user, because the amplifier restarts. Then wait for the reconnect and the ready check, and read `cc29`
+back. Show the active codec from `cc2a` and listen for `cd2a` notifications.
 
 ---
 
-## 13. Preset-Rename und DAC-Filter
+## 13. Preset names and DAC filter
 
-### User-Preset umbenennen
-| Befehl | Richtung | Payload | Bedeutung |
+### Renaming a user preset
+
+| Command | Direction | Payload | Meaning |
 |---|---|---|---|
-| `cc30` | SET | `<slot:0-2><ASCII-Name>` | Name setzen, Antwort `cd30` (leer). Kein Neustart. |
-| `cc2f` | GET | `<slot:0-2>` → `<slot><Name>` | Name lesen |
+| `cc30` | SET | `<slot: 0-2> <name>` | Set the name. Responds with an empty `cd30`, no restart. |
+| `cc2f` | GET | `<slot: 0-2>` → `<slot> <name>` | Get the name |
 
-Beispiel: `cc30 02 48 65 78 61 20 43 72 69` setzt Slot 2 auf „Hexa Cri“.
+Example: `cc30 02 48 65 78 61 20 43 72 69` names slot 2 "Hexa Cri".
 
-- **Namensfeld = 8 Byte, Grenze liegt in der Firmware** (am Gerät getestet):
-  Ein 9-Zeichen-Name („Hexa Crix") wird mit `cd30` quittiert, gespeichert bleiben nur
-  8 Zeichen; die Nachbar-Slots bleiben unberührt. Die Original-App lässt ebenfalls nur 8 zu.
-- **C-String-Semantik:** Der Name endet am ersten `00`, der Rest des Felds wird mit `00`
-  gefüllt. Test: `cc30 02 41 00 42 ff 80 01 7f 43` → Readback `02 41 00 00 00 00 00 00 00`.
-  Kürzere Namen sind damit unproblematisch (mit oder ohne Auffüllen). Beim Lesen bis
-  zum ersten `00` oder Payload-Ende parsen. Ein 8-Zeichen-Name kommt ohne Terminator.
-- **Alle Bytes außer `00` werden unverändert gespeichert** (am Gerät getestet):
-  `cc30 02 41 ff 80 01 7f 0a e9 42` → Readback identisch. Das Feld fasst also 8 Byte
-  mit je 255 Werten; damit lassen sich längere Namen gepackt ablegen (siehe Abschnitt 14). Klartext-Namen ≤ 8 Zeichen bleiben ASCII.
-- Achtung Paarung: hier ist GET = `cc2f` (ungerade), SET = `cc30` (gerade, GET+1).
+- **The name field has 8 bytes. The limit is in the firmware** (tested on the device): a 9-character name
+  ("Hexa Crix") is acknowledged with `cd30`, but only 8 characters are stored. The neighboring slots are
+  not affected. FiiO's own app does not allow more than 8 either.
+- **C string semantics:** the name ends at the first `00`, and the rest of the field is filled with `00`.
+  Test: `cc30 02 41 00 42 ff 80 01 7f 43` → reads back as `02 41 00 00 00 00 00 00 00`. Shorter names
+  are therefore fine, with or without padding. When reading, parse up to the first `00` or the end of
+  the payload. An 8-character name has no terminator.
+- **All bytes except `00` are stored unchanged** (tested on the device): `cc30 02 41 ff 80 01 7f 0a e9 42`
+  reads back identically. The field therefore holds 8 bytes with 255 possible values each, which is
+  enough to store longer names in packed form (section 14). Plain names of up to 8 characters stay ASCII.
 
-Die Namen liegen damit im Hörer; alle Clients lesen sie per `cc2f`, kein Sync nötig.
+The names are stored in the amplifier and every client reads them with `cc2f`, so no sync is needed.
 
-### DAC-Tiefpassfilter (AK4332)
-| Befehl | Richtung | Payload |
+### DAC low-pass filter (AK4332)
+
+| Command | Direction | Payload |
 |---|---|---|
-| `cc01` | SET | `<filter:0-3>`, Antwort `cd01` (leer). Kein Neustart. |
+| `cc01` | SET | `<filter: 0-3>`, responds with an empty `cd01`, no restart |
 | `cc02` | GET | → `<filter>` |
 
-| Wert | Filter |
+| Value | Filter |
 |---|---|
 | `00` | Sharp Roll-Off |
 | `01` | Slow Roll-Off |
 | `02` | Short Delay Sharp Roll-Off |
 | `03` | Short Delay Slow Roll-Off |
 
-Belegt durch die Schreibfolge 00 → 01 → 02 → 03 in genau dieser Reihenfolge, die ersten
-drei per `cc02` zurückgelesen. Wert vor dem Test: `01` (Slow Roll-Off). Achtung Paarung:
-auch hier SET ungerade (`cc01`), GET gerade (`cc02`). `cc01` nie ohne Payload senden.
+Confirmed by writing 00 → 01 → 02 → 03 in exactly this order and reading the first three back with `cc02`.
+The value before the test was `01`. Never send `cc01` without a payload.
 
-### Paarungsregel (Zusammenfassung)
-Meist SET = gerade, GET = SET+1. Ausnahmen: `cc01`/`cc02` (SET/GET), `cc2f`/`cc30`
-(GET/SET), `cc2b`/`cc2c` (SET/GET), sowie die Aktionen `cc07` und `cc09`. Clients
-sollten eine feste Tabelle nutzen, keine Regel.
+### Which ID reads and which one writes
+
+Usually SET is even and GET is SET + 1. The exceptions are `cc01`/`cc02` (SET/GET), `cc2b`/`cc2c`
+(SET/GET), `cc2f`/`cc30` (GET/SET) and the actions `cc07` and `cc09`. Clients should use a fixed table, not
+a rule.
 
 ---
 
-## 14. Lange Preset-Namen „NameExt2": UserEq3 als Namensspeicher (eigene Konvention)
+## 14. Long preset names ("NameExt2"): UserEq3 as a name store
 
-**Ziel:** vollständige AutoEQ-Namen inkl. Rig („Truthear Hexa - 711 in-ear") im Hörer
-ablegen, ohne Sync zwischen den Clients. UserEq3 (Slot 2) wird nie aktiviert und dient
-als Speicher für UserEq1 und UserEq2.
+This is a convention of this project, not a feature of the firmware.
 
-**Am Gerät bestätigt:** UserEq3 bleibt beim Lesen und Schreiben inaktiv. Clients lesen den Zustand
-nach jedem Verbinden neu und prüfen Schreibvorgänge durch Zurücklesen.
+**Goal:** store complete AutoEq names including the measurement rig ("Truthear Hexa - 711 in-ear") in the
+amplifier, without syncing the clients. UserEq3 (slot 2) is never activated and serves as storage for
+UserEq1 and UserEq2.
 
-### Dateien (Vertrag für alle Clients)
-- `nameext2_dict.json` (in beiden Apps enthalten): **eingefrorenes** Wörterbuch, JSON-Array mit 11 077 Strings,
-  Reihenfolge = Index. Nie ändern; eine neue Liste bräuchte eine neue Kennung („NameExt3").
-- Testvektoren: `desktop/tests/data/nameext2_testvectors.json`.
-Bindend sind Wörterbuch, Decoder und Layout. Encoder dürfen sich unterscheiden, solange
-der Decoder den Text exakt wiederherstellt.
+**Confirmed on the device:** reading and writing UserEq3 does not activate it. Clients read the state again
+after every connection and verify writes by reading them back.
 
-### Text-Codec (Bytestrom ohne `00`)
-| Byte | Bedeutung |
+### Files (binding for all clients)
+
+- `nameext2_dict.json` (included in both apps): a **frozen** dictionary, a JSON array of 11,077 strings where
+  the order is the index. Never change it. A new list would need a new marker ("NameExt3").
+- Test vectors: `desktop/tests/data/nameext2_testvectors.json`.
+
+The dictionary, the decoder and the layout are binding. Encoders may differ as long as the decoder restores
+the exact text.
+
+### Text codec (byte stream without `00`)
+
+| Byte | Meaning |
 |---|---|
-| `20`–`7E` | ASCII-Zeichen direkt |
-| `01`–`04`, dann n Byte | ein rohes UTF-8-Zeichen mit n Byte |
-| `80`–`EF` | Wörterbuch-Eintrag `D[b − 0x80]` (0–111) |
-| Präfix P, dann x (`01`–`FF`) | Eintrag `D[112 + p·255 + (x − 1)]`; P = `F0`–`FF` → p = P − 0xF0 (0–15); P = `05`–`1F` → p = 16 + P − 0x05 (16–42) |
-| `00`, `7F` | kommen im Strom nicht vor |
+| `20`–`7E` | literal ASCII character |
+| `01`–`04`, then n bytes | one raw UTF-8 character with n bytes |
+| `80`–`EF` | dictionary entry `D[b − 0x80]` (0–111) |
+| prefix P, then x (`01`–`FF`) | entry `D[112 + p·255 + (x − 1)]`; P = `F0`–`FF` → p = P − 0xF0 (0–15); P = `05`–`1F` → p = 16 + P − 0x05 (16–42) |
+| `00`, `7F` | never occur in the stream |
 
-Encoder (Referenz): kürzeste Zerlegung per dynamischer Programmierung von hinten; an
-jeder Position entweder ein Zeichen als Literal oder ein Wörterbuch-Eintrag beliebiger
-Länge (auch 1 Zeichen, z. B. Umlaute). Passt der Strom nicht in 26 Byte: letztes Zeichen
-entfernen, abschließende Leerzeichen/Bindestriche entfernen, erneut versuchen.
+Reference encoder: the shortest split, found by dynamic programming from the end. At each position, use
+either a literal character or a dictionary entry of any length (even a single character, e.g. an umlaut). If
+the stream does not fit into 26 bytes, remove the last character, remove trailing spaces and hyphens, and
+try again.
 
-### Layout im Hörer
-- **Kennung:** Name von Slot 2 = `NameExt2`. Nur dann gilt das Schema.
-- **Kurzer Name** (≤ 8 Byte UTF-8, erstes Byte ≠ `7F`): Klartext im eigenen Namensfeld
-  (`cc30`), wie bisher. Die Original-App zeigt ihn normal.
-- **Langer Name:** Strom (max 26 Byte).
-  - Namensfeld des Slots = `7F` + Strom[0:7], mit `00` aufgefüllt.
-  - Ist der Strom ≥ 7 Byte (Namensfeld voll), kommen Strom[7:26] in 5 Bänder von Slot 2:
-    Slot 0 → Bänder 0–4, Slot 1 → Bänder 5–9. Ist er kürzer, werden die Bänder weder
-    geschrieben noch gelesen.
-- **Bänder:** die 19 Byte (mit `00` aufgefüllt) als eine 152-Bit-Zahl X (big-endian),
-  zerlegt in 5 Stücke zu 31 Bit, höchstwertiges Stück ins erste Band:
+### Layout in the amplifier
+
+- **Marker:** the name of slot 2 is `NameExt2`. The scheme applies only in that case.
+- **Short name** (≤ 8 bytes of UTF-8, first byte ≠ `7F`): plain text in the slot's own name field (`cc30`).
+  FiiO's own app shows it normally.
+- **Long name:** a stream of up to 26 bytes.
+  - Name field of the slot = `7F` + stream[0:7], padded with `00`.
+  - If the stream has 7 bytes or more (name field full), stream[7:26] goes into 5 bands of slot 2:
+    slot 0 → bands 0–4, slot 1 → bands 5–9. If it is shorter, the bands are neither written nor read.
+- **Bands:** the 19 bytes (padded with `00`) form one 152-bit number X (big-endian). It is split into
+  5 chunks of 31 bits, with the most significant chunk in the first band:
 
 ```
 c_i    = (X >> (31 * (4 - i))) & 0x7FFFFFFF      # i = 0..4
-freq   = 20 + (c >> 17)                          # 14 Bit → 20 … 16403 Hz
-q*100  = 25 + ((c >> 8) & 0x1FF)                 #  9 Bit → Q 0,25 … 5,36
+freq   = 20 + (c >> 17)                          # 14 bits → 20 … 16403 Hz
+q*100  = 25 + ((c >> 8) & 0x1FF)                 #  9 bits → Q 0.25 … 5.36
 r      = c & 0xFF
-filter = r // 121                                # 0 Peak, 1 LowShelf, 2 HighShelf
-gain   = -(r % 121)                              # 0 … −12,0 dB in 0,1 dB, nie positiv
+filter = r // 121                                # 0 peak, 1 low shelf, 2 high shelf
+gain   = -(r % 121)                              # 0 … −12.0 dB in 0.1 dB steps, never positive
 ```
-  Schreiben `cc18 <02><band><gain:int16><freq:u16><q:u16><filter>`, lesen `cc19 <02><band>`.
-  Alle Werte sind gültige EQ-Werte ohne Anhebung: Wird UserEq3 doch einmal aktiviert,
-  klingt es schief, aber nie lauter.
 
-### Lesen
-1. Name von Slot 2 ≠ `NameExt2` → Schema inaktiv, Namensfelder sind Klartext.
-2. Namensfeld des Slots lesen (bis zum ersten `00`). Erstes Byte ≠ `7F` → Klartext.
-3. Sonst Strom = Namensfeld ab Byte 1. Ist das Namensfeld 8 Byte lang: 5 Bänder lesen,
-   zurückrechnen (Bereiche prüfen: freq 20–16403, q 25–536, filter 0–2, gain −120–0,
-   r ≤ 255, X < 2^152), Bytes bis zum ersten `00` anhängen.
-4. Strom decodieren. Bei Bereichs- oder Decodierfehler: Namen als „unlesbar" behandeln
-   und das Namensfeld roh anzeigen.
-Benennt jemand den Slot in der Original-App um, steht dort wieder Klartext ohne `7F`, und die
-alten Bandwerte werden ignoriert.
+Write with `cc18 <02> <band> <gain:int16> <freq:u16> <q:u16> <filter>`, read with `cc19 <02> <band>`.
+All values are valid EQ settings without any boost. Should UserEq3 ever be activated, it sounds wrong but
+never louder.
 
-### Schreiben
-1. Kurz → `cc30` mit Klartext. Lang → Strom bilden (ggf. kürzen), `cc30` mit `7F`-Kopf,
-   bei Strom ≥ 7 Byte die 5 Bänder schreiben (~150 ms Pause je Band).
-2. Zurücklesen und mit dem gespeicherten Text vergleichen.
+### Reading
 
-### Einrichten (einmalig, mit Rückfrage)
-Aktives Preset darf nicht 9 sein. Alle 10 Bänder von Slot 2 auf `gain 0, 20 Hz, Q 0,25,
-Peak`, dann Slot 2 in `NameExt2` umbenennen. Steht dort noch `NameExt1`, vorher die alten
-Langnamen lesen und danach im neuen Format schreiben. NameExt1 zum Lesen: Kopf = 8 Byte Klartext, 5 Bänder mit gain 0 und je 24 Bit
-`v = ((freq−20)<<10) | ((q−25)<<1) | filter`, die 15 Byte = `crc8(Kopf)` + 14 Byte Rest
-(crc8: Polynom 0x07, Start 0).
+1. Name of slot 2 ≠ `NameExt2` → the scheme is inactive and the name fields are plain text.
+2. Read the name field of the slot (up to the first `00`). First byte ≠ `7F` → plain text.
+3. Otherwise the stream is the name field from byte 1 on. If the name field is 8 bytes long, read the
+   5 bands, convert them back (check the ranges: freq 20–16403, q 25–536, filter 0–2, gain −120–0,
+   r ≤ 255, X < 2^152) and append the bytes up to the first `00`.
+4. Decode the stream. On a range or decoding error, treat the name as unreadable and show the raw name
+   field.
 
-### Regeln für die Apps
-- UserEq3 nie aktivieren (`cc1a 09` nicht senden), nicht als Preset anbieten, nicht
-  umbenennen, seine Bänder nicht im EQ-Editor zeigen. Preset-Liste: 7 feste + UserEq1/2.
-- Beim Import aus AutoEQ den Namen als „<Modell> - <Rig>" bilden (Rig = zweiter Pfadteil
-  in der AutoEQ-Struktur, z. B. `711 in-ear`); so ist er im Wörterbuch am kürzesten.
-- Bei eigenen Namen die Länge live prüfen (Strom ≤ 26 Byte) und anzeigen, was gespeichert
-  wird, falls gekürzt werden muss.
-- Ohne eingerichtetes Schema wie bisher verhalten (8 Byte, drei Slots) und das Einrichten
-  anbieten.
+If someone renames the slot in FiiO's own app, the field contains plain text without `7F` again, and the old
+band values are ignored.
+
+### Writing
+
+1. Short → `cc30` with plain text. Long → build the stream (shorten it if necessary), send `cc30` with the
+   `7F` header and, if the stream has 7 bytes or more, write the 5 bands (pause about 150 ms per band).
+2. Read everything back and compare it with the text that was stored.
+
+### Setting it up (once, after asking the user)
+
+The active preset must not be 9. Set all 10 bands of slot 2 to `gain 0, 20 Hz, Q 0.25, peak`, then rename
+slot 2 to `NameExt2`.
+
+If the marker is still `NameExt1`, read the old long names first and write them in the new format afterwards.
+To read NameExt1: header = 8 bytes of plain text, then 5 bands with gain 0 and 24 bits each,
+`v = ((freq−20)<<10) | ((q−25)<<1) | filter`. The resulting 15 bytes are `crc8(header)` + 14 bytes of remaining
+text (crc8: polynomial 0x07, initial value 0).
+
+### Rules for apps
+
+- Never activate UserEq3 (do not send `cc1a 09`), do not offer it as a preset, do not let the user rename it
+  and do not show its bands in the EQ editor. Preset list: 7 built-in + UserEq1/2.
+- When importing from AutoEq, build the name as "<model> - <rig>" (rig = second path component in the AutoEq
+  structure, e.g. `711 in-ear`). This form is the shortest in the dictionary.
+- For custom names, check the length while typing (stream ≤ 26 bytes) and show what will be stored if the
+  name has to be shortened.
+- Without the scheme, use plain names (8 bytes) and offer to set it up.

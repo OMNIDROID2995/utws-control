@@ -1,4 +1,4 @@
-"""Lange Preset-Namen im Verstärker („NameExt2“, Abschnitt 14 des Reverse-Engineering-Dokuments).
+"""Lange Preset-Namen im Verstärker („NameExt2“, Abschnitt 14 von docs/PROTOCOL.md).
 
 Das Namensfeld eines User-Presets fasst acht Byte. Für längere Namen dient UserEq3 (Slot 2) als
 Speicher: Sein Name ist die Kennung `NameExt2`, seine Bänder 0–4 verlängern den Namen von Slot 0,

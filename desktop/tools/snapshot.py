@@ -47,6 +47,8 @@ Filter 9: ON PK Fc 1939 Hz Gain 0.5 dB Q 3.63
 Filter 10: ON PK Fc 1358 Hz Gain -0.4 dB Q 4.13
 """
 
+SCALE = 2 if scenario == "readme" else 1  # Bilder für die README in doppelter Auflösung
+
 memory = FakeMemory()
 app = Application(transport_for=lambda config: FakeUtws5(memory))
 problems = []
@@ -63,15 +65,18 @@ GLib.log_set_writer_func(_log, None)
 
 
 def shot(name: str) -> None:
+    if not name:
+        return  # Zwischenschritt ohne Bild
     window = app.window
     width, height = window.get_width(), window.get_height()
     snapshot = Gtk.Snapshot()
+    snapshot.scale(SCALE, SCALE)
     Gtk.WidgetPaintable.new(window).snapshot(snapshot, width, height)
     node = snapshot.to_node()
     if node is None:
         print("LEER", name)
         return
-    texture = window.get_renderer().render_texture(node, Graphene.Rect().init(0, 0, width, height))
+    texture = window.get_renderer().render_texture(node, Graphene.Rect().init(0, 0, width * SCALE, height * SCALE))
     texture.save_to_png(str(out / f"{name}.png"))
     print("shot", name, f"{width}x{height}")
 
@@ -82,6 +87,12 @@ def dark(on: bool) -> None:
 
 def resize(width: int, height: int) -> None:
     app.window.set_default_size(width, height)
+
+
+def standard_window() -> None:
+    """Fenster wie ab Werk unter GNOME, unabhängig von den Vorlieben dieses Rechners."""
+    Gtk.Settings.get_default().set_property("gtk-decoration-layout", ":close")
+    resize(1180, 780)
 
 
 def model():
@@ -177,6 +188,19 @@ SCENARIOS = {
         ("04-geraet-tasten", lambda: page("device", 0.45)),
         ("05-codec-sprung", lambda: app.window.show_computer_codec(), 1500),
         ("06-schmal-audio", lambda: (resize(480, 820), page("audio", 0.3))),
+    ],
+    # Die Bilder in docs/screenshots/ (Sprache: en).
+    "readme": [
+        ("", standard_window, 1500),
+        ("desktop-overview", lambda: dark(False)),
+        ("", import_blessing),
+        ("", lambda: (confirm_import(), model().setup_long_names())),
+        ("", lambda: (page("eq"), model().load_profile_to_slot(first_profile(), 0)), 3000),
+        ("desktop-equalizer", lambda: (app.window._toasts.dismiss_all(), eq()._select(1)), 1500),
+        ("desktop-dac-filter", lambda: page("audio", 0.37), 1500),
+        ("desktop-device", lambda: page("device"), 1200),
+        ("desktop-equalizer-dark", lambda: (dark(True), page("eq")), 1500),
+        ("desktop-overview-dark", lambda: page("home"), 1500),
     ],
     # Braucht Internet: lädt den öffentlichen AutoEq-Index.
     "autoeq": [
