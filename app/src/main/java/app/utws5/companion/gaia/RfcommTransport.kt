@@ -8,7 +8,7 @@ import java.io.IOException
 
 /**
  * GAIA über Bluetooth Classic / SPP. Android findet den RFCOMM-Kanal per SDP über die SPP-UUID.
- * Der Kanal ist Single-Client: solange die Original-App von FiiO verbunden ist, schlägt der Aufbau fehl.
+ * Der Kanal ist Single-Client: solange eine andere App verbunden ist (auch auf einem anderen Gerät), schlägt der Aufbau fehl.
  */
 @SuppressLint("MissingPermission") // BLUETOOTH_CONNECT wird vor jedem Verbindungsversuch geprüft
 class RfcommTransport(context: Context, private val address: String) : GaiaTransport {

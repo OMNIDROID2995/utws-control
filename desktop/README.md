@@ -23,7 +23,8 @@ Ohne Installation, direkt aus dem Quellbaum: `python3 run.py`.
 1. Bluetooth einschalten und den UTWS5 in den GNOME-Einstellungen koppeln und verbinden.
 2. App starten, „Gerät wählen“. Hängt der UTWS5 schon am Rechner, baut die App den Steuerkanal von
    selbst auf – auch später jedes Mal, wenn er sich verbindet. „Verbinden“ holt ihn aktiv heran.
-3. Der Steuerkanal verträgt nur eine App: Eine Steuer-App auf dem Telefon muss dort getrennt sein.
+3. Der Steuerkanal verträgt nur eine App: Wer sich zuerst verbindet, behält die Kontrolle. Eine Steuer-App
+   auf dem Telefon vorher trennen; ein zweiter Verbindungsversuch kann die bestehende Verbindung stören.
 
 ## Bedienung
 

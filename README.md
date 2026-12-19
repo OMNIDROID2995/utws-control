@@ -37,7 +37,9 @@ Ready-made packages (APK for Android, pacman package for Arch Linux) are on the
 Needs the Android SDK (path in `local.properties`). `./gradlew assembleRelease` builds an unsigned
 release unless a `keystore.properties` with your own key exists.
 
-The amplifier accepts only one control connection at a time. Close FiiO's own app before connecting.
+Only one app can control the amplifier at a time, even across devices: the one that connects first
+keeps control. Disconnect any other control app (including FiiO's own) first. A second app trying to
+connect can briefly interrupt the existing connection.
 
 ## Linux
 
